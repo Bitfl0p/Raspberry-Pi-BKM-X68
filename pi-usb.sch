@@ -1360,4 +1360,12 @@ Text Notes 700 15375 0    50   ~ 0
 J32 pins 1, 2, 4, 13, 15-18, 22, 37 have no net on the board (no PI_5V on the 40-pin header). Pi 5 V comes from J34 on sheet Raspberry BKM68 power.
 Text Notes 700 15495 0    50   ~ 0
 R91/R92 removed (not on board). J25 is on sheet Raspberry BKM68 power.
+Text Notes 11200 1100 0    60   ~ 0
+HDMI: OFF-BOARD. Digital only, no HDMI copper or circuitry on this card.
+Text Notes 11200 1280 0    60   ~ 0
+Pi 5 micro-HDMI (Type D) -> 300 mm panel-mount cable (BOM W1, Farsince FSP1003) -> HDMI Type A jack on the rear faceplate
+Text Notes 11200 1460 0    60   ~ 0
+(cutout 16.8 x 22.3 mm at board Y 164.25, M3 screws 29.0 mm pitch).
+Text Notes 11200 1640 0    60   ~ 0
+The board reserves the rear-edge box x 51.54-91.54, y 146-182.5 labelled HDMI PANEL KEEPOUT (no copper).
 $EndSCHEMATC
