@@ -1357,7 +1357,7 @@ Pi DPI to analogue RGB (ADV7123) and J32 Pi 40-pin ribbon header. Drawn from boa
 Text Notes 700 15255 0    50   ~ 0
 Wired version 2026-12-15: pins on this sheet are joined by drawn wires and junctions. PI_5V, PR_R_IN, Y_G_IN and PB_B_IN leave this sheet by one global label each; GND and PI_GND use power symbols (global nets).
 Text Notes 700 15375 0    50   ~ 0
-J32 pins 1, 2, 4, 13, 15-18, 22, 37 have no net on the board (no PI_5V on the 40-pin header). Pi 5 V comes from J34 on sheet usbmove power.
+J32 pins 1, 2, 4, 13, 15-18, 22, 37 have no net on the board (no PI_5V on the 40-pin header). Pi 5 V comes from J34 on sheet Raspberry BKM68 power.
 Text Notes 700 15495 0    50   ~ 0
-R91/R92 removed (not on board). J25 is on sheet usbmove power.
+R91/R92 removed (not on board). J25 is on sheet Raspberry BKM68 power.
 $EndSCHEMATC

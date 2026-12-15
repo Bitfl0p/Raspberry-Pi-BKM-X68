@@ -1,4 +1,4 @@
-# BKM-68X rear faceplate (usbmove step 4)
+# BKM-68X rear faceplate (Raspberry BKM68 step 4)
 
 This is a new rear panel for the packed input BNCs, the rear-edge USB-C, and a panel-mount HDMI jack. The 2021 front-plate drawing was not found in `/workspace/bkm-68x-simple-upstream` or the project docs (rev C notes a shortened board for a PCB front). The outline, mounting holes and thickness below are **derived from the card edge and H1/H2**. The 2021 faceplate no longer matches this rear edge.
 

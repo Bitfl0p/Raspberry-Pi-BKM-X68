@@ -24,7 +24,7 @@ Written Oct 14 2026. Stock figures come from the JLCPCB parts search on that dat
 
 ## J32: Pi 5 40-pin
 - **Pick for the face-down stack:** BOOMELE 2.54-2*20P female header, 8.5 mm.
-  - **Warning:** face-down requires the mirrored J32 (`variants/_lock_b7c2df3a`). The current usbmove J32 (odd column west / outer) is not that layout; a face-down mate on this card would put Pi 5V on DPI_VSYNC (6/40 pins correct). The two J32 layouts are mutually exclusive. The mount is not decided; this pick is only a header suggestion for if face-down (and the mirrored footprint) is chosen.
+  - **Warning:** face-down requires the mirrored J32 (`variants/_lock_b7c2df3a`). The current Raspberry BKM68 J32 (odd column west / outer) is not that layout; a face-down mate on this card would put Pi 5V on DPI_VSYNC (6/40 pins correct). The two J32 layouts are mutually exclusive. The mount is not decided; this pick is only a header suggestion for if face-down (and the mirrored footprint) is chosen.
   - LCSC C5124634, stock 9319.
   - Link: https://jlcpcb.com/partdetail/C5124634
 - **Fit:** standard 2×20 2.54 mm pattern, matches the footprint.
