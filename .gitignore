@@ -1,0 +1,21 @@
+# KiCad 5 backups and autosaves
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.sch-bak
+*-bak
+*-backups/
+_autosave-*
+*.000
+fp-info-cache
+
+# KiCad lock files
+~*.lck
+*.lck
+
+# Rescue / cache backups
+*-rescue.bck
+
+# OS files
+.DS_Store
+Thumbs.db
