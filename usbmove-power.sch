@@ -16,509 +16,917 @@ $EndDescr
 $Comp
 L pi-additions:USB_C_Inlet J25
 U 1 1 61B30001
-P 1950 1850
-F 0 "J25" H 1950 1270 50  0000 C CNN
-F 1 "USB4105" H 1950 2380 50  0000 C CNN
-F 2 "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal" H 1950 1850 50  0001 C CNN
-F 3 "" H 1950 1850 50  0001 C CNN
-F 4 "USB4105-GF-A" H 1950 1850 50  0001 C CNN "MPN"
-F 5 "GCT" H 1950 1850 50  0001 C CNN "Manufacturer"
-F 6 "C3020560" H 1950 1850 50  0001 C CNN "LCSC"
-F 7 "Pi addition" H 1950 1850 50  0001 C CNN "Kit"
-	1    1950 1850
-	1    0    0    -1  
-$EndComp
-$Comp
-L usbmove:STUSB4500 U24
-U 1 1 6A2AC333
-P 2200 3650
-F 0 "U24" H 2200 2870 50  0000 C CNN
-F 1 "STUSB4500QTR" H 2200 4430 50  0000 C CNN
-F 2 "QFN-24-1EP_4x4mm_P0.5mm_EP2.70x2.70mm" H 2200 3650 50  0001 C CNN
-F 3 "" H 2200 3650 50  0001 C CNN
-F 4 "usbmove" H 2200 3650 50  0001 C CNN "Kit"
-	1    2200 3650
-	1    0    0    -1  
-$EndComp
-$Comp
-L usbmove:AO4407C Q2
-U 1 1 6A584171
-P 1900 5250
-F 0 "Q2" H 1900 4920 50  0000 C CNN
-F 1 "AO4407C" H 1900 5580 50  0000 C CNN
-F 2 "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" H 1900 5250 50  0001 C CNN
-F 3 "" H 1900 5250 50  0001 C CNN
-F 4 "usbmove" H 1900 5250 50  0001 C CNN "Kit"
-	1    1900 5250
-	1    0    0    -1  
-$EndComp
-$Comp
-L usbmove:MMBT3906 Q4
-U 1 1 6A529DBC
-P 1850 6300
-F 0 "Q4" H 1850 6070 50  0000 C CNN
-F 1 "MMBT3906" H 1850 6530 50  0000 C CNN
-F 2 "Package_TO_SOT_SMD:SOT-23_Handsoldering" H 1850 6300 50  0001 C CNN
-F 3 "" H 1850 6300 50  0001 C CNN
-F 4 "usbmove" H 1850 6300 50  0001 C CNN "Kit"
-	1    1850 6300
-	1    0    0    -1  
-$EndComp
-$Comp
-L usbmove:TLV431 U25
-U 1 1 6ACDF3BB
-P 1850 7250
-F 0 "U25" H 1850 7020 50  0000 C CNN
-F 1 "TLV431CSN1T1G" H 1850 7480 50  0000 C CNN
-F 2 "Package_TO_SOT_SMD:SOT-23_Handsoldering" H 1850 7250 50  0001 C CNN
-F 3 "" H 1850 7250 50  0001 C CNN
-F 4 "usbmove" H 1850 7250 50  0001 C CNN "Kit"
-	1    1850 7250
-	1    0    0    -1  
-$EndComp
-$Comp
-L usbmove:D D15
-U 1 1 6AEAFF93
-P 5750 1450
-F 0 "D15" H 5750 1270 50  0000 C CNN
-F 1 "1N4148W" H 5750 1630 50  0000 C CNN
-F 2 "Diode_SMD:D_SOD-123" H 5750 1450 50  0001 C CNN
-F 3 "" H 5750 1450 50  0001 C CNN
-F 4 "usbmove" H 5750 1450 50  0001 C CNN "Kit"
-	1    5750 1450
-	1    0    0    -1  
-$EndComp
-$Comp
-L usbmove:D D16
-U 1 1 6AE15725
-P 5750 2300
-F 0 "D16" H 5750 2120 50  0000 C CNN
-F 1 "1N4148W" H 5750 2480 50  0000 C CNN
-F 2 "Diode_SMD:D_SOD-123" H 5750 2300 50  0001 C CNN
-F 3 "" H 5750 2300 50  0001 C CNN
-F 4 "usbmove" H 5750 2300 50  0001 C CNN "Kit"
-	1    5750 2300
-	1    0    0    -1  
-$EndComp
-$Comp
-L usbmove:Conn_01x04 J33
-U 1 1 6AEE4EE4
-P 5650 3300
-F 0 "J33" H 5650 2970 50  0000 C CNN
-F 1 "PD_I2C" H 5650 3630 50  0000 C CNN
-F 2 "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical" H 5650 3300 50  0001 C CNN
-F 3 "" H 5650 3300 50  0001 C CNN
-F 4 "usbmove" H 5650 3300 50  0001 C CNN "Kit"
-	1    5650 3300
-	1    0    0    -1  
-$EndComp
-$Comp
-L usbmove:Conn_01x02 J34
-U 1 1 6AEA88A5
-P 5650 4350
-F 0 "J34" H 5650 4120 50  0000 C CNN
-F 1 "B2P-VH" H 5650 4580 50  0000 C CNN
-F 2 "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical" H 5650 4350 50  0001 C CNN
-F 3 "" H 5650 4350 50  0001 C CNN
-F 4 "usbmove" H 5650 4350 50  0001 C CNN "Kit"
-	1    5650 4350
-	1    0    0    -1  
-$EndComp
-$Comp
-L pi-additions:C C102
-U 1 1 6A82D81E
-P 5650 5250
-F 0 "C102" H 5650 5070 50  0000 C CNN
-F 1 "1uF" H 5650 5430 50  0000 C CNN
-F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" H 5650 5250 50  0001 C CNN
-F 3 "" H 5650 5250 50  0001 C CNN
-F 4 "usbmove" H 5650 5250 50  0001 C CNN "Kit"
-	1    5650 5250
-	1    0    0    -1  
-$EndComp
-$Comp
-L pi-additions:C C103
-U 1 1 6A7CC2B2
-P 5650 6100
-F 0 "C103" H 5650 5920 50  0000 C CNN
-F 1 "1uF" H 5650 6280 50  0000 C CNN
-F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" H 5650 6100 50  0001 C CNN
-F 3 "" H 5650 6100 50  0001 C CNN
-F 4 "usbmove" H 5650 6100 50  0001 C CNN "Kit"
-	1    5650 6100
+P 1800 4500
+F 0 "J25" H 1800 3940 50  0000 C CNN
+F 1 "USB4105" H 1800 3850 50  0000 C CNN
+F 2 "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal" H 1800 4500 50  0001 C CNN
+F 3 "" H 1800 4500 50  0001 C CNN
+F 4 "USB4105-GF-A" H 1800 4500 50  0001 C CNN "MPN"
+F 5 "GCT" H 1800 4500 50  0001 C CNN "Manufacturer"
+F 6 "C3020560" H 1800 4500 50  0001 C CNN "LCSC"
+F 7 "Pi addition" H 1800 4500 50  0001 C CNN "Kit"
+	1    1800 4500
 	1    0    0    -1  
 $EndComp
 $Comp
 L pi-additions:C C104
 U 1 1 6A6033F2
-P 5650 6950
-F 0 "C104" H 5650 6770 50  0000 C CNN
-F 1 "0.1uF" H 5650 7130 50  0000 C CNN
-F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" H 5650 6950 50  0001 C CNN
-F 3 "" H 5650 6950 50  0001 C CNN
-F 4 "usbmove" H 5650 6950 50  0001 C CNN "Kit"
-	1    5650 6950
-	1    0    0    -1  
+P 2900 2900
+F 0 "C104" V 2860 3130 40  0000 C CNN
+F 1 "0.1uF" V 2960 3130 40  0000 C CNN
+F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" V 2900 2900 50  0001 C CNN
+F 3 "" V 2900 2900 50  0001 C CNN
+F 4 "usbmove" V 2900 2900 50  0001 C CNN "Kit"
+	1    2900 2900
+	0    1    1    0  
 $EndComp
 $Comp
 L pi-additions:C C105
 U 1 1 6ABDBB70
-P 8750 1450
-F 0 "C105" H 8750 1270 50  0000 C CNN
-F 1 "4.7uF" H 8750 1630 50  0000 C CNN
-F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" H 8750 1450 50  0001 C CNN
-F 3 "" H 8750 1450 50  0001 C CNN
-F 4 "usbmove" H 8750 1450 50  0001 C CNN "Kit"
-	1    8750 1450
+P 3500 2900
+F 0 "C105" V 3460 3130 40  0000 C CNN
+F 1 "4.7uF" V 3560 3130 40  0000 C CNN
+F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" V 3500 2900 50  0001 C CNN
+F 3 "" V 3500 2900 50  0001 C CNN
+F 4 "usbmove" V 3500 2900 50  0001 C CNN "Kit"
+	1    3500 2900
+	0    1    1    0  
+$EndComp
+$Comp
+L usbmove:STUSB4500 U24
+U 1 1 6A2AC333
+P 6000 5000
+F 0 "U24" H 6000 5790 50  0000 C CNN
+F 1 "STUSB4500QTR" H 6000 4210 50  0000 C CNN
+F 2 "QFN-24-1EP_4x4mm_P0.5mm_EP2.70x2.70mm" H 6000 5000 50  0001 C CNN
+F 3 "" H 6000 5000 50  0001 C CNN
+F 4 "usbmove" H 6000 5000 50  0001 C CNN "Kit"
+	1    6000 5000
 	1    0    0    -1  
 $EndComp
 $Comp
 L pi-additions:R R98
 U 1 1 6AFB1A15
-P 8750 2300
-F 0 "R98" H 8750 2120 50  0000 C CNN
-F 1 "1k" H 8750 2480 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 2300 50  0001 C CNN
-F 3 "" H 8750 2300 50  0001 C CNN
-F 4 "usbmove" H 8750 2300 50  0001 C CNN "Kit"
-	1    8750 2300
-	1    0    0    -1  
+P 7400 3600
+F 0 "R98" V 7440 3410 40  0000 C CNN
+F 1 "1k" V 7340 3410 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" V 7400 3600 50  0001 C CNN
+F 3 "" V 7400 3600 50  0001 C CNN
+F 4 "usbmove" V 7400 3600 50  0001 C CNN "Kit"
+	1    7400 3600
+	0    -1    -1    0  
 $EndComp
 $Comp
 L pi-additions:R R99
 U 1 1 6A6F7D4A
-P 8750 3150
-F 0 "R99" H 8750 2970 50  0000 C CNN
-F 1 "470R" H 8750 3330 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 3150 50  0001 C CNN
-F 3 "" H 8750 3150 50  0001 C CNN
-F 4 "usbmove" H 8750 3150 50  0001 C CNN "Kit"
-	1    8750 3150
-	1    0    0    -1  
+P 4300 3500
+F 0 "R99" V 4340 3290 40  0000 C CNN
+F 1 "470R" V 4240 3290 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" V 4300 3500 50  0001 C CNN
+F 3 "" V 4300 3500 50  0001 C CNN
+F 4 "usbmove" V 4300 3500 50  0001 C CNN "Kit"
+	1    4300 3500
+	0    -1    -1    0  
 $EndComp
 $Comp
 L pi-additions:R R100
 U 1 1 6A6EEB4E
-P 8750 4000
-F 0 "R100" H 8750 3820 50  0000 C CNN
-F 1 "10k" H 8750 4180 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 4000 50  0001 C CNN
-F 3 "" H 8750 4000 50  0001 C CNN
-F 4 "usbmove" H 8750 4000 50  0001 C CNN "Kit"
-	1    8750 4000
-	1    0    0    -1  
+P 4600 4900
+F 0 "R100" H 4600 4730 40  0000 C CNN
+F 1 "10k" H 4600 5070 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 4600 4900 50  0001 C CNN
+F 3 "" H 4600 4900 50  0001 C CNN
+F 4 "usbmove" H 4600 4900 50  0001 C CNN "Kit"
+	1    4600 4900
+	-1    0    0    1  
+$EndComp
+$Comp
+L pi-additions:C C102
+U 1 1 6A82D81E
+P 7700 5900
+F 0 "C102" V 7660 6110 40  0000 C CNN
+F 1 "1uF" V 7760 6110 40  0000 C CNN
+F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" V 7700 5900 50  0001 C CNN
+F 3 "" V 7700 5900 50  0001 C CNN
+F 4 "usbmove" V 7700 5900 50  0001 C CNN "Kit"
+	1    7700 5900
+	0    1    1    0  
+$EndComp
+$Comp
+L pi-additions:C C103
+U 1 1 6A7CC2B2
+P 8300 5900
+F 0 "C103" V 8260 6110 40  0000 C CNN
+F 1 "1uF" V 8360 6110 40  0000 C CNN
+F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" V 8300 5900 50  0001 C CNN
+F 3 "" V 8300 5900 50  0001 C CNN
+F 4 "usbmove" V 8300 5900 50  0001 C CNN "Kit"
+	1    8300 5900
+	0    1    1    0  
+$EndComp
+$Comp
+L usbmove:Conn_01x04 J33
+U 1 1 6AEE4EE4
+P 2600 7100
+F 0 "J33" H 2600 6760 50  0000 C CNN
+F 1 "PD_I2C" H 2600 7440 50  0000 C CNN
+F 2 "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical" H 2600 7100 50  0001 C CNN
+F 3 "" H 2600 7100 50  0001 C CNN
+F 4 "usbmove" H 2600 7100 50  0001 C CNN "Kit"
+	1    2600 7100
+	-1    0    0    1  
 $EndComp
 $Comp
 L pi-additions:R R101
 U 1 1 6AC5E182
-P 8750 4850
-F 0 "R101" H 8750 4670 50  0000 C CNN
-F 1 "4.7k" H 8750 5030 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 4850 50  0001 C CNN
-F 3 "" H 8750 4850 50  0001 C CNN
-F 4 "usbmove" H 8750 4850 50  0001 C CNN "Kit"
-	1    8750 4850
-	1    0    0    -1  
+P 3700 6300
+F 0 "R101" V 3660 6510 40  0000 C CNN
+F 1 "4.7k" V 3760 6510 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" V 3700 6300 50  0001 C CNN
+F 3 "" V 3700 6300 50  0001 C CNN
+F 4 "usbmove" V 3700 6300 50  0001 C CNN "Kit"
+	1    3700 6300
+	0    1    1    0  
 $EndComp
 $Comp
 L pi-additions:R R102
 U 1 1 6A2E72EA
-P 8750 5700
-F 0 "R102" H 8750 5520 50  0000 C CNN
-F 1 "4.7k" H 8750 5880 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 5700 50  0001 C CNN
-F 3 "" H 8750 5700 50  0001 C CNN
-F 4 "usbmove" H 8750 5700 50  0001 C CNN "Kit"
-	1    8750 5700
+P 4300 6300
+F 0 "R102" V 4260 6510 40  0000 C CNN
+F 1 "4.7k" V 4360 6510 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" V 4300 6300 50  0001 C CNN
+F 3 "" V 4300 6300 50  0001 C CNN
+F 4 "usbmove" V 4300 6300 50  0001 C CNN "Kit"
+	1    4300 6300
+	0    1    1    0  
+$EndComp
+$Comp
+L usbmove:AO4407C Q2
+U 1 1 6A584171
+P 9200 2400
+F 0 "Q2" H 9200 2740 50  0000 C CNN
+F 1 "AO4407C" H 9200 2060 50  0000 C CNN
+F 2 "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" H 9200 2400 50  0001 C CNN
+F 3 "" H 9200 2400 50  0001 C CNN
+F 4 "usbmove" H 9200 2400 50  0001 C CNN "Kit"
+	1    9200 2400
 	1    0    0    -1  
 $EndComp
 $Comp
-L pi-additions:R R103
-U 1 1 6A2CC35E
-P 8750 6550
-F 0 "R103" H 8750 6370 50  0000 C CNN
-F 1 "10k" H 8750 6730 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 6550 50  0001 C CNN
-F 3 "" H 8750 6550 50  0001 C CNN
-F 4 "usbmove" H 8750 6550 50  0001 C CNN "Kit"
-	1    8750 6550
+L usbmove:Conn_01x02 J34
+U 1 1 6AEA88A5
+P 12800 2300
+F 0 "J34" H 12800 2540 50  0000 C CNN
+F 1 "B2P-VH" H 12800 2060 50  0000 C CNN
+F 2 "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical" H 12800 2300 50  0001 C CNN
+F 3 "" H 12800 2300 50  0001 C CNN
+F 4 "usbmove" H 12800 2300 50  0001 C CNN "Kit"
+	1    12800 2300
 	1    0    0    -1  
 $EndComp
 $Comp
 L pi-additions:R R104
 U 1 1 6AE5AA36
-P 11650 1450
-F 0 "R104" H 11650 1270 50  0000 C CNN
-F 1 "100k" H 11650 1630 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 1450 50  0001 C CNN
-F 3 "" H 11650 1450 50  0001 C CNN
-F 4 "usbmove" H 11650 1450 50  0001 C CNN "Kit"
-	1    11650 1450
-	1    0    0    -1  
+P 8000 3000
+F 0 "R104" V 8040 2790 40  0000 C CNN
+F 1 "100k" V 7940 2790 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" V 8000 3000 50  0001 C CNN
+F 3 "" V 8000 3000 50  0001 C CNN
+F 4 "usbmove" V 8000 3000 50  0001 C CNN "Kit"
+	1    8000 3000
+	0    -1    -1    0  
+$EndComp
+$Comp
+L pi-additions:R R103
+U 1 1 6A2CC35E
+P 8500 3900
+F 0 "R103" V 8540 3690 40  0000 C CNN
+F 1 "10k" V 8440 3690 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" V 8500 3900 50  0001 C CNN
+F 3 "" V 8500 3900 50  0001 C CNN
+F 4 "usbmove" V 8500 3900 50  0001 C CNN "Kit"
+	1    8500 3900
+	0    -1    -1    0  
+$EndComp
+$Comp
+L usbmove:D D16
+U 1 1 6AE15725
+P 9900 3500
+F 0 "D16" H 9900 3310 50  0000 C CNN
+F 1 "1N4148W" H 9900 3690 50  0000 C CNN
+F 2 "Diode_SMD:D_SOD-123" H 9900 3500 50  0001 C CNN
+F 3 "" H 9900 3500 50  0001 C CNN
+F 4 "usbmove" H 9900 3500 50  0001 C CNN "Kit"
+	1    9900 3500
+	-1    0    0    1  
 $EndComp
 $Comp
 L pi-additions:R R105
 U 1 1 6A9AA135
-P 11650 2300
-F 0 "R105" H 11650 2120 50  0000 C CNN
-F 1 "75k" H 11650 2480 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 2300 50  0001 C CNN
-F 3 "" H 11650 2300 50  0001 C CNN
-F 4 "usbmove" H 11650 2300 50  0001 C CNN "Kit"
-	1    11650 2300
+P 11000 3900
+F 0 "R105" V 11040 3690 40  0000 C CNN
+F 1 "75k" V 10940 3690 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" V 11000 3900 50  0001 C CNN
+F 3 "" V 11000 3900 50  0001 C CNN
+F 4 "usbmove" V 11000 3900 50  0001 C CNN "Kit"
+	1    11000 3900
+	0    -1    -1    0  
+$EndComp
+$Comp
+L pi-additions:R R108
+U 1 1 6AC06D52
+P 11000 5400
+F 0 "R108" V 10960 5610 40  0000 C CNN
+F 1 "20k" V 11060 5610 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" V 11000 5400 50  0001 C CNN
+F 3 "" V 11000 5400 50  0001 C CNN
+F 4 "usbmove" V 11000 5400 50  0001 C CNN "Kit"
+	1    11000 5400
+	0    1    1    0  
+$EndComp
+$Comp
+L usbmove:TLV431 U25
+U 1 1 6ACDF3BB
+P 12000 4700
+F 0 "U25" H 12000 4940 50  0000 C CNN
+F 1 "TLV431CSN1T1G" H 12000 4460 50  0000 C CNN
+F 2 "Package_TO_SOT_SMD:SOT-23_Handsoldering" H 12000 4700 50  0001 C CNN
+F 3 "" H 12000 4700 50  0001 C CNN
+F 4 "usbmove" H 12000 4700 50  0001 C CNN "Kit"
+	1    12000 4700
 	1    0    0    -1  
 $EndComp
 $Comp
 L pi-additions:R R106
 U 1 1 6AC5B11C
-P 11650 3150
-F 0 "R106" H 11650 2970 50  0000 C CNN
-F 1 "4.7k" H 11650 3330 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 3150 50  0001 C CNN
-F 3 "" H 11650 3150 50  0001 C CNN
-F 4 "usbmove" H 11650 3150 50  0001 C CNN "Kit"
-	1    11650 3150
-	1    0    0    -1  
+P 13000 4300
+F 0 "R106" V 13040 4090 40  0000 C CNN
+F 1 "4.7k" V 12940 4090 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" V 13000 4300 50  0001 C CNN
+F 3 "" V 13000 4300 50  0001 C CNN
+F 4 "usbmove" V 13000 4300 50  0001 C CNN "Kit"
+	1    13000 4300
+	0    -1    -1    0  
 $EndComp
 $Comp
 L pi-additions:R R107
 U 1 1 6AB2B70F
-P 11650 4000
-F 0 "R107" H 11650 3820 50  0000 C CNN
-F 1 "100k" H 11650 4180 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 4000 50  0001 C CNN
-F 3 "" H 11650 4000 50  0001 C CNN
-F 4 "usbmove" H 11650 4000 50  0001 C CNN "Kit"
-	1    11650 4000
-	1    0    0    -1  
+P 13000 3100
+F 0 "R107" V 13040 2890 40  0000 C CNN
+F 1 "100k" V 12940 2890 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" V 13000 3100 50  0001 C CNN
+F 3 "" V 13000 3100 50  0001 C CNN
+F 4 "usbmove" V 13000 3100 50  0001 C CNN "Kit"
+	1    13000 3100
+	0    -1    -1    0  
 $EndComp
 $Comp
-L pi-additions:R R108
-U 1 1 6AC06D52
-P 11650 4850
-F 0 "R108" H 11650 4670 50  0000 C CNN
-F 1 "20k" H 11650 5030 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 4850 50  0001 C CNN
-F 3 "" H 11650 4850 50  0001 C CNN
-F 4 "usbmove" H 11650 4850 50  0001 C CNN "Kit"
-	1    11650 4850
-	1    0    0    -1  
-$EndComp
-$Comp
-L pi-additions:R R109
-U 1 1 6ADD295D
-P 11650 5700
-F 0 "R109" H 11650 5520 50  0000 C CNN
-F 1 "430k" H 11650 5880 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 5700 50  0001 C CNN
-F 3 "" H 11650 5700 50  0001 C CNN
-F 4 "usbmove" H 11650 5700 50  0001 C CNN "Kit"
-	1    11650 5700
+L usbmove:MMBT3906 Q4
+U 1 1 6A529DBC
+P 14000 3700
+F 0 "Q4" H 14000 3940 50  0000 C CNN
+F 1 "MMBT3906" H 14000 3460 50  0000 C CNN
+F 2 "Package_TO_SOT_SMD:SOT-23_Handsoldering" H 14000 3700 50  0001 C CNN
+F 3 "" H 14000 3700 50  0001 C CNN
+F 4 "usbmove" H 14000 3700 50  0001 C CNN "Kit"
+	1    14000 3700
 	1    0    0    -1  
 $EndComp
 $Comp
 L pi-additions:R R110
 U 1 1 6A58C9EF
-P 11650 6550
-F 0 "R110" H 11650 6370 50  0000 C CNN
-F 1 "100k" H 11650 6730 50  0000 C CNN
-F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 6550 50  0001 C CNN
-F 3 "" H 11650 6550 50  0001 C CNN
-F 4 "usbmove" H 11650 6550 50  0001 C CNN "Kit"
-	1    11650 6550
+P 15000 4900
+F 0 "R110" V 14960 5110 40  0000 C CNN
+F 1 "100k" V 15060 5110 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" V 15000 4900 50  0001 C CNN
+F 3 "" V 15000 4900 50  0001 C CNN
+F 4 "usbmove" V 15000 4900 50  0001 C CNN "Kit"
+	1    15000 4900
+	0    1    1    0  
+$EndComp
+$Comp
+L usbmove:D D15
+U 1 1 6AEAFF93
+P 12700 6100
+F 0 "D15" H 12700 5910 50  0000 C CNN
+F 1 "1N4148W" H 12700 6290 50  0000 C CNN
+F 2 "Diode_SMD:D_SOD-123" H 12700 6100 50  0001 C CNN
+F 3 "" H 12700 6100 50  0001 C CNN
+F 4 "usbmove" H 12700 6100 50  0001 C CNN "Kit"
+	1    12700 6100
+	-1    0    0    1  
+$EndComp
+$Comp
+L pi-additions:R R109
+U 1 1 6ADD295D
+P 11700 6100
+F 0 "R109" H 11700 6270 40  0000 C CNN
+F 1 "430k" H 11700 5930 40  0000 C CNN
+F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11700 6100 50  0001 C CNN
+F 3 "" H 11700 6100 50  0001 C CNN
+F 4 "usbmove" H 11700 6100 50  0001 C CNN "Kit"
+	1    11700 6100
 	1    0    0    -1  
 $EndComp
-Text GLabel 1500 1550 0    40   BiDi ~ 0
-PI_GND
-Text GLabel 1500 1650 0    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 1500 1750 0    40   BiDi ~ 0
+$Comp
+L usbmove:PI_GND #PWR0400
+U 1 1 6BE1C707
+P 1300 4200
+F 0 "#PWR0400" H 1300 4450 50  0001 C CNN
+F 1 "PI_GND" V 1300 3950 40  0000 C CNN
+F 2 "" H 1300 4200 50  0001 C CNN
+F 3 "" H 1300 4200 50  0001 C CNN
+	1    1300 4200
+	0    1    1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0401
+U 1 1 6BCB0660
+P 1300 4900
+F 0 "#PWR0401" H 1300 5150 50  0001 C CNN
+F 1 "PI_GND" V 1300 4650 40  0000 C CNN
+F 2 "" H 1300 4900 50  0001 C CNN
+F 3 "" H 1300 4900 50  0001 C CNN
+	1    1300 4900
+	0    1    1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0402
+U 1 1 6B3BFFFD
+P 2300 4200
+F 0 "#PWR0402" H 2300 4450 50  0001 C CNN
+F 1 "PI_GND" V 2300 3950 40  0000 C CNN
+F 2 "" H 2300 4200 50  0001 C CNN
+F 3 "" H 2300 4200 50  0001 C CNN
+	1    2300 4200
+	0    -1    -1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0403
+U 1 1 6BA376E0
+P 2300 4900
+F 0 "#PWR0403" H 2300 5150 50  0001 C CNN
+F 1 "PI_GND" V 2300 4650 40  0000 C CNN
+F 2 "" H 2300 4900 50  0001 C CNN
+F 3 "" H 2300 4900 50  0001 C CNN
+	1    2300 4900
+	0    -1    -1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0404
+U 1 1 6B100543
+P 1800 3950
+F 0 "#PWR0404" H 1800 4200 50  0001 C CNN
+F 1 "PI_GND" H 1800 3780 40  0000 C CNN
+F 2 "" H 1800 3950 50  0001 C CNN
+F 3 "" H 1800 3950 50  0001 C CNN
+	1    1800 3950
+	-1    0    0    1  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0405
+U 1 1 6BC8BD59
+P 2900 3100
+F 0 "#PWR0405" H 2900 3350 50  0001 C CNN
+F 1 "PI_GND" H 2900 2930 40  0000 C CNN
+F 2 "" H 2900 3100 50  0001 C CNN
+F 3 "" H 2900 3100 50  0001 C CNN
+	1    2900 3100
+	1    0    0    -1  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0406
+U 1 1 6BD9E4CB
+P 3500 3100
+F 0 "#PWR0406" H 3500 3350 50  0001 C CNN
+F 1 "PI_GND" H 3500 2930 40  0000 C CNN
+F 2 "" H 3500 3100 50  0001 C CNN
+F 3 "" H 3500 3100 50  0001 C CNN
+	1    3500 3100
+	1    0    0    -1  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0407
+U 1 1 6BA308CB
+P 5250 5300
+F 0 "#PWR0407" H 5250 5550 50  0001 C CNN
+F 1 "PI_GND" V 5250 5050 40  0000 C CNN
+F 2 "" H 5250 5300 50  0001 C CNN
+F 3 "" H 5250 5300 50  0001 C CNN
+	1    5250 5300
+	0    1    1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0408
+U 1 1 6BE5520C
+P 5200 5600
+F 0 "#PWR0408" H 5200 5850 50  0001 C CNN
+F 1 "PI_GND" V 5200 5350 40  0000 C CNN
+F 2 "" H 5200 5600 50  0001 C CNN
+F 3 "" H 5200 5600 50  0001 C CNN
+	1    5200 5600
+	0    1    1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0409
+U 1 1 6BFEC6C1
+P 6750 4700
+F 0 "#PWR0409" H 6750 4950 50  0001 C CNN
+F 1 "PI_GND" V 6750 4450 40  0000 C CNN
+F 2 "" H 6750 4700 50  0001 C CNN
+F 3 "" H 6750 4700 50  0001 C CNN
+	1    6750 4700
+	0    -1    -1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0410
+U 1 1 6B5B8135
+P 6750 5500
+F 0 "#PWR0410" H 6750 5750 50  0001 C CNN
+F 1 "PI_GND" V 6750 5250 40  0000 C CNN
+F 2 "" H 6750 5500 50  0001 C CNN
+F 3 "" H 6750 5500 50  0001 C CNN
+	1    6750 5500
+	0    -1    -1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0411
+U 1 1 6B836785
+P 4400 4900
+F 0 "#PWR0411" H 4400 5150 50  0001 C CNN
+F 1 "PI_GND" V 4400 4650 40  0000 C CNN
+F 2 "" H 4400 4900 50  0001 C CNN
+F 3 "" H 4400 4900 50  0001 C CNN
+	1    4400 4900
+	0    1    1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0412
+U 1 1 6B60E557
+P 7700 6100
+F 0 "#PWR0412" H 7700 6350 50  0001 C CNN
+F 1 "PI_GND" H 7700 5930 40  0000 C CNN
+F 2 "" H 7700 6100 50  0001 C CNN
+F 3 "" H 7700 6100 50  0001 C CNN
+	1    7700 6100
+	1    0    0    -1  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0413
+U 1 1 6BCDF92D
+P 8300 6100
+F 0 "#PWR0413" H 8300 6350 50  0001 C CNN
+F 1 "PI_GND" H 8300 5930 40  0000 C CNN
+F 2 "" H 8300 6100 50  0001 C CNN
+F 3 "" H 8300 6100 50  0001 C CNN
+	1    8300 6100
+	1    0    0    -1  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0414
+U 1 1 6B0A56EC
+P 2900 7250
+F 0 "#PWR0414" H 2900 7500 50  0001 C CNN
+F 1 "PI_GND" V 2900 7000 40  0000 C CNN
+F 2 "" H 2900 7250 50  0001 C CNN
+F 3 "" H 2900 7250 50  0001 C CNN
+	1    2900 7250
+	0    -1    -1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0415
+U 1 1 6B12D032
+P 12500 2350
+F 0 "#PWR0415" H 12500 2600 50  0001 C CNN
+F 1 "PI_GND" V 12500 2100 40  0000 C CNN
+F 2 "" H 12500 2350 50  0001 C CNN
+F 3 "" H 12500 2350 50  0001 C CNN
+	1    12500 2350
+	0    1    1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0416
+U 1 1 6B66F651
+P 11000 5600
+F 0 "#PWR0416" H 11000 5850 50  0001 C CNN
+F 1 "PI_GND" H 11000 5430 40  0000 C CNN
+F 2 "" H 11000 5600 50  0001 C CNN
+F 3 "" H 11000 5600 50  0001 C CNN
+	1    11000 5600
+	1    0    0    -1  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0417
+U 1 1 6B830975
+P 12400 4750
+F 0 "#PWR0417" H 12400 5000 50  0001 C CNN
+F 1 "PI_GND" V 12400 4500 40  0000 C CNN
+F 2 "" H 12400 4750 50  0001 C CNN
+F 3 "" H 12400 4750 50  0001 C CNN
+	1    12400 4750
+	0    -1    -1    0  
+$EndComp
+$Comp
+L usbmove:PI_GND #PWR0418
+U 1 1 6B47409B
+P 15000 5100
+F 0 "#PWR0418" H 15000 5350 50  0001 C CNN
+F 1 "PI_GND" H 15000 4930 40  0000 C CNN
+F 2 "" H 15000 5100 50  0001 C CNN
+F 3 "" H 15000 5100 50  0001 C CNN
+	1    15000 5100
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5200 5600 5300 5600
+Wire Wire Line
+	5200 5600 5200 5500
+Wire Wire Line
+	2250 4200 2300 4200
+Wire Wire Line
+	1300 4200 1350 4200
+Wire Wire Line
+	5250 5300 5300 5300
+Wire Wire Line
+	4400 4900 4450 4900
+Wire Wire Line
+	12350 4750 12400 4750
+Wire Wire Line
+	3500 3050 3500 3100
+Wire Wire Line
+	7700 6050 7700 6100
+Wire Wire Line
+	1300 4900 1350 4900
+Wire Wire Line
+	8300 6050 8300 6100
+Wire Wire Line
+	2850 7250 2900 7250
+Wire Wire Line
+	1800 3950 1800 4000
+Wire Wire Line
+	5200 5500 5300 5500
+Wire Wire Line
+	11000 5550 11000 5600
+Wire Wire Line
+	15000 5050 15000 5100
+Wire Wire Line
+	2900 3050 2900 3100
+Wire Wire Line
+	2250 4900 2300 4900
+Wire Wire Line
+	12500 2350 12550 2350
+Wire Wire Line
+	6700 5500 6750 5500
+Wire Wire Line
+	6700 4700 6750 4700
+Wire Wire Line
+	4250 4400 4250 3700
+Wire Wire Line
+	4250 4400 5250 4400
+Wire Wire Line
+	4250 3700 850 3700
+Wire Wire Line
+	850 3700 850 4400
+Wire Wire Line
+	5250 4400 5250 4500
+Wire Wire Line
+	5250 4400 5300 4400
+Wire Wire Line
+	850 4400 1350 4400
+Wire Wire Line
+	5250 4500 5300 4500
+Wire Wire Line
+	4400 4650 4400 4700
+Wire Wire Line
+	4400 4650 5250 4650
+Wire Wire Line
+	4400 4700 2250 4700
+Wire Wire Line
+	5250 4700 5250 4800
+Wire Wire Line
+	5250 4700 5250 4650
+Wire Wire Line
+	5250 4700 5300 4700
+Wire Wire Line
+	5250 4800 5300 4800
+Wire Wire Line
+	9600 2250 9650 2250
+Wire Wire Line
+	9650 2250 9650 1700
+Wire Wire Line
+	9650 2250 9650 2350
+Wire Wire Line
+	9650 2350 9600 2350
+Wire Wire Line
+	9650 2350 9650 2450
+Wire Wire Line
+	9650 2450 9600 2450
+Wire Wire Line
+	9650 2450 9650 2550
+Wire Wire Line
+	9650 2550 9600 2550
+Wire Wire Line
+	10950 1700 9650 1700
+Wire Wire Line
+	10950 1700 11000 1700
+Wire Wire Line
+	10950 1700 10950 2250
+Wire Wire Line
+	12550 2250 10950 2250
+Wire Wire Line
+	8500 3500 8500 3750
+Wire Wire Line
+	8500 3500 9650 3500
+Wire Wire Line
+	8500 3500 8500 3200
+Wire Wire Line
+	8800 2550 8500 2550
+Wire Wire Line
+	8500 2550 8500 3200
+Wire Wire Line
+	8500 3200 8000 3200
+Wire Wire Line
+	8000 3200 8000 3150
+Wire Wire Line
+	2900 2700 3500 2700
+Wire Wire Line
+	2900 2700 2750 2700
+Wire Wire Line
+	2900 2700 2900 2750
+Wire Wire Line
+	1250 4300 1350 4300
+Wire Wire Line
+	1250 4300 1250 4800
+Wire Wire Line
+	6700 4400 6750 4400
+Wire Wire Line
+	6750 4400 6750 3300
+Wire Wire Line
+	6750 3300 7400 3300
+Wire Wire Line
+	6750 3300 4300 3300
+Wire Wire Line
+	14350 3650 14400 3650
+Wire Wire Line
+	14400 3650 14400 2900
+Wire Wire Line
+	8000 2800 8000 2450
+Wire Wire Line
+	8000 2800 7400 2800
+Wire Wire Line
+	8000 2800 8000 2850
+Wire Wire Line
+	2750 2700 2750 4800
+Wire Wire Line
+	13000 2900 13000 2950
+Wire Wire Line
+	13000 2900 14400 2900
+Wire Wire Line
+	13000 2900 11000 2900
+Wire Wire Line
+	7400 3300 7400 3450
+Wire Wire Line
+	7400 3300 7400 2800
+Wire Wire Line
+	1250 4800 1350 4800
+Wire Wire Line
+	1250 4800 850 4800
+Wire Wire Line
+	850 4800 850 5250
+Wire Wire Line
+	3500 2700 4300 2700
+Wire Wire Line
+	3500 2700 3500 2750
+Wire Wire Line
+	4300 2700 4300 3300
+Wire Wire Line
+	2750 5250 2750 4800
+Wire Wire Line
+	2750 5250 850 5250
+Wire Wire Line
+	2250 4300 2350 4300
+Wire Wire Line
+	2750 4800 2350 4800
+Wire Wire Line
+	8750 2350 8750 2250
+Wire Wire Line
+	8750 2350 8800 2350
+Wire Wire Line
+	8750 2350 8750 2450
+Wire Wire Line
+	2350 4300 2350 4800
+Wire Wire Line
+	2350 4800 2250 4800
+Wire Wire Line
+	11000 3750 11000 3150
+Wire Wire Line
+	11000 2900 11000 3150
+Wire Wire Line
+	8700 2450 8750 2450
+Wire Wire Line
+	8700 2450 8000 2450
+Wire Wire Line
+	8700 2450 8700 3150
+Wire Wire Line
+	8750 2450 8800 2450
+Wire Wire Line
+	11000 3150 8700 3150
+Wire Wire Line
+	4300 3300 4300 3350
+Wire Wire Line
+	8750 2250 8800 2250
+Wire Wire Line
+	5300 4900 4750 4900
+Wire Wire Line
+	12450 6100 11850 6100
+Wire Wire Line
+	13000 4650 12350 4650
+Wire Wire Line
+	13000 4650 13000 4450
+Wire Wire Line
+	13000 3650 13000 3250
+Wire Wire Line
+	13000 3650 13650 3650
+Wire Wire Line
+	13000 3650 13000 4150
+Wire Wire Line
+	7400 4800 7400 3750
+Wire Wire Line
+	7400 4800 6700 4800
+Wire Wire Line
+	4300 6500 3700 6500
+Wire Wire Line
+	4300 6500 4300 6450
+Wire Wire Line
+	3700 7150 2850 7150
+Wire Wire Line
+	3700 7150 3700 6500
+Wire Wire Line
+	3700 6450 3700 6500
+Wire Wire Line
+	7700 5750 7700 4500
+Wire Wire Line
+	7700 4500 6700 4500
+Wire Wire Line
+	4300 3650 4300 3700
+Wire Wire Line
+	4300 3700 5150 3700
+Wire Wire Line
+	5150 3700 5150 5200
+Wire Wire Line
+	5150 5200 5300 5200
+Wire Wire Line
+	8500 4050 8500 4900
+Wire Wire Line
+	6700 4900 8500 4900
+Wire Wire Line
+	11000 4650 11000 5250
+Wire Wire Line
+	11000 4650 11000 4050
+Wire Wire Line
+	11000 4650 11500 4650
+Wire Wire Line
+	11650 4650 11500 4650
+Wire Wire Line
+	11500 6100 11550 6100
+Wire Wire Line
+	11500 6100 11500 4650
+Wire Wire Line
+	8300 4600 8300 5750
+Wire Wire Line
+	8300 4600 6700 4600
+Wire Wire Line
+	4300 6050 2900 6050
+Wire Wire Line
+	4300 6050 4300 5100
+Wire Wire Line
+	4300 6050 4300 6150
+Wire Wire Line
+	4300 5100 5300 5100
+Wire Wire Line
+	2900 6050 2900 6950
+Wire Wire Line
+	2850 6950 2900 6950
+Wire Wire Line
+	3700 6100 3700 6150
+Wire Wire Line
+	3700 6100 3550 6100
+Wire Wire Line
+	3700 6100 3700 5550
+Wire Wire Line
+	5300 5000 4750 5000
+Wire Wire Line
+	4750 5000 4750 5550
+Wire Wire Line
+	4750 5550 3700 5550
+Wire Wire Line
+	2850 7050 3550 7050
+Wire Wire Line
+	3550 6100 3550 7050
+Wire Wire Line
+	14500 3500 13400 3500
+Wire Wire Line
+	14500 3500 14500 3750
+Wire Wire Line
+	15000 3750 14500 3750
+Wire Wire Line
+	15000 3750 15000 4750
+Wire Wire Line
+	13400 3500 13400 6100
+Wire Wire Line
+	13400 3500 10150 3500
+Wire Wire Line
+	13400 6100 12950 6100
+Wire Wire Line
+	14500 3750 14350 3750
+Connection ~ 5200 5600
+Connection ~ 5250 4400
+Connection ~ 5250 4700
+Connection ~ 9650 2250
+Connection ~ 9650 2350
+Connection ~ 9650 2450
+Connection ~ 10950 1700
+Connection ~ 8500 3500
+Connection ~ 8500 3200
+Connection ~ 2900 2700
+Connection ~ 6750 3300
+Connection ~ 8000 2800
+Connection ~ 13000 2900
+Connection ~ 7400 3300
+Connection ~ 1250 4800
+Connection ~ 3500 2700
+Connection ~ 2750 4800
+Connection ~ 8750 2350
+Connection ~ 2350 4800
+Connection ~ 8700 2450
+Connection ~ 8750 2450
+Connection ~ 11000 3150
+Connection ~ 4300 3300
+Connection ~ 13000 3650
+Connection ~ 3700 6500
+Connection ~ 11000 4650
+Connection ~ 11500 4650
+Connection ~ 4300 6050
+Connection ~ 3700 6100
+Connection ~ 13400 3500
+Connection ~ 14500 3750
+Text GLabel 11000 1700 2    50   BiDi ~ 0
+PI_5V
+NoConn ~ 1350 4500
+NoConn ~ 1350 4600
+NoConn ~ 1350 4700
+NoConn ~ 2250 4400
+NoConn ~ 2250 4500
+NoConn ~ 2250 4600
+NoConn ~ 5300 4600
+NoConn ~ 5300 5400
+NoConn ~ 6700 5000
+NoConn ~ 6700 5100
+NoConn ~ 6700 5200
+NoConn ~ 6700 5300
+NoConn ~ 6700 5400
+Text Label 850 3700 0    50   ~ 0
 J25_CC1
-NoConn ~ 1500 1850
-NoConn ~ 1500 1950
-NoConn ~ 1500 2050
-Text GLabel 1500 2150 0    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 1500 2250 0    40   BiDi ~ 0
-PI_GND
-Text GLabel 2400 1550 2    40   BiDi ~ 0
-PI_GND
-Text GLabel 2400 1650 2    40   BiDi ~ 0
-J25_VBUS
-NoConn ~ 2400 1750
-NoConn ~ 2400 1850
-NoConn ~ 2400 1950
-Text GLabel 2400 2050 2    40   BiDi ~ 0
+Text Label 2800 4700 0    50   ~ 0
 J25_CC2
-Text GLabel 2400 2150 2    40   BiDi ~ 0
+Text Label 8500 3500 0    50   ~ 0
+VBUS_GATE
+Text Label 11000 2900 0    50   ~ 0
 J25_VBUS
-Text GLabel 2400 2250 2    40   BiDi ~ 0
-PI_GND
-Text GLabel 1950 1350 1    40   BiDi ~ 0
-PI_GND
-Text GLabel 1500 3050 0    40   BiDi ~ 0
-J25_CC1
-Text GLabel 1500 3150 0    40   BiDi ~ 0
-J25_CC1
-NoConn ~ 1500 3250
-Text GLabel 1500 3350 0    40   BiDi ~ 0
-J25_CC2
-Text GLabel 1500 3450 0    40   BiDi ~ 0
-J25_CC2
-Text GLabel 1500 3550 0    40   BiDi ~ 0
+Text Label 4800 4900 0    50   ~ 0
 STUSB_RESET
-Text GLabel 1500 3650 0    40   BiDi ~ 0
-STUSB_SCL
-Text GLabel 1500 3750 0    40   BiDi ~ 0
-STUSB_SDA
-Text GLabel 1500 3850 0    40   BiDi ~ 0
-STUSB_DISCH
-Text GLabel 1500 3950 0    40   BiDi ~ 0
-PI_GND
-NoConn ~ 1500 4050
-Text GLabel 1500 4150 0    40   BiDi ~ 0
-PI_GND
-Text GLabel 1500 4250 0    40   BiDi ~ 0
-PI_GND
-Text GLabel 2900 3050 2    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 2900 3150 2    40   BiDi ~ 0
-STUSB_VREG_2V7
-Text GLabel 2900 3250 2    40   BiDi ~ 0
-STUSB_VREG_1V2
-Text GLabel 2900 3350 2    40   BiDi ~ 0
-PI_GND
-Text GLabel 2900 3450 2    40   BiDi ~ 0
-STUSB_VBUS_SENSE
-Text GLabel 2900 3550 2    40   BiDi ~ 0
-VBUS_EN_SNK
-NoConn ~ 2900 3650
-NoConn ~ 2900 3750
-NoConn ~ 2900 3850
-NoConn ~ 2900 3950
-NoConn ~ 2900 4050
-Text GLabel 2900 4150 2    40   BiDi ~ 0
-PI_GND
-Text GLabel 1500 5100 0    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 1500 5200 0    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 1500 5300 0    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 1500 5400 0    40   BiDi ~ 0
-VBUS_GATE
-Text GLabel 2300 5100 2    40   BiDi ~ 0
-PI_5V
-Text GLabel 2300 5200 2    40   BiDi ~ 0
-PI_5V
-Text GLabel 2300 5300 2    40   BiDi ~ 0
-PI_5V
-Text GLabel 2300 5400 2    40   BiDi ~ 0
-PI_5V
-Text GLabel 1500 6250 0    40   BiDi ~ 0
-OVP_PBASE
-Text GLabel 2200 6250 2    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 2200 6350 2    40   BiDi ~ 0
-OVP_CLAMP
-Text GLabel 1500 7200 0    40   BiDi ~ 0
-OVP_REF
-Text GLabel 2200 7200 2    40   BiDi ~ 0
-OVP_COL
-Text GLabel 2200 7300 2    40   BiDi ~ 0
-PI_GND
-Text GLabel 5500 1450 0    40   BiDi ~ 0
-OVP_CLAMP
-Text GLabel 6000 1450 2    40   BiDi ~ 0
+Text Label 11900 6100 0    50   ~ 0
 OVP_HYST
-Text GLabel 5500 2300 0    40   BiDi ~ 0
-OVP_CLAMP
-Text GLabel 6000 2300 2    40   BiDi ~ 0
-VBUS_GATE
-Text GLabel 5400 3150 0    40   BiDi ~ 0
-PI_GND
-Text GLabel 5400 3250 0    40   BiDi ~ 0
-STUSB_3V3
-Text GLabel 5400 3350 0    40   BiDi ~ 0
-STUSB_SCL
-Text GLabel 5400 3450 0    40   BiDi ~ 0
-STUSB_SDA
-Text GLabel 5400 4300 0    40   BiDi ~ 0
-PI_5V
-Text GLabel 5400 4400 0    40   BiDi ~ 0
-PI_GND
-Text GLabel 5500 5250 0    40   BiDi ~ 0
-STUSB_VREG_2V7
-Text GLabel 5800 5250 2    40   BiDi ~ 0
-PI_GND
-Text GLabel 5500 6100 0    40   BiDi ~ 0
-STUSB_VREG_1V2
-Text GLabel 5800 6100 2    40   BiDi ~ 0
-PI_GND
-Text GLabel 5500 6950 0    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 5800 6950 2    40   BiDi ~ 0
-PI_GND
-Text GLabel 8600 1450 0    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 8900 1450 2    40   BiDi ~ 0
-PI_GND
-Text GLabel 8600 2300 0    40   BiDi ~ 0
-STUSB_VBUS_SENSE
-Text GLabel 8900 2300 2    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 8600 3150 0    40   BiDi ~ 0
-STUSB_DISCH
-Text GLabel 8900 3150 2    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 8600 4000 0    40   BiDi ~ 0
-STUSB_RESET
-Text GLabel 8900 4000 2    40   BiDi ~ 0
-PI_GND
-Text GLabel 8600 4850 0    40   BiDi ~ 0
-STUSB_SCL
-Text GLabel 8900 4850 2    40   BiDi ~ 0
-STUSB_3V3
-Text GLabel 8600 5700 0    40   BiDi ~ 0
-STUSB_SDA
-Text GLabel 8900 5700 2    40   BiDi ~ 0
-STUSB_3V3
-Text GLabel 8600 6550 0    40   BiDi ~ 0
-VBUS_EN_SNK
-Text GLabel 8900 6550 2    40   BiDi ~ 0
-VBUS_GATE
-Text GLabel 11500 1450 0    40   BiDi ~ 0
-VBUS_GATE
-Text GLabel 11800 1450 2    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 11500 2300 0    40   BiDi ~ 0
-OVP_REF
-Text GLabel 11800 2300 2    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 11500 3150 0    40   BiDi ~ 0
+Text Label 12400 4650 0    50   ~ 0
 OVP_COL
-Text GLabel 11800 3150 2    40   BiDi ~ 0
+Text Label 13000 3650 0    50   ~ 0
 OVP_PBASE
-Text GLabel 11500 4000 0    40   BiDi ~ 0
-OVP_PBASE
-Text GLabel 11800 4000 2    40   BiDi ~ 0
-J25_VBUS
-Text GLabel 11500 4850 0    40   BiDi ~ 0
+Text Label 6750 4800 0    50   ~ 0
+STUSB_VBUS_SENSE
+Text Label 3750 6500 0    50   ~ 0
+STUSB_3V3
+Text Label 6800 4500 0    50   ~ 0
+STUSB_VREG_2V7
+Text Label 4350 3700 0    50   ~ 0
+STUSB_DISCH
+Text Label 7450 4900 0    50   ~ 0
+VBUS_EN_SNK
+Text Label 11000 4650 0    50   ~ 0
 OVP_REF
-Text GLabel 11800 4850 2    40   BiDi ~ 0
-PI_GND
-Text GLabel 11500 5700 0    40   BiDi ~ 0
-OVP_REF
-Text GLabel 11800 5700 2    40   BiDi ~ 0
-OVP_HYST
-Text GLabel 11500 6550 0    40   BiDi ~ 0
+Text Label 7600 4600 0    50   ~ 0
+STUSB_VREG_1V2
+Text Label 2900 6050 0    50   ~ 0
+STUSB_SDA
+Text Label 3700 5550 0    50   ~ 0
+STUSB_SCL
+Text Label 10200 3500 0    50   ~ 0
 OVP_CLAMP
-Text GLabel 11800 6550 2    40   BiDi ~ 0
-PI_GND
-Text Notes 1200 8200 0    50   ~ 0
-usbmove USB-C PD power path, drawn from board lock 91ddb082 on 2026-12-14. Connectivity is by global labels named like the board nets.
-Text Notes 1200 8350 0    50   ~ 0
-Not manufacture-ready. Values, pin nets and footprint fields copied from the board (U24 board footprint has no library nickname).
-Text Notes 1200 8500 0    50   ~ 0
+Text Notes 700 10293 0    50   ~ 0
+usbmove USB-C PD power path (STUSB4500 PD sink -> AO4407C load switch with TLV431/MMBT3906 over-voltage clamp -> J34 JST VH to the Pi). Drawn from board lock 91ddb082.
+Text Notes 700 10413 0    50   ~ 0
+Wired version 2026-12-15: pins on this sheet are joined by drawn wires and junctions. PI_5V leaves this sheet by one global label; PI_GND uses PI_GND power symbols (global net, also on sheet Pi USB).
+Text Notes 700 10533 0    50   ~ 0
+Not manufacture-ready. Values, pin nets and footprint fields copied from the board.
+Text Notes 700 10653 0    50   ~ 0
 U24 STUSB4500 pins (DS12499): 1 CC1DB 2 CC1 3 NC 4 CC2 5 CC2DB 6 RESET 7 SCL 8 SDA 9 DISCH 10 GND 11 ATTACH 12 ADDR0 13 ADDR1 14 POWER_OK3 15 GPIO 16 VBUS_EN_SNK 17 A_B_SIDE 18 VBUS_VS_DISCH 19 ALERT 20 POWER_OK2 21 VREG_1V2 22 VSYS 23 VREG_2V7 24 VDD.
 $EndSCHEMATC
