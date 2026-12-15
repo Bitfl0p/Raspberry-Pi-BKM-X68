@@ -1,6 +1,6 @@
 # BOM notes
 
-This `bom/` folder now tracks the **usbmove** lineage (the Oversight fix on `_lock_42272b50`: U25 SN1 pinout, clamp-only hysteresis, one 10 kΩ Rp, ELNONE 5 A CC pigtail), not the pre-move main board (`a2fe503d`).
+This `bom/` folder now tracks the **Raspberry BKM68** lineage (the Oversight fix on `_lock_42272b50`: U25 SN1 pinout, clamp-only hysteresis, one 10 kΩ Rp, ELNONE 5 A CC pigtail), not the pre-move main board (`a2fe503d`).
 
 The files here (`BOM.csv`, `jlc-BOM.csv`, `jlc-CPL.csv`) were updated again on 11 Nov 2026 (America/New_York) for the 42272b50 Oversight fix: U25 pinout in the notes is now SN1 1=REF, 2=Cathode, 3=Anode; D16 (1N4148W C81598, rot 180) and R110 (100 kΩ C149504) were added for clamp-only hysteresis; R107 moved to (88.2, 137.6); W5 is one 10 kΩ Rp on plug CC (A5) only; W4 is the ELNONE B0CGVNG7Y4 5 A 6-wire pigtail (CC1/CC2 brought out, 20 AWG power, USD 7.99 / two, in stock), and the unverified Maixbomr 2-pin entry was removed. Q4 collector is OVP_CLAMP. `usb_max_current_enable=1` remains. Off-board kit rows stay in BOM.csv only. Mid Y = −board Y. D16 CPL Rotation=180 (pin 1 cathode east).
 

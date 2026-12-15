@@ -1,4 +1,4 @@
-# BKM-68X derivative card with Raspberry Pi 5 video (usbmove)
+# BKM-68X derivative card with Raspberry Pi 5 video (Raspberry BKM68)
 
 > **Status: NOT ready to manufacture.** See the status section below before using any of these files.
 
@@ -37,7 +37,7 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
 
 ## Status: NOT ready to manufacture
 
-- This is the **current locked usbmove version**, sha256 `91ddb082bd26ffca425f3336412505af856e953244df213036b853a6796f3a76`. It is **not** the older commit **a2fe503d**, which is retired.
+- This is the **current locked Raspberry BKM68 version**, sha256 `91ddb082bd26ffca425f3336412505af856e953244df213036b853a6796f3a76`. It is **not** the older commit **a2fe503d**, which is retired.
 - Card Oversight passed this lock for **assembly labels** only. That is not manufacturing approval.
 - **Open decisions (waiting for Mariel):**
   - Pi mount orientation: face-up with a ribbon, or face-down. J32 as drawn is only correct for a straight 1:1 ribbon to a face-up Pi.
@@ -61,7 +61,7 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
 | `assembly/bkm-68x-simple-assembly-F.pdf` | Assembly drawing |
 | `faceplate/` | Rear faceplate drawing (first draft) |
 | `bkm-68x-simple-gerbers-91ddb082.zip` | Gerbers for lock 91ddb082, for review only |
-| `WHAT-CHANGED.md` | Change history of the usbmove work |
+| `WHAT-CHANGED.md` | Change history of the Raspberry BKM68 work |
 | `OUTPUT-BNCS.md` | Note on the removed output BNCs |
 | `LICENCE.txt` | CERN Open Hardware Licence v2 - Weakly Reciprocal |
 

@@ -36,7 +36,7 @@ F 0 "U24" H 2200 2870 50  0000 C CNN
 F 1 "STUSB4500QTR" H 2200 4430 50  0000 C CNN
 F 2 "QFN-24-1EP_4x4mm_P0.5mm_EP2.70x2.70mm" H 2200 3650 50  0001 C CNN
 F 3 "" H 2200 3650 50  0001 C CNN
-F 4 "usbmove" H 2200 3650 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 2200 3650 50  0001 C CNN "Kit"
 	1    2200 3650
 	1    0    0    -1  
 $EndComp
@@ -48,7 +48,7 @@ F 0 "Q2" H 1900 4920 50  0000 C CNN
 F 1 "AO4407C" H 1900 5580 50  0000 C CNN
 F 2 "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" H 1900 5250 50  0001 C CNN
 F 3 "" H 1900 5250 50  0001 C CNN
-F 4 "usbmove" H 1900 5250 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 1900 5250 50  0001 C CNN "Kit"
 	1    1900 5250
 	1    0    0    -1  
 $EndComp
@@ -60,7 +60,7 @@ F 0 "Q4" H 1850 6070 50  0000 C CNN
 F 1 "MMBT3906" H 1850 6530 50  0000 C CNN
 F 2 "Package_TO_SOT_SMD:SOT-23_Handsoldering" H 1850 6300 50  0001 C CNN
 F 3 "" H 1850 6300 50  0001 C CNN
-F 4 "usbmove" H 1850 6300 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 1850 6300 50  0001 C CNN "Kit"
 	1    1850 6300
 	1    0    0    -1  
 $EndComp
@@ -72,7 +72,7 @@ F 0 "U25" H 1850 7020 50  0000 C CNN
 F 1 "TLV431CSN1T1G" H 1850 7480 50  0000 C CNN
 F 2 "Package_TO_SOT_SMD:SOT-23_Handsoldering" H 1850 7250 50  0001 C CNN
 F 3 "" H 1850 7250 50  0001 C CNN
-F 4 "usbmove" H 1850 7250 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 1850 7250 50  0001 C CNN "Kit"
 	1    1850 7250
 	1    0    0    -1  
 $EndComp
@@ -84,7 +84,7 @@ F 0 "D15" H 5750 1270 50  0000 C CNN
 F 1 "1N4148W" H 5750 1630 50  0000 C CNN
 F 2 "Diode_SMD:D_SOD-123" H 5750 1450 50  0001 C CNN
 F 3 "" H 5750 1450 50  0001 C CNN
-F 4 "usbmove" H 5750 1450 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 5750 1450 50  0001 C CNN "Kit"
 	1    5750 1450
 	1    0    0    -1  
 $EndComp
@@ -96,7 +96,7 @@ F 0 "D16" H 5750 2120 50  0000 C CNN
 F 1 "1N4148W" H 5750 2480 50  0000 C CNN
 F 2 "Diode_SMD:D_SOD-123" H 5750 2300 50  0001 C CNN
 F 3 "" H 5750 2300 50  0001 C CNN
-F 4 "usbmove" H 5750 2300 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 5750 2300 50  0001 C CNN "Kit"
 	1    5750 2300
 	1    0    0    -1  
 $EndComp
@@ -108,7 +108,7 @@ F 0 "J33" H 5650 2970 50  0000 C CNN
 F 1 "PD_I2C" H 5650 3630 50  0000 C CNN
 F 2 "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical" H 5650 3300 50  0001 C CNN
 F 3 "" H 5650 3300 50  0001 C CNN
-F 4 "usbmove" H 5650 3300 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 5650 3300 50  0001 C CNN "Kit"
 	1    5650 3300
 	1    0    0    -1  
 $EndComp
@@ -120,7 +120,7 @@ F 0 "J34" H 5650 4120 50  0000 C CNN
 F 1 "B2P-VH" H 5650 4580 50  0000 C CNN
 F 2 "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical" H 5650 4350 50  0001 C CNN
 F 3 "" H 5650 4350 50  0001 C CNN
-F 4 "usbmove" H 5650 4350 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 5650 4350 50  0001 C CNN "Kit"
 	1    5650 4350
 	1    0    0    -1  
 $EndComp
@@ -132,7 +132,7 @@ F 0 "C102" H 5650 5070 50  0000 C CNN
 F 1 "1uF" H 5650 5430 50  0000 C CNN
 F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" H 5650 5250 50  0001 C CNN
 F 3 "" H 5650 5250 50  0001 C CNN
-F 4 "usbmove" H 5650 5250 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 5650 5250 50  0001 C CNN "Kit"
 	1    5650 5250
 	1    0    0    -1  
 $EndComp
@@ -144,7 +144,7 @@ F 0 "C103" H 5650 5920 50  0000 C CNN
 F 1 "1uF" H 5650 6280 50  0000 C CNN
 F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" H 5650 6100 50  0001 C CNN
 F 3 "" H 5650 6100 50  0001 C CNN
-F 4 "usbmove" H 5650 6100 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 5650 6100 50  0001 C CNN "Kit"
 	1    5650 6100
 	1    0    0    -1  
 $EndComp
@@ -156,7 +156,7 @@ F 0 "C104" H 5650 6770 50  0000 C CNN
 F 1 "0.1uF" H 5650 7130 50  0000 C CNN
 F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" H 5650 6950 50  0001 C CNN
 F 3 "" H 5650 6950 50  0001 C CNN
-F 4 "usbmove" H 5650 6950 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 5650 6950 50  0001 C CNN "Kit"
 	1    5650 6950
 	1    0    0    -1  
 $EndComp
@@ -168,7 +168,7 @@ F 0 "C105" H 8750 1270 50  0000 C CNN
 F 1 "4.7uF" H 8750 1630 50  0000 C CNN
 F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" H 8750 1450 50  0001 C CNN
 F 3 "" H 8750 1450 50  0001 C CNN
-F 4 "usbmove" H 8750 1450 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 8750 1450 50  0001 C CNN "Kit"
 	1    8750 1450
 	1    0    0    -1  
 $EndComp
@@ -180,7 +180,7 @@ F 0 "R98" H 8750 2120 50  0000 C CNN
 F 1 "1k" H 8750 2480 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 2300 50  0001 C CNN
 F 3 "" H 8750 2300 50  0001 C CNN
-F 4 "usbmove" H 8750 2300 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 8750 2300 50  0001 C CNN "Kit"
 	1    8750 2300
 	1    0    0    -1  
 $EndComp
@@ -192,7 +192,7 @@ F 0 "R99" H 8750 2970 50  0000 C CNN
 F 1 "470R" H 8750 3330 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 3150 50  0001 C CNN
 F 3 "" H 8750 3150 50  0001 C CNN
-F 4 "usbmove" H 8750 3150 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 8750 3150 50  0001 C CNN "Kit"
 	1    8750 3150
 	1    0    0    -1  
 $EndComp
@@ -204,7 +204,7 @@ F 0 "R100" H 8750 3820 50  0000 C CNN
 F 1 "10k" H 8750 4180 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 4000 50  0001 C CNN
 F 3 "" H 8750 4000 50  0001 C CNN
-F 4 "usbmove" H 8750 4000 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 8750 4000 50  0001 C CNN "Kit"
 	1    8750 4000
 	1    0    0    -1  
 $EndComp
@@ -216,7 +216,7 @@ F 0 "R101" H 8750 4670 50  0000 C CNN
 F 1 "4.7k" H 8750 5030 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 4850 50  0001 C CNN
 F 3 "" H 8750 4850 50  0001 C CNN
-F 4 "usbmove" H 8750 4850 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 8750 4850 50  0001 C CNN "Kit"
 	1    8750 4850
 	1    0    0    -1  
 $EndComp
@@ -228,7 +228,7 @@ F 0 "R102" H 8750 5520 50  0000 C CNN
 F 1 "4.7k" H 8750 5880 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 5700 50  0001 C CNN
 F 3 "" H 8750 5700 50  0001 C CNN
-F 4 "usbmove" H 8750 5700 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 8750 5700 50  0001 C CNN "Kit"
 	1    8750 5700
 	1    0    0    -1  
 $EndComp
@@ -240,7 +240,7 @@ F 0 "R103" H 8750 6370 50  0000 C CNN
 F 1 "10k" H 8750 6730 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 8750 6550 50  0001 C CNN
 F 3 "" H 8750 6550 50  0001 C CNN
-F 4 "usbmove" H 8750 6550 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 8750 6550 50  0001 C CNN "Kit"
 	1    8750 6550
 	1    0    0    -1  
 $EndComp
@@ -252,7 +252,7 @@ F 0 "R104" H 11650 1270 50  0000 C CNN
 F 1 "100k" H 11650 1630 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 1450 50  0001 C CNN
 F 3 "" H 11650 1450 50  0001 C CNN
-F 4 "usbmove" H 11650 1450 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 11650 1450 50  0001 C CNN "Kit"
 	1    11650 1450
 	1    0    0    -1  
 $EndComp
@@ -264,7 +264,7 @@ F 0 "R105" H 11650 2120 50  0000 C CNN
 F 1 "75k" H 11650 2480 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 2300 50  0001 C CNN
 F 3 "" H 11650 2300 50  0001 C CNN
-F 4 "usbmove" H 11650 2300 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 11650 2300 50  0001 C CNN "Kit"
 	1    11650 2300
 	1    0    0    -1  
 $EndComp
@@ -276,7 +276,7 @@ F 0 "R106" H 11650 2970 50  0000 C CNN
 F 1 "4.7k" H 11650 3330 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 3150 50  0001 C CNN
 F 3 "" H 11650 3150 50  0001 C CNN
-F 4 "usbmove" H 11650 3150 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 11650 3150 50  0001 C CNN "Kit"
 	1    11650 3150
 	1    0    0    -1  
 $EndComp
@@ -288,7 +288,7 @@ F 0 "R107" H 11650 3820 50  0000 C CNN
 F 1 "100k" H 11650 4180 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 4000 50  0001 C CNN
 F 3 "" H 11650 4000 50  0001 C CNN
-F 4 "usbmove" H 11650 4000 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 11650 4000 50  0001 C CNN "Kit"
 	1    11650 4000
 	1    0    0    -1  
 $EndComp
@@ -300,7 +300,7 @@ F 0 "R108" H 11650 4670 50  0000 C CNN
 F 1 "20k" H 11650 5030 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 4850 50  0001 C CNN
 F 3 "" H 11650 4850 50  0001 C CNN
-F 4 "usbmove" H 11650 4850 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 11650 4850 50  0001 C CNN "Kit"
 	1    11650 4850
 	1    0    0    -1  
 $EndComp
@@ -312,7 +312,7 @@ F 0 "R109" H 11650 5520 50  0000 C CNN
 F 1 "430k" H 11650 5880 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 5700 50  0001 C CNN
 F 3 "" H 11650 5700 50  0001 C CNN
-F 4 "usbmove" H 11650 5700 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 11650 5700 50  0001 C CNN "Kit"
 	1    11650 5700
 	1    0    0    -1  
 $EndComp
@@ -324,7 +324,7 @@ F 0 "R110" H 11650 6370 50  0000 C CNN
 F 1 "100k" H 11650 6730 50  0000 C CNN
 F 2 "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" H 11650 6550 50  0001 C CNN
 F 3 "" H 11650 6550 50  0001 C CNN
-F 4 "usbmove" H 11650 6550 50  0001 C CNN "Kit"
+F 4 "Raspberry BKM68" H 11650 6550 50  0001 C CNN "Kit"
 	1    11650 6550
 	1    0    0    -1  
 $EndComp
@@ -516,7 +516,7 @@ OVP_CLAMP
 Text GLabel 11800 6550 2    40   BiDi ~ 0
 PI_GND
 Text Notes 1200 8200 0    50   ~ 0
-usbmove USB-C PD power path, drawn from board lock 91ddb082 on 2026-12-14. Connectivity is by global labels named like the board nets.
+Raspberry BKM68 USB-C PD power path, drawn from board lock 91ddb082 on 2026-12-14. Connectivity is by global labels named like the board nets.
 Text Notes 1200 8350 0    50   ~ 0
 Not manufacture-ready. Values, pin nets and footprint fields copied from the board (U24 board footprint has no library nickname).
 Text Notes 1200 8500 0    50   ~ 0

@@ -78,7 +78,7 @@ $EndSheet
 $Sheet
 S 6400 4500 2800 1300
 U 6AAD97A0
-F0 "usbmove power" 60
+F0 "Raspberry BKM68 power" 60
 F1 "usbmove-power.sch" 60
 $EndSheet
 $EndSCHEMATC

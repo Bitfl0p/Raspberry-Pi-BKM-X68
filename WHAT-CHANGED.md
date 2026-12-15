@@ -871,3 +871,8 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 - fpga.sch: added +3V3 and GND global labels on the U19 unit B VCC and GND pins. Before, these common pins produced extra one-pin nets.
 - Result (by pad grouping, KiCad 5.1.12 export against the board's pad nets): parts 264/264, 0 on one side only, 0 value mismatches, 0 footprint mismatches, 0 pin-net mismatches. All 219 multi-pin nets have the same members and the same names. ERC: 0 errors, 39 warnings.
 - Not changed: the .kicad_pcb, the gerbers, the BOM files. The netlist was not imported into the board.
+
+### Note 2026-12-15 (America/New_York): project/card name is now Raspberry BKM68 (formerly usbmove)
+- The project/card name is now **Raspberry BKM68**, formerly usbmove. Prose references to the old project name were changed to Raspberry BKM68 in README.md, bom/BOM-NOTES.md (the top current-status line), bom/TBD-proposals.md, faceplate/README.md, the sym-lib-table description text, and the text note on the USB-C PD power sheet.
+- File names keep "usbmove": `usbmove-power.sch`, `usbmove.lib`, `usbmove.dcm`, and `schematic-plots/usbmove-power-wired.pdf`. The `usbmove` symbol library name was not changed. The hierarchical sheet name "usbmove power" was renamed to "Raspberry BKM68 power", and the symbol "Kit" field value "usbmove" on the 25 power-path symbols was changed to "Raspberry BKM68". `bkm-68x-simple.net` was re-exported with KiCad 5.1.12 to reflect these changes. Earlier entries in this file, in bom/BOM-NOTES.md and in OUTPUT-BNCS.md keep the historical usbmove names and paths.
+- Not changed: the .kicad_pcb (sha256 91ddb082…3a76), the gerbers, the BOM CSV files. The netlist was not imported into the board.
