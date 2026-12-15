@@ -19,17 +19,21 @@ The current board file is `bkm-68x-simple.kicad_pcb`, lock **91ddb082** (sha256 
 - **Output BNCs removed.** The four output (loop-through) BNCs **J13, J15, J16 and J17 are not on the board**. The four **input** BNCs **J1-J4** (PR/R, Y/G, PB/B, EXT. SYNC) are still there. See `OUTPUT-BNCS.md`.
 - **Audio not fitted.** The audio parts **U21, J27 and J28 are not on the board**.
 
-## Important: the schematic and netlist are out of date
+## Schematic and netlist: synced to the board (2026-12-14)
 
-The schematic sheets (`*.sch`) and the netlist (`bkm-68x-simple.net`) in this repository come from the earlier main project. **They were not updated for the usbmove board.** They still show:
+The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-14 so that they match board lock 91ddb082 (`bkm-68x-simple.kicad_pcb`, unchanged). The netlist was exported with KiCad 5.1.12 eeschema and compared with the board pad by pad:
 
-- PI_5V on J32 pins 2 and 4 (netlist net `PI_5V` lists J32 pins 2 and 4),
-- the output BNCs J13, J15, J16 and J17,
-- the audio parts U21, J27 and J28,
+- **Parts:** 264 in the schematic, 264 on the board, same references. Values and footprints match for every part.
+- **Connections:** all 219 nets that join two or more pins have the same pins and the same net names as the board. 0 pin-net mismatches.
+- **J32** (40-pin Pi header) has **no PI_5V**. Pins 1, 2 and 4 have no net, as on the board. The Pi gets 5 V through **J34** (JST VH B2P-VH: pin 1 PI_5V, pin 2 PI_GND).
+- **Removed:** output BNCs J13, J15, J16 and J17, and the old 5.1 kOhm Rd resistors R91 and R92. Audio U21, J27 and J28 were already gone. The input BNCs J1-J4 are kept.
+- **Added:** the new sheet `usbmove-power.sch` holds the USB-C PD power path: J25 (USB4105 USB-C, moved here from the Pi USB sheet), U24 STUSB4500, Q2 AO4407C load switch, the overvoltage clamp (U25 TLV431, Q4 MMBT3906, D15/D16, R105-R110), J33 programming header, J34, C102-C105 and R98-R104. Their symbols are in the new `usbmove.lib`, which is registered in `sym-lib-table`.
+- `pi-usb.sch` was redrawn. `usbmove-power.sch` and `pi-usb.sch` connect every pin with a global label named exactly like the board net, not with drawn wires. Hejnfelt's original sheets are unchanged except that J13/J15/J16/J17 were removed and two labels were added on U19 so its second unit's VCC and GND pins are on +3V3 and GND.
+- **ERC (KiCad 5.1.12):** 0 errors and 39 warnings. The warnings are unconnected or undriven pins, most of them carried over from the original design.
+- Known differences, all name-only on single pins: on the board, the unused SW3-SW6 pin 3 pads are still called `Net-(J13-Pad1)` ... `Net-(J17-Pad1)`. In the schematic they are unconnected pins. U24's footprint field has no library name, the same as on the board.
+- The board outline (230.4 x 233.5 mm) is a PCB property and is not in the schematic.
 
-and they do **not** contain J34.
-
-**The board file is the current design.** Do not import or update the board from this netlist, because that would bring back the removed connections. Updating the schematic to match the board is still to be done.
+**The board file is still the master.** If you ever run *Update PCB from Schematic*, match by reference, not by timestamp. Several footprints on the board (J25, J26, J32, J33, J34, U24, H3-H6 and the new power-path parts) carry empty or copied timestamps, so a timestamp match would mispair them. Check the result before you save.
 
 ## Status: NOT ready to manufacture
 
@@ -50,8 +54,8 @@ and they do **not** contain J34.
 | Path | What it is |
 |---|---|
 | `bkm-68x-simple.kicad_pcb` | Current board, lock 91ddb082 |
-| `bkm-68x-simple.pro`, `*.sch` | KiCad 5.1 project and schematic sheets (schematic out of date, see above) |
-| `bkm-68x-simple.net` | Old netlist (out of date, do not import) |
+| `bkm-68x-simple.pro`, `*.sch` | KiCad 5.1 project and schematic sheets (synced to the board 2026-12-14, see above); `usbmove-power.sch` is the USB-C PD power path |
+| `bkm-68x-simple.net` | Netlist exported from the synced schematic with KiCad 5.1.12 (matches the board; the board is still the master) |
 | `*.lib`, `*.dcm`, `sym-lib-table`, `fp-lib-table`, `*.pretty`, ... | Project symbol and footprint libraries |
 | `bom/` | Parts lists: `BOM.csv`, `jlc-BOM.csv`, `jlc-CPL.csv`, notes and TBD proposals |
 | `assembly/bkm-68x-simple-assembly-F.pdf` | Assembly drawing |

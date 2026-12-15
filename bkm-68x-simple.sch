@@ -3,7 +3,7 @@ EELAYER 30 0
 EELAYER END
 $Descr A4 11693 8268
 encoding utf-8
-Sheet 1 6
+Sheet 1 7
 Title "BKM-68X Alternative"
 Date ""
 Rev ""
@@ -74,5 +74,11 @@ S 6400 2500 2800 1700
 U 61A0B001
 F0 "Pi USB" 60
 F1 "pi-usb.sch" 60
+$EndSheet
+$Sheet
+S 6400 4500 2800 1300
+U 6AAD97A0
+F0 "usbmove power" 60
+F1 "usbmove-power.sch" 60
 $EndSheet
 $EndSCHEMATC

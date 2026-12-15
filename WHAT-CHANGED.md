@@ -862,3 +862,12 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 ### Note 2026-11-14 5:10 PM ET (America/New_York), _lock_91ddb082
 - Oversight passed the assembly-label fix. Stale zip bkm-68x-simple-gerbers-4f800378.zip moved to _old/zips/. The only upload zip is bkm-68x-simple-gerbers-91ddb082.zip.
 - Correction to the 91ddb082 write-up: 7 of the 15 origin-only refs are small parts (for example C48, D10, R12, R77, R84, R107), not large packages. J passes the courtyard metric on Oversight's measure.
+
+### Note 2026-12-14 10:50 PM ET (America/New_York): schematic synced to board lock 91ddb082
+- The schematic was brought into line with `bkm-68x-simple.kicad_pcb` (sha256 91ddb082…3a76, unchanged before and after). Tool: KiCad 5.1.12 from the localhost/kicad:5.1.12 image, run through an overlay chroot of the image layers, because podman is not installed. The netlist was exported from eeschema 5.1.12 (Tools > Generate Netlist, driven headless on Xvfb). `bkm-68x-simple.net` is that export.
+- Removed: J13, J15, J16, J17 (output BNCs, video sheet), R91, R92 (Rd, pi-usb sheet).
+- Added on the new sheet `usbmove-power.sch`: U24 STUSB4500QTR, Q2 AO4407C, Q4 MMBT3906, U25 TLV431CSN1T1G, D15, D16 1N4148W, J33 PD_I2C, J34 B2P-VH, C102-C105, R98-R110. J25 was moved there from pi-usb.sch. New symbol library: `usbmove.lib`.
+- pi-usb.sch was redrawn with global labels named like the board nets. J32 pins 1, 2 and 4 have no net, so PI_5V is no longer on the header. The broken Conn_02x20 symbol in pi-additions.lib (its pin lines were run together, so J32 dropped out of the netlist) was rewritten.
+- fpga.sch: added +3V3 and GND global labels on the U19 unit B VCC and GND pins. Before, these common pins produced extra one-pin nets.
+- Result (by pad grouping, KiCad 5.1.12 export against the board's pad nets): parts 264/264, 0 on one side only, 0 value mismatches, 0 footprint mismatches, 0 pin-net mismatches. All 219 multi-pin nets have the same members and the same names. ERC: 0 errors, 39 warnings.
+- Not changed: the .kicad_pcb, the gerbers, the BOM files. The netlist was not imported into the board.

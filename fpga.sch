@@ -3,7 +3,7 @@ EELAYER 30 0
 EELAYER END
 $Descr A3 16535 11693
 encoding utf-8
-Sheet 5 5
+Sheet 5 7
 Title "BKM-68X Alternative"
 Date ""
 Rev ""
@@ -3542,4 +3542,8 @@ Wire Wire Line
 	6300 2950 6350 2950
 Wire Bus Line
 	1100 700  1100 5600
+Text GLabel 6850 3450 1    50   Input ~ 0
++3V3
+Text GLabel 6850 3100 3    50   Input ~ 0
+GND
 $EndSCHEMATC
