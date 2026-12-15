@@ -680,4 +680,12 @@ Text Notes 1200 13250 0    50   ~ 0
 R97 is the single PI_GND to GND tie. U22 pin 4 is NC, DS39724. J32 is the Pi 5 2x20. J26 is still only the 3-pin power header.
 Text Notes 1200 13400 0    50   ~ 0
 GPIO 1 DE goes straight to U20 BLANK. Logic 0 blanks and logic 1 is the picture, so there is no inverter. U23 is a 74LVC1G02 NOR: SYNC is low when H or V is high.
+Text Notes 11200 1100 0    60   ~ 0
+HDMI: OFF-BOARD. Digital only, no HDMI copper or circuitry on this card.
+Text Notes 11200 1280 0    60   ~ 0
+Pi 5 micro-HDMI (Type D) -> 300 mm panel-mount cable (BOM W1, Farsince FSP1003) -> HDMI Type A jack on the rear faceplate
+Text Notes 11200 1460 0    60   ~ 0
+(cutout 16.8 x 22.3 mm at board Y 164.25, M3 screws 29.0 mm pitch).
+Text Notes 11200 1640 0    60   ~ 0
+The board reserves the rear-edge box x 51.54-91.54, y 146-182.5 labelled HDMI PANEL KEEPOUT (no copper).
 $EndSCHEMATC
