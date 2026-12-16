@@ -882,3 +882,9 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 - Only KiCad 5 text notes were added. No symbol, footprint, net, connector, wire or label was added. Tool: KiCad 5.1.12 eeschema from the localhost/kicad:5.1.12 image, run through the overlay chroot, used for the netlist export, ERC and plot checks.
 - Result: the KiCad 5.1.12 netlist export is identical to the pre-change export and to the committed `bkm-68x-simple.net` apart from the date and source/library paths. ERC: 0 errors, 39 warnings, unchanged, and the ERC report is identical to the pre-change report apart from its date.
 - Not changed: the .kicad_pcb (sha256 91ddb082…3a76, including the HDMI PANEL KEEPOUT silk), the gerbers, the BOM files, `bkm-68x-simple.net`. The netlist was not imported into the board. Nothing was pushed.
+
+### Note 2026-12-16 (America/New_York): project pictures added to the README
+- Added seven pictures in `docs/images/`: illustrative 3D renders of the board (angled view, top view, and a Raspberry Pi 5 mounted face-up), labelled overview pictures of the root, Pi USB and Raspberry BKM68 power schematic sheets, and the before/after picture of the J32 relocation experiment.
+- Updated `README.md` with a visual overview near the top that shows these pictures, so visitors and reviewers can immediately see the board layout, the schematic overviews and the current J32 work on the repository front page. The README notes that the 3D renders are illustrative, and that the J32 west-side relocation is an in-progress experiment on a board copy. All existing README text, links and the license and credit were kept.
+- The three large renders were scaled down to 1800 pixels wide so the page loads faster. The schematic pictures and the J32 picture are unchanged copies at full resolution.
+- Not changed: the .kicad_pcb (sha256 91ddb082…3a76), the schematics, the gerbers, the BOM files and the netlist. The netlist was not imported into the board.

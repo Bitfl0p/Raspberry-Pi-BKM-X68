@@ -2,6 +2,40 @@
 
 > **Status: NOT ready to manufacture.** See the status section below before using any of these files.
 
+## Visual overview
+
+These pictures show the board, the schematic overview, and the current J32 placement experiment. The 3D renders are **illustrative**: they are pictures made to show the layout, not manufacturing drawings. The J32 west-side relocation is an **in-progress experiment on a copy of the board**. The locked board file in this repository (`bkm-68x-simple.kicad_pcb`, lock 91ddb082) is unchanged.
+
+### Board renders (illustrative)
+
+| Angled view | Top view |
+|---|---|
+| ![Illustrative angled 3D render of the Raspberry BKM68 board](docs/images/01-hero-angled.png) | ![Illustrative top-view 3D render of the Raspberry BKM68 board](docs/images/02-top.png) |
+
+**Raspberry Pi 5 mounted face-up (illustrative).** The Pi sits over the mount area. On the locked board, J32 is still under the Pi.
+
+![Illustrative angled 3D render of a Raspberry Pi 5 mounted face-up on the board](docs/images/05-pi5-mounted-angled.png)
+
+### Schematic overview
+
+**Root sheet.** Overview of the schematic sheets.
+
+![Labelled overview of the schematic root sheet](docs/images/schematic-root-overview.png)
+
+**Pi USB sheet.** Pi header J32, the ADV7123 video DAC (U20), and the off-board HDMI note.
+
+![Labelled overview of the Pi USB schematic sheet](docs/images/schematic-pi-usb-dac.png)
+
+**Raspberry BKM68 power sheet.** USB-C PD power inlet and the 5 V supply to the Pi.
+
+![Labelled overview of the Raspberry BKM68 power schematic sheet](docs/images/schematic-pi-power.png)
+
+### J32 relocation experiment (board copy only)
+
+Before and after of moving J32 from under the Pi to the west side of the Pi, on a copy of the board. This is an in-progress experiment. The locked board file is unchanged. The picture is illustrative.
+
+![Illustrative before and after of the J32 relocation experiment on a board copy](docs/images/14-j32-moved-before-after.png)
+
 ## What this board is
 
 This is a modified version of **Martin Hejnfelt's BKM-68X alternative input board**, an open-hardware replacement input card for Sony BVM-A broadcast monitors. It keeps Hejnfelt's card outline, **230.4 x 233.5 mm** (checked on the board outline layer), and adds a way for a **Raspberry Pi 5** to send video to the monitor: the Pi's DPI (parallel display) output goes into the **ADV7123 video DAC, U20**, which turns it into the analogue video the card passes on to the monitor.
@@ -61,6 +95,7 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
 | `assembly/bkm-68x-simple-assembly-F.pdf` | Assembly drawing |
 | `faceplate/` | Rear faceplate drawing (first draft) |
 | `bkm-68x-simple-gerbers-91ddb082.zip` | Gerbers for lock 91ddb082, for review only |
+| `docs/images/` | Illustrative board renders, labelled schematic overviews, and the J32 relocation before/after picture shown above |
 | `WHAT-CHANGED.md` | Change history of the Raspberry BKM68 work |
 | `OUTPUT-BNCS.md` | Note on the removed output BNCs |
 | `LICENCE.txt` | CERN Open Hardware Licence v2 - Weakly Reciprocal |
