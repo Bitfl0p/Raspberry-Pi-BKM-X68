@@ -31,7 +31,7 @@ Each sheet has a full-sheet overview, followed by close-ups of its main parts.
 [Overview](schematics/1-root/00-overview.png): the top-level sheet, which shows how the seven sheets fit together as links to the other sheets.
 - [Original card sheets](schematics/1-root/01-root-a.png): links to the four sheets that make up Hejnfelt's original card (video, connectors, power supply and FPGA).
 - [Raspberry Pi sheets](schematics/1-root/02-root-b.png): links to the two sheets added for the Raspberry Pi 5 version (Pi USB and the USB-C power section).
-- Labelled versions with a large sheet number, file name and short description inside each link: [overview](schematics/1-root/00-overview-labelled.png), [original card sheets](schematics/1-root/01-root-a-labelled.png), [Raspberry Pi sheets](schematics/1-root/02-root-b-labelled.png).
+- Labelled versions with a large sheet number, file name and short description inside each link (the overview also marks the blank title-block fields "Company: (blank)", "Date: (blank)" and "(blank)" next to Rev): [overview](schematics/1-root/00-overview-labelled.png), [original card sheets](schematics/1-root/01-root-a-labelled.png), [Raspberry Pi sheets](schematics/1-root/02-root-b-labelled.png).
 
 ### Sheet 2/7: Video
 [Overview](schematics/2-video/00-overview.png): Hejnfelt's video path, from the BNC inputs through the amplifiers and sync handling to the output switches.
@@ -44,12 +44,14 @@ Each sheet has a full-sheet overview, followed by close-ups of its main parts.
 - [Sync buffers](schematics/2-video/07-video-sync-buffers.png): buffers that drive the sync lines to the monitor.
 - [Level normaliser](schematics/2-video/08-video-isl4089.png): sets the green/luma signal level using the sync timing.
 
+- Labelled overview: [overview labelled](schematics/2-video/00-overview-labelled.png). It marks the blank title-block fields: "Company: (blank)", "Date: (blank)" and "(blank)" next to Rev.
 ### Sheet 3/7: Connectors
 [Overview](schematics/3-connectors/00-overview.png): the two 100-pin connectors that plug the card into the monitor.
 - [First monitor connector](schematics/3-connectors/01-conn-cn985.png): carries video and sync to the monitor.
 - [Second monitor connector](schematics/3-connectors/02-conn-cn986.png): carries the power rails, the monitor's data bus and the programming (JTAG) lines.
 - [Monitor JTAG header](schematics/3-connectors/03-conn-j12.png): a small header for the monitor-side programming lines.
 
+- Labelled overview: [overview labelled](schematics/3-connectors/00-overview-labelled.png). It marks the blank title-block fields: "Company: (blank)", "Date: (blank)" and "(blank)" next to Rev.
 ### Sheet 4/7: Powersupply
 [Overview](schematics/4-powersupply/00-overview.png): the card's own power supplies, fed from the monitor.
 - [3.3 V regulator](schematics/4-powersupply/01-pwr-3v3.png): makes the 3.3 V supply for the digital logic.
@@ -58,6 +60,7 @@ Each sheet has a full-sheet overview, followed by close-ups of its main parts.
 - [Analog supplies](schematics/4-powersupply/04-pwr-analog.png): filtering and the +5 V and -5 V supplies for the analog video circuits.
 - [FPGA power pins](schematics/4-powersupply/05-pwr-fpga.png): the FPGA's power pins and their small capacitors.
 
+- Labelled overview: [overview labelled](schematics/4-powersupply/00-overview-labelled.png). It marks the blank title-block fields: "Company: (blank)", "Date: (blank)" and "(blank)" next to Rev.
 ### Sheet 5/7: FPGA
 [Overview](schematics/5-fpga/00-overview.png): the FPGA chip that talks to the monitor, with its buffers, clock, programming header and buttons.
 - [Data bus input buffers](schematics/5-fpga/01-fpga-ad-in.png): bring the monitor's data bus into the FPGA.
@@ -72,6 +75,7 @@ Each sheet has a full-sheet overview, followed by close-ups of its main parts.
 - [Decoupling capacitors](schematics/5-fpga/10-fpga-decoupling.png): small capacitors on the FPGA's 3.3 V supply.
 - [Configuration and sync outputs](schematics/5-fpga/11-fpga-bank8.png): FPGA setup resistors and the sync outputs.
 
+- Labelled overview: [overview labelled](schematics/5-fpga/00-overview-labelled.png). It marks the blank title-block fields: "Company: (blank)", "Date: (blank)" and "(blank)" next to Rev.
 ### Sheet 6/7: Pi USB
 [Overview](schematics/6-pi-usb/00-overview.png): the Raspberry Pi 5 additions. The Pi's digital video comes in on its 40-pin header and a video DAC chip turns it into analog video for the card.
 - [HDMI note](schematics/6-pi-usb/01-piusb-hdmi-note.png): the note on this sheet explaining that HDMI is off-board: Pi 5 micro-HDMI, then the 300 mm panel cable (W1, Farsince FSP1003), then an HDMI Type A jack on the rear faceplate.
@@ -84,6 +88,7 @@ Each sheet has a full-sheet overview, followed by close-ups of its main parts.
 - [Ground link](schematics/6-pi-usb/08-piusb-r97.png): a zero-ohm link joining the card ground to the Pi ground.
 - [Pi mounting holes](schematics/6-pi-usb/09-piusb-holes.png): the four mounting holes for the Raspberry Pi 5.
 
+- Labelled overview: [overview labelled](schematics/6-pi-usb/00-overview-labelled.png). It marks the blank company field in the title block as "Company: (blank)".
 ### Sheet 7/7: Raspberry BKM68 power
 [Overview](schematics/7-raspberry-bkm68-power/00-overview.png): the power section that feeds the Pi from USB-C.
 - [USB-C power inlet](schematics/7-raspberry-bkm68-power/01-pwr5-j25.png): the USB-C socket where power comes in.
@@ -92,3 +97,5 @@ Each sheet has a full-sheet overview, followed by close-ups of its main parts.
 - [Load switch](schematics/7-raspberry-bkm68-power/04-pwr5-q2.png): a transistor switch that connects USB-C power through to the Pi.
 - [Over-voltage protection](schematics/7-raspberry-bkm68-power/05-pwr5-ovp.png): turns the switch off if the input voltage is too high.
 - [Pi power connector](schematics/7-raspberry-bkm68-power/06-pwr5-j34.png): the 2-pin connector that sends 5 V to the Raspberry Pi 5.
+
+- Labelled overview: [overview labelled](schematics/7-raspberry-bkm68-power/00-overview-labelled.png). It marks the blank company field in the title block as "Company: (blank)".

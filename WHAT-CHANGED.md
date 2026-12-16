@@ -901,6 +901,11 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 - Only those 7 `Comp` lines changed (one line per file). The Title lines, Date, Rev, Comment fields (including `Comment1 "Derivative. CERN-OHL-W. Additions are not Martin Hejnfelt's."` on `pi-usb.sch` and `usbmove-power.sch`), Hejnfelt's credit, the CERN-OHL-W notes, and every symbol, wire, net and text note are unchanged.
 - Not changed: the .kicad_pcb (sha256 91ddb082…3a76; its title block still says "L33T TEK / www.immerhax.com" because the board is locked), the gerbers, the BOM files, `bkm-68x-simple.net`. The netlist was not imported into the board. Nothing was pushed.
 
+### Note 2026-12-15 (America/New_York): labelled schematic sheet images added
+- Added a labelled overview picture (`00-overview-labelled.png`) for each of the 7 schematic sheets under `visuals/schematics/`, refreshed the existing sheet overview pictures, and linked the labelled overviews from `visuals/README.md`. The labelled overviews mark the blank title-block fields, such as "Company: (blank)".
+- Why: so each schematic sheet can be understood at a glance from a labelled picture, and so the pictures match the schematic title blocks after "L33T TEK" was removed from the company field.
+- Not changed: the .kicad_pcb (sha256 91ddb082…3a76), the schematics, the gerbers, the BOM files, the netlist and the README pictures in `docs/images/`.
+
 ### Note 2026-12-16 (America/New_York): project pictures added to the README
 - Added seven pictures in `docs/images/`: illustrative 3D renders of the board (angled view, top view, and a Raspberry Pi 5 mounted face-up), labelled overview pictures of the root, Pi USB and Raspberry BKM68 power schematic sheets, and the before/after picture of the J32 relocation experiment.
 - Updated `README.md` with a visual overview near the top that shows these pictures, so visitors and reviewers can immediately see the board layout, the schematic overviews and the current J32 work on the repository front page. The README notes that the 3D renders are illustrative, and that the J32 west-side relocation is an in-progress experiment on a board copy. All existing README text, links and the license and credit were kept.
