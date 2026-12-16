@@ -890,6 +890,12 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 - ERC (KiCad 5.1.12 eeschema, overlay chroot): 0 errors, 39 warnings, unchanged, and the ERC report is identical to the pre-change report apart from its date.
 - Not changed: the .kicad_pcb (sha256 91ddb082…3a76), the gerbers, the BOM files, `bkm-68x-simple.net`. The netlist was not imported into the board. Nothing was pushed.
 
+### Note 2026-12-15 (America/New_York): visuals folder added
+- Added `visuals/`: 4 3D renders (`visuals/renders/`), every schematic sheet overview and close-up (`visuals/schematics/<n-sheet>/`, including the HDMI off-board note crop `6-pi-usb/01-piusb-hdmi-note.png` and the three root-sheet versions with labels drawn inside the sheet links, `1-root/*-labelled.png`), `visuals/manifest.md`, `visuals/model-assignments.csv`, and a new plain-language index `visuals/README.md`. Scratch folders (`_old-*`, `_retitled-preview`, `sch-boxed`, `work`, `p3d`, `venv`, the COPY .kicad_pcb) were not included.
+- The schematic images were rendered from the wired-schematic branch. The same image set is used on both branches, as `visuals/README.md` says.
+- The root and video overviews show the renamed schematic title "Raspberry Pi BKM 68X". Images are unchanged originals; the folder is about 25 MB, so nothing was downscaled.
+- Not changed: the .kicad_pcb (sha256 91ddb082…3a76), the gerbers, the schematics, the BOM files. The netlist was not imported into the board. Nothing was pushed.
+
 ### Note 2026-12-16 (America/New_York): project pictures added to the README
 - Added seven pictures in `docs/images/`: illustrative 3D renders of the board (angled view, top view, and a Raspberry Pi 5 mounted face-up), labelled overview pictures of the root, Pi USB and Raspberry BKM68 power schematic sheets, and the before/after picture of the J32 relocation experiment.
 - Updated `README.md` with a visual overview near the top that shows these pictures, so visitors and reviewers can immediately see the board layout, the schematic overviews and the current J32 work on the repository front page. The README notes that the 3D renders are illustrative, and that the J32 west-side relocation is an in-progress experiment on a board copy. All existing README text, links and the license and credit were kept.
