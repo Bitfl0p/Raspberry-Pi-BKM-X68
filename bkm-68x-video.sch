@@ -7,7 +7,7 @@ Sheet 2 7
 Title "Raspberry Pi BKM 68X"
 Date ""
 Rev ""
-Comp "L33T TEK"
+Comp ""
 Comment1 ""
 Comment2 ""
 Comment3 ""

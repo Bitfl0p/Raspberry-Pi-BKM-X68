@@ -7,7 +7,7 @@ Sheet 6 7
 Title "Raspberry Pi BKM 68X derivative"
 Date "2026-10-03"
 Rev "D+pi"
-Comp "L33T TEK"
+Comp ""
 Comment1 "Derivative. CERN-OHL-W. Additions are not Martin Hejnfelt's."
 Comment2 ""
 Comment3 ""

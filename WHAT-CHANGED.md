@@ -896,6 +896,11 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 - The root and video overviews show the renamed schematic title "Raspberry Pi BKM 68X". Images are unchanged originals; the folder is about 25 MB, so nothing was downscaled.
 - Not changed: the .kicad_pcb (sha256 91ddb082…3a76), the gerbers, the schematics, the BOM files. The netlist was not imported into the board. Nothing was pushed.
 
+### Note 2026-12-15 (America/New_York): L33T TEK removed from schematic title blocks
+- The `Comp` (company) line in the title block of all 7 schematic sheets was changed from `Comp "L33T TEK"` to `Comp ""`, so the company field now plots blank. No GitHub link or other text was added, because that branding change is not approved yet.
+- Only those 7 `Comp` lines changed (one line per file). The Title lines, Date, Rev, Comment fields (including `Comment1 "Derivative. CERN-OHL-W. Additions are not Martin Hejnfelt's."` on `pi-usb.sch` and `usbmove-power.sch`), Hejnfelt's credit, the CERN-OHL-W notes, and every symbol, wire, net and text note are unchanged.
+- Not changed: the .kicad_pcb (sha256 91ddb082…3a76; its title block still says "L33T TEK / www.immerhax.com" because the board is locked), the gerbers, the BOM files, `bkm-68x-simple.net`. The netlist was not imported into the board. Nothing was pushed.
+
 ### Note 2026-12-16 (America/New_York): project pictures added to the README
 - Added seven pictures in `docs/images/`: illustrative 3D renders of the board (angled view, top view, and a Raspberry Pi 5 mounted face-up), labelled overview pictures of the root, Pi USB and Raspberry BKM68 power schematic sheets, and the before/after picture of the J32 relocation experiment.
 - Updated `README.md` with a visual overview near the top that shows these pictures, so visitors and reviewers can immediately see the board layout, the schematic overviews and the current J32 work on the repository front page. The README notes that the 3D renders are illustrative, and that the J32 west-side relocation is an in-progress experiment on a board copy. All existing README text, links and the license and credit were kept.
