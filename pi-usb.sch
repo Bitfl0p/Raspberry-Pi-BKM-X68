@@ -4,7 +4,7 @@ EELAYER END
 $Descr A2 23386 16535
 encoding utf-8
 Sheet 6 7
-Title "BKM-68X Alternative derivative"
+Title "Raspberry Pi BKM 68X derivative"
 Date "2026-10-03"
 Rev "D+pi"
 Comp "L33T TEK"

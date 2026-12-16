@@ -4,7 +4,7 @@ EELAYER END
 $Descr A4 11693 8268
 encoding utf-8
 Sheet 1 7
-Title "BKM-68X Alternative"
+Title "Raspberry Pi BKM 68X"
 Date ""
 Rev ""
 Comp "L33T TEK"

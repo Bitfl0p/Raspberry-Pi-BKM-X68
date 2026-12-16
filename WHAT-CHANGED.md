@@ -883,6 +883,13 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 - Result: the KiCad 5.1.12 netlist export is identical to the pre-change export and to the committed `bkm-68x-simple.net` apart from the date and source/library paths. ERC: 0 errors, 39 warnings, unchanged, and the ERC report is identical to the pre-change report apart from its date.
 - Not changed: the .kicad_pcb (sha256 91ddb082…3a76, including the HDMI PANEL KEEPOUT silk), the gerbers, the BOM files, `bkm-68x-simple.net`. The netlist was not imported into the board. Nothing was pushed.
 
+### Note 2026-12-15 (America/New_York): schematic titles renamed to "Raspberry Pi BKM 68X"
+- The `Title` line in the title block of all 7 schematic sheets was renamed. The 5 original sheets (`bkm-68x-simple.sch`, `bkm-68x-video.sch`, `connectors.sch`, `fpga.sch`, `power-supply.sch`) went from `Title "BKM-68X Alternative"` to `Title "Raspberry Pi BKM 68X"`. The 2 added sheets (`pi-usb.sch`, `usbmove-power.sch`) went from `Title "BKM-68X Alternative derivative"` to `Title "Raspberry Pi BKM 68X derivative"`.
+- Only those 7 `Title` lines changed (one line per file). The `Comp "L33T TEK"` fields are unchanged (undecided), as are the Comment fields, Hejnfelt's credit, the CERN-OHL-W notes, and every symbol, wire, net and text note.
+- NOT changed yet: the board's front silkscreen text ("BKM-68X Alternative / (SKM-69X) / (2021) Martin Hejnfelt / www.immerhax.com" at x 170.4975, y 49.784) and the board title block. The board file is locked, so the board still carries the old wording and Hejnfelt's website.
+- ERC (KiCad 5.1.12 eeschema, overlay chroot): 0 errors, 39 warnings, unchanged, and the ERC report is identical to the pre-change report apart from its date.
+- Not changed: the .kicad_pcb (sha256 91ddb082…3a76), the gerbers, the BOM files, `bkm-68x-simple.net`. The netlist was not imported into the board. Nothing was pushed.
+
 ### Note 2026-12-16 (America/New_York): project pictures added to the README
 - Added seven pictures in `docs/images/`: illustrative 3D renders of the board (angled view, top view, and a Raspberry Pi 5 mounted face-up), labelled overview pictures of the root, Pi USB and Raspberry BKM68 power schematic sheets, and the before/after picture of the J32 relocation experiment.
 - Updated `README.md` with a visual overview near the top that shows these pictures, so visitors and reviewers can immediately see the board layout, the schematic overviews and the current J32 work on the repository front page. The README notes that the 3D renders are illustrative, and that the J32 west-side relocation is an in-progress experiment on a board copy. All existing README text, links and the license and credit were kept.
