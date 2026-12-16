@@ -906,6 +906,11 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 - Why: so each schematic sheet can be understood at a glance from a labelled picture, and so the pictures match the schematic title blocks after "L33T TEK" was removed from the company field.
 - Not changed: the .kicad_pcb (sha256 91ddb082…3a76), the schematics, the gerbers, the BOM files, the netlist and the README pictures in `docs/images/`.
 
+### Note 2026-12-15 (America/New_York): Pi 5 mounted renders and A20 fit visuals added
+- Added three illustrative renders of a Raspberry Pi 5 mounted face-up on the card (`visuals/renders/05-pi5-mounted-angled.png`, `06-pi5-mounted-side.png`, `06-pi5-mounted-side-dims.png`), three reference pictures about the Sony BVM-A20 option slots (`visuals/fit/`), a fit visuals guide and a sources note, and linked them all from `visuals/README.md`.
+- Why: to show how the Pi 5 sits on the card and to gather the reference pictures for checking whether the card with the Pi fits in the A20 option slot. The fit is NOT VERIFIED: the A20 slot width has not been measured, and the standoff height in the renders is a 12 mm placeholder.
+- Not changed: the .kicad_pcb (sha256 91ddb082…3a76), the schematics, the gerbers, the BOM files, the netlist and the README pictures in `docs/images/`.
+
 ### Note 2026-12-16 (America/New_York): project pictures added to the README
 - Added seven pictures in `docs/images/`: illustrative 3D renders of the board (angled view, top view, and a Raspberry Pi 5 mounted face-up), labelled overview pictures of the root, Pi USB and Raspberry BKM68 power schematic sheets, and the before/after picture of the J32 relocation experiment.
 - Updated `README.md` with a visual overview near the top that shows these pictures, so visitors and reviewers can immediately see the board layout, the schematic overviews and the current J32 work on the repository front page. The README notes that the 3D renders are illustrative, and that the J32 west-side relocation is an in-progress experiment on a board copy. All existing README text, links and the license and credit were kept.

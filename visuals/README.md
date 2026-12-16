@@ -99,3 +99,17 @@ Each sheet has a full-sheet overview, followed by close-ups of its main parts.
 - [Pi power connector](schematics/7-raspberry-bkm68-power/06-pwr5-j34.png): the 2-pin connector that sends 5 V to the Raspberry Pi 5.
 
 - Labelled overview: [overview labelled](schematics/7-raspberry-bkm68-power/00-overview-labelled.png). It marks the blank company field in the title block as "Company: (blank)".
+
+## Raspberry Pi 5 mounted on the card
+
+5. [Pi 5 mounted, angled view](renders/05-pi5-mounted-angled.png): the card seen from an angle with a Raspberry Pi 5 sitting face-up on standoffs over the Pi mount. Illustrative; standoff height not chosen (12 mm placeholder).
+6. [Pi 5 mounted, side view](renders/06-pi5-mounted-side.png): the same setup seen from the side, showing the gap between the card and the Pi. Illustrative; standoff height not chosen (12 mm placeholder).
+7. [Pi 5 mounted, side view with dimensions](renders/06-pi5-mounted-side-dims.png): the side view with the standoff height and the height of the Pi's top above the card marked. Illustrative; standoff height not chosen (12 mm placeholder).
+
+## Will it fit in the Sony BVM-A20 option slot?
+
+- [Back of the A20 monitor](fit/01-a20-rear.png): Sony's drawing of the monitor's back, with the three option slots marked. FIT: NOT VERIFIED; no measured A20 slot width.
+- [Slot close-up](fit/02-a20-slot-closeup.png): a closer look at the slots and at Sony's picture of a card sliding in. FIT: NOT VERIFIED; no measured A20 slot width.
+- [Slide-in diagram](fit/03-slide-in-diagram.png): the card with the Pi 5 sliding into a slot, and a side sketch of how far the Pi sticks out. FIT: NOT VERIFIED; no measured A20 slot width.
+- [Fit visuals guide](fit/README.md): a plain-language and a reviewer note for each of the three fit images. FIT: NOT VERIFIED; no measured A20 slot width.
+- [Fit visuals sources](fit/SOURCES.md): where each reference picture and number came from, and which numbers are estimates. FIT: NOT VERIFIED; no measured A20 slot width.
