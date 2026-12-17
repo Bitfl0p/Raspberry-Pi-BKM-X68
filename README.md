@@ -4,7 +4,7 @@
 
 ## What this board is
 
-This is a modified version of **Martin Hejnfelt's BKM-68X alternative input board**, an open-hardware replacement input card for Sony BVM-A broadcast monitors. It keeps Hejnfelt's card outline, **230.4 x 233.5 mm** (checked on the board outline layer), and adds a way for a **Raspberry Pi 5** to send video to the monitor: the Pi's DPI (parallel display) output goes into the **ADV7123 video DAC, U20**, which turns it into the analogue video the card passes on to the monitor.
+This is a modified version of **Martin Hejnfelt's BKM-68X alternative input board**, an open-hardware replacement input card that slides into the rear option slot of a **Sony BVM-A broadcast CRT monitor**. It lets you mount a **Raspberry Pi 5** directly onto the card so you can connect a Raspberry Pi to a BVM and emulate and play retro games from multiple consoles without needing all of those external consoles. The Pi's DPI (parallel display) output goes into the **ADV7123 video DAC (U20)**, which converts it into the analogue video the card passes on to the monitor.
 
 The current board file is `bkm-68x-simple.kicad_pcb`, lock **91ddb082** (sha256 `91ddb082bd26ffca425f3336412505af856e953244df213036b853a6796f3a76`).
 
@@ -18,9 +18,9 @@ These pictures show the board, the schematic overview, and the final J32 placeme
 |---|---|
 | ![Illustrative angled 3D render of the Raspberry BKM68 board with J32 on the west side beside the Pi mount](docs/images/01-hero-angled.png) | ![Illustrative top-view 3D render of the Raspberry BKM68 board with J32 on the west side beside the Pi mount](docs/images/02-top.png) |
 
-**Raspberry Pi 5 mounted face-up (illustrative).** The Pi sits over the mount area, with J32 on the west side beside the Pi and a ribbon cable up to the Pi's 40-pin header.
+**Raspberry Pi 5 mounted face-up on 5 mm standoffs (illustrative).** The Pi sits low over the mount area on 5 mm standoffs, with J32 on the west side beside the Pi and a short ribbon cable up to the Pi's 40-pin header.
 
-![Illustrative angled 3D render of a Raspberry Pi 5 mounted face-up on the board, with J32 on the west side beside the Pi](docs/images/05-pi5-mounted-angled.png)
+![Illustrative angled 3D render of a Raspberry Pi 5 mounted face-up on 5 mm standoffs, with J32 on the west side beside the Pi](docs/images/05-pi5-mounted-angled-5mm.png)
 
 **Side view, Pi 5 on 5 mm standoffs (illustrative).** The Raspberry Pi 5 sits face-up on 5 mm standoffs, which keeps the top of the Pi about 22.5 mm above the card (about 24.1 mm including the 1.6 mm PCB). The ribbon cable runs from J32 on the west side up to the Pi's 40-pin header.
 
@@ -93,9 +93,9 @@ Copper, silkscreen and composite views of the board, and the schematic sheets, f
 ## Main features (as found in the board file)
 
 - **Pi 5 ribbon connector J32 (40-pin, 2x20).** On the board, J32 pins **1, 2 and 4 have no net**, and no track, via or copper pour touches them. The 5 V supply (PI_5V) is therefore **not** on J32 pins 2/4. The other J32 pins carry the DPI video signals and ground (PI_GND) only. Pin 1, which is the Pi's 3.3 V pin, is also left unconnected.
-  - The Pi mount and the ribbon are **not decided yet** (see Status). J32 as drawn is only correct for a straight 1:1 ribbon to a **face-up** Pi.
+  - **Locked in:** face-up Pi 5 mount on 5 mm standoffs with a **shrouded keyed 40-pin box header** on west-side J32 so the ribbon cannot be plugged in backwards or offset.
 - **Separate Pi power connector J34.** J34 is a 2-pin through-hole connector with the footprint `JST_VH_B2P-VH_1x02_P3.96mm_Vertical` (JST VH, 3.96 mm pitch). Pin 1 is PI_5V and pin 2 is PI_GND. It feeds the Pi through a separate 2-wire lead.
-  - **5 A is the target, not a delivered figure.** With the planned 20 AWG lead, the calculation gives about **3.8 A typical / 1.7 A worst case** while keeping the Pi at 4.75 V or more (5.0 V into J25). An 18 AWG lead is an option under consideration; it has not been approved or added.
+  - **5 A is the target, not a delivered figure.** **Locked in:** use an **18 AWG** 2-wire power lead from J34 to the Pi 5 for lower voltage drop and better current margin than 20 AWG.
 - **Power input J25 (USB-C).** J25 is a GCT USB4105 USB-C receptacle on the **rear (back) edge** of the card, the same edge as the four input BNCs. Its face is flush with that edge at x = 51.54. The **STUSB4500 (U24)** handles USB PD negotiation, and a load switch (Q2) with over-voltage protection sits after it.
 - **HDMI is digital only.** HDMI goes through a panel-mount cable from the Pi 5 micro-HDMI port to the rear faceplate. There is **no HDMI copper on the board**; the board only has an "HDMI PANEL KEEPOUT" marking. The faceplate drawing is in `faceplate/`.
 - **Output BNCs removed.** The four output (loop-through) BNCs **J13, J15, J16 and J17 are not on the board**. The four **input** BNCs **J1-J4** (PR/R, Y/G, PB/B, EXT. SYNC) are still there. See `OUTPUT-BNCS.md`.
@@ -121,13 +121,15 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
 
 - This is the **current locked Raspberry BKM68 version**, sha256 `91ddb082bd26ffca425f3336412505af856e953244df213036b853a6796f3a76`. It is **not** the older commit **a2fe503d**, which is retired.
 - Card Oversight passed this lock for **assembly labels** only. That is not manufacturing approval.
-- **Open decisions (waiting for Mariel):**
-  - Pi mount orientation: face-up with a ribbon, or face-down. J32 as drawn is only correct for a straight 1:1 ribbon to a face-up Pi.
-  - Ribbon keying for J32, so the ribbon cannot be plugged in backwards or offset. A standard keyed shroud does not fit next to the Pi mounting holes.
-  - Pi power lead: accept the calculated limit with the 20 AWG lead, or use an 18 AWG lead.
-  - U20 substitute: LCSC C172724 (a proposal).
-  - TBD part picks: U23, R93, C18/C26, J32 (also J1-J4, SW1/SW2).
-  - Out-of-stock parts: U1, U17, U9, H1/H2.
+- **Locked-in decisions (Bitfl0p):**
+  - Pi mount orientation: face-up on 5 mm standoffs with west-side J32.
+  - J32 ribbon keying: shrouded keyed 40-pin box header.
+  - Pi 5 power lead (J34): 18 AWG 2-wire lead.
+  - U20 video DAC: LCSC C172724 clone for JLCPCB assembly (same footprint as genuine Analog Devices ADV7123).
+  - Out-of-stock parts (`U1`, `U9`, `U17`, `H1/H2`): hybrid split — swap `U9` (50 MHz oscillator) to an in-stock JLCPCB drop-in; buy genuine `U1` (ADG1611BCPZ), `U17` (ISL4089IBZ), and `H1/H2` (Keystone 7794) from DigiKey/Mouser (with JLCPCB Global Sourcing for `U1`/`U17` so JLC machine-solders `U1`).
+- **Open decisions (waiting for Bitfl0p):**
+  - TBD part picks: `J1-J4` (four input BNCs), `SW1/SW2`, `U23`, `R93`, `C18/C26`.
+  - Board silkscreen name option.
 - **Inherited issues still listed for review:** 77 DRC errors (pad too close: U15 67, U1 8, J25 2) and 83 shorts, all carried over from the base design.
 - The gerbers in `bkm-68x-simple-gerbers-91ddb082.zip` match the lock, but they are included for review only, **not for ordering**.
 

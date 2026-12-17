@@ -937,3 +937,12 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 - What changed: Reordered `README.md` so the title, status line and "What this board is" come first, followed by the visual overview (board renders, Pi 5 on 5 mm standoffs, A20 slot insertion, schematic overviews and the J32 before/after picture), then a new "PCB layers and schematic sheets" section with the 13 review images. In "Next steps", item 2 now reads "Independent design review before manufacturing" instead of the earlier wording. The files table now lists `docs/images/review-layers/`.
 - Why: so the front page shows the planned 5 mm standoff height and the card going into the monitor, and so reviewers can see every PCB layer and schematic sheet directly on the page without digging through the project files.
 - Not changed: `bkm-68x-simple.kicad_pcb` (sha256 91ddb082…3a76) is untouched. The schematics, the relocated board file, the gerbers, the BOM files and the netlist are unchanged. The board is still not ready to manufacture until the open checks in the status section are done.
+
+## 2026-12-17 (later): README intro, low-standoff angled render, and locked-in decisions
+
+- **Why:** Clarified the project's purpose right up front in `README.md`, fixed the `ILLUSTRATIVE` badge padding and cache-busted the 5 mm standoff angled Pi 5 render (`docs/images/05-pi5-mounted-angled-5mm.png`), replaced personal name references with `Bitfl0p`, and recorded the hardware decisions locked in during review.
+- **What changed:**
+  - Rewrote **What this board is** in `README.md` to explain clearly that the card mounts a Raspberry Pi 5 onto a Sony BVM-A CRT input card so you can emulate and play retro games from multiple consoles without external consoles, and removed the board outline dimensions from the intro.
+  - Added `docs/images/05-pi5-mounted-angled-5mm.png` (and refreshed `docs/images/05-pi5-mounted-angled.png` and `visuals/renders/05-pi5-mounted-angled.png`) with the 5 mm low standoffs and clean badge padding.
+  - Recorded locked-in decisions in `README.md`: face-up Pi 5 on 5 mm standoffs, shrouded keyed 40-pin box header for J32, 18 AWG wire for J34, LCSC C172724 for U20 (ADV7123-compatible footprint), and hybrid split for out-of-stock parts (in-stock JLCPCB drop-in for `U9`; genuine `U1`, `U17`, `H1/H2` from DigiKey/Mouser).
+  - Left `bkm-68x-simple.kicad_pcb` (lock `91ddb082`) untouched.
