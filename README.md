@@ -54,6 +54,12 @@ Before and after of moving J32 from under the Pi to its final position on the we
 
 ![Illustrative before and after of moving J32 to its final west-side position beside the Pi](docs/images/14-j32-moved-before-after.png)
 
+### J32 shrouded box header, shifted 3.5 mm south to clear J34
+
+J32 now uses the outline of the shrouded keyed 2x20 box header (58.46 x 8.90 mm body, BOOMELE C9138), with pin 1 and the key notch marked on the silkscreen. The wider shroud would have overlapped the J34 power connector, so J32 was moved 3.5 mm south and its 30 connected pins were re-routed. The body now clears J34 by 1.47 mm (courtyards 0.47 mm apart). This picture is a KiCad 5.1.12 plot of the relocated board with the measured clearances marked. The 3D renders above were made before this shift, so they show J32 slightly further north.
+
+![J32 shrouded box header shifted 3.5 mm south, clearing J34, with measured clearances](docs/images/15-j32-shrouded-clearance.png)
+
 ## PCB layers and schematic sheets
 
 Copper, silkscreen and composite views of the board, and the schematic sheets, for design review. These are review images, not manufacturing outputs.
@@ -140,7 +146,7 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
   - Board silkscreen name option.
 - **Inherited issues still listed for review:** 77 DRC errors (pad too close: U15 67, U1 8, J25 2) and 83 shorts, all carried over from the base design.
 - The gerbers in `bkm-68x-simple-gerbers-91ddb082.zip` match the lock, but they are included for review only, **not for ordering**.
-- The latest relocated board is `j32-relocated/bkm-68x-j32moved.kicad_pcb` (west-side J32 beside the Pi). Its review Gerbers are `j32-relocated/bkm-68x-j32moved-gerbers.zip`, plotted fresh with KiCad 5.1.12. They are **review-only, NOT ready to manufacture and not for ordering** until the shrouded keyed J32 footprint, the board silkscreen name, the TBD BOM picks, the Card Oversight audit and the physical BVM-A20 slot fit check are done.
+- The latest relocated board is `j32-relocated/bkm-68x-j32moved.kicad_pcb` (west-side J32 beside the Pi). Its review Gerbers are `j32-relocated/bkm-68x-j32moved-gerbers.zip`, plotted fresh with KiCad 5.1.12 on 2026-12-17 after J32 was changed to the shrouded keyed box header and moved 3.5 mm south to clear J34. They are **review-only, NOT ready to manufacture and not for ordering** until the board silkscreen name, the TBD BOM picks, the Card Oversight audit, the ribbon pin-1 orientation check and the physical BVM-A20 slot fit check are done.
 
 ## Files
 
@@ -154,9 +160,9 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
 | `assembly/bkm-68x-simple-assembly-F.pdf` | Assembly drawing |
 | `faceplate/` | Rear faceplate drawing (first draft) |
 | `bkm-68x-simple-gerbers-91ddb082.zip` | Gerbers for lock 91ddb082, for review only |
-| `j32-relocated/bkm-68x-j32moved.kicad_pcb` | Latest relocated board file, with the 40-pin Pi header J32 on the west side beside the Pi |
-| `j32-relocated/bkm-68x-j32moved-gerbers.zip` | Latest review-only Gerbers and drill files, plotted from the relocated board with KiCad 5.1.12. NOT ready to manufacture and not for ordering until the final audit, shrouded J32, silkscreen pick, TBD BOM picks and A20 slot fit check are done |
-| `docs/images/` | Illustrative board renders, labelled schematic overviews, and the J32 relocation before/after picture shown above |
+| `j32-relocated/bkm-68x-j32moved.kicad_pcb` | Latest relocated board file, with the 40-pin Pi header J32 on the west side beside the Pi as a shrouded keyed box header, 3.5 mm south of its earlier spot so it clears J34 |
+| `j32-relocated/bkm-68x-j32moved-gerbers.zip` | Latest review-only Gerbers and drill files, plotted from the relocated board with KiCad 5.1.12. NOT ready to manufacture and not for ordering until the final audit, silkscreen pick, TBD BOM picks, ribbon pin-1 orientation check and A20 slot fit check are done |
+| `docs/images/` | Illustrative board renders, labelled schematic overviews, the J32 relocation before/after picture and the J32 shrouded-header clearance plot shown above |
 | `docs/images/review-layers/` | PCB copper, silkscreen and composite layer views, and the schematic sheet images |
 | `WHAT-CHANGED.md` | Change history of the Raspberry BKM68 work |
 | `OUTPUT-BNCS.md` | Note on the removed output BNCs |
