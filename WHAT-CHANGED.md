@@ -979,3 +979,24 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 
 - **Status:** Still review-only, NOT ready to manufacture and not for ordering until the Card Oversight audit, the ribbon pin-1 orientation check and the physical BVM-A20 slot fit check are done. The 3D renders were not made again, so they show J32 at its earlier spot 3.5 mm further north.
 - **Not changed:** `bkm-68x-simple.kicad_pcb` (sha256 91ddb082...3a76), the schematics, the netlist, the BOM files and the earlier `bkm-68x-simple-gerbers-91ddb082.zip` are untouched.
+
+## 2026-12-17 (Option E silkscreen title on the relocated board)
+
+- **What changed:** In `j32-relocated/bkm-68x-j32moved.kicad_pcb`, the front silkscreen title near the top edge, at (170.50, 49.78) mm, was changed to the approved 4-line Option E text. It replaces the original text "BKM-68X Alternative" / "(SKM-69X)" / "(2021) Martin Hejnfelt" / "www.immerhax.com". The new text, in the same 3 mm size and the same spot, reads:
+
+  ```
+  Raspberry Pi BKM 68X
+  for Sony A-Series BVMs
+  derived from Martin Hejnfelt (2021)
+  Bitfl0p 2026
+  ```
+
+  All four lines are centered on the same vertical axis (x = 170.50 mm), the same way the original four lines were centered. The old title-block company field "L33T TEK / www.immerhax.com" was cleared.
+- **Why:** The board should carry its new name, say which monitors it is for, and credit Martin Hejnfelt's 2021 design it is derived from, without the old L33T TEK / immerhax wording.
+- **Checks (KiCad 5.1.12):** The plotted silkscreen does not touch any pads, holes, vias, other silkscreen or component outlines. The nearest pad, hole or via opening is 20.8 mm away, the nearest other silkscreen (the J26 labels) is 10.4 mm away, the nearest courtyard is 33.3 mm away, and the top board edge is 6.9 mm away. DRC with zones refilled shows 0 unconnected pads and 0 unrouted connections. The 77 "pad too close to pad" items are all at J25, U1 and U15 and are exactly the same as in the report from before this change. No copper, tracks, pads or footprints were changed.
+- **Regenerated:** `j32-relocated/bkm-68x-j32moved-gerbers.zip` (same 15 files: 13 Gerber layers plus PTH and NPTH drill files; only the front silkscreen layer differs apart from the plot date) and the PCB review images in `docs/images/review-layers/` (`pcb-01` and `pcb-04` to `pcb-08`). Added `docs/images/16-silkscreen-title.png`, a close-up of the plotted front silkscreen with the new title:
+
+  ![Option E silkscreen title on the relocated board](docs/images/16-silkscreen-title.png)
+
+- **Status:** Still review-only, NOT ready to manufacture and not for ordering until the Card Oversight audit, the ribbon pin-1 orientation check and the physical BVM-A20 slot fit check are done.
+- **Not changed:** `bkm-68x-simple.kicad_pcb` (sha256 91ddb082...3a76), the schematics, the netlist, the BOM files, the 3D renders and the earlier `bkm-68x-simple-gerbers-91ddb082.zip` are untouched.

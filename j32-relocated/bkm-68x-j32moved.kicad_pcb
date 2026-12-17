@@ -13,7 +13,7 @@
   (title_block
     (title "BKM-68X Alternative")
     (rev D)
-    (company "L33T TEK / www.immerhax.com")
+    (company "")
     (comment 1 "Derivative of Martin Hejnfelt bkm-68x-simple, CERN-OHL-W. Pi 5 mount, USB-A pigtails and USB-C 5V inlet added; analog video and FPGA sections not rerouted.")
   )
 
@@ -14691,7 +14691,7 @@
   (gr_text TDI (at 256.7468 246.0498 90) (layer F.SilkS) (tstamp 6056A3A9)
     (effects (font (size 1 1) (thickness 0.2)))
   )
-  (gr_text "BKM-68X Alternative\n(SKM-69X)\n(2021) Martin Hejnfelt\nwww.immerhax.com" (at 170.4975 49.784) (layer F.SilkS)
+  (gr_text "Raspberry Pi BKM 68X\nfor Sony A-Series BVMs\nderived from Martin Hejnfelt (2021)\nBitfl0p 2026" (at 170.4975 49.784) (layer F.SilkS)
     (effects (font (size 3 3) (thickness 0.65)))
   )
   (gr_text ~VIDEO_OE (at 235.458 86.36) (layer F.SilkS) (tstamp 60567979)
