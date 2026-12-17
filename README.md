@@ -132,6 +132,7 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
   - Board silkscreen name option.
 - **Inherited issues still listed for review:** 77 DRC errors (pad too close: U15 67, U1 8, J25 2) and 83 shorts, all carried over from the base design.
 - The gerbers in `bkm-68x-simple-gerbers-91ddb082.zip` match the lock, but they are included for review only, **not for ordering**.
+- The latest relocated board is `j32-relocated/bkm-68x-j32moved.kicad_pcb` (west-side J32 beside the Pi). Its review Gerbers are `j32-relocated/bkm-68x-j32moved-gerbers.zip`, plotted fresh with KiCad 5.1.12. They are **review-only, NOT ready to manufacture and not for ordering** until the shrouded keyed J32 footprint, the board silkscreen name, the TBD BOM picks, the Card Oversight audit and the physical BVM-A20 slot fit check are done.
 
 ## Files
 
@@ -145,6 +146,8 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
 | `assembly/bkm-68x-simple-assembly-F.pdf` | Assembly drawing |
 | `faceplate/` | Rear faceplate drawing (first draft) |
 | `bkm-68x-simple-gerbers-91ddb082.zip` | Gerbers for lock 91ddb082, for review only |
+| `j32-relocated/bkm-68x-j32moved.kicad_pcb` | Latest relocated board file, with the 40-pin Pi header J32 on the west side beside the Pi |
+| `j32-relocated/bkm-68x-j32moved-gerbers.zip` | Latest review-only Gerbers and drill files, plotted from the relocated board with KiCad 5.1.12. NOT ready to manufacture and not for ordering until the final audit, shrouded J32, silkscreen pick, TBD BOM picks and A20 slot fit check are done |
 | `docs/images/` | Illustrative board renders, labelled schematic overviews, and the J32 relocation before/after picture shown above |
 | `docs/images/review-layers/` | PCB copper, silkscreen and composite layer views, and the schematic sheet images |
 | `WHAT-CHANGED.md` | Change history of the Raspberry BKM68 work |

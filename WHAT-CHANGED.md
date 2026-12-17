@@ -950,3 +950,12 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 ## 2026-12-17 (badge fix): Clean ILLUSTRATIVE badge on 5 mm angled Pi 5 render
 
 - **Why:** Fixed the `ILLUSTRATIVE` label box padding on the 1800x1200 5 mm standoff angled render (`docs/images/05-pi5-mounted-angled-5mm.png`, `docs/images/05-pi5-mounted-angled.png`, `visuals/renders/05-pi5-mounted-angled.png`).
+
+## 2026-12-17 (review Gerbers for the relocated board)
+
+- **What changed:** Plotted fresh Gerbers and drill files from the latest relocated board file `j32-relocated/bkm-68x-j32moved.kicad_pcb` (40-pin Pi header J32 on the west side beside the Pi) and added them as `j32-relocated/bkm-68x-j32moved-gerbers.zip`. Plotted with KiCad 5.1.12 using the same settings and file naming as the earlier zip: 13 Gerber layers (F.Cu, B.Cu, F.Mask, B.Mask, F.SilkS, B.SilkS, F.Paste, B.Paste, F.CrtYd, B.CrtYd, F.Fab, B.Fab, Edge.Cuts) plus separate metric Excellon PTH and NPTH drill files. The board outline in the new Edge.Cuts file is the same as before. The earlier `bkm-68x-simple-gerbers-91ddb082.zip` is kept unchanged.
+- **Why:** The only Gerber zip in the repository was plotted from the earlier locked board, before J32 moved to the west side. These new files back up the manufacturing outputs of the current relocated layout on GitHub so they cannot be lost.
+- **Review images:** The PCB copper, silkscreen and composite views in `docs/images/review-layers/` were made from this same relocated layout, so they show what these Gerbers contain.
+- **README:** The Files table and the Status section now list the relocated board file and the new Gerber zip as the latest relocated board and its review-only Gerbers.
+- **Status:** These Gerbers are review-only, NOT ready to manufacture and not for ordering. Still pending: the shrouded keyed J32 footprint, the board silkscreen name pick, the TBD BOM picks, the Card Oversight audit and the physical BVM-A20 slot fit check.
+- **Not changed:** `bkm-68x-simple.kicad_pcb` (sha256 91ddb082...3a76), `j32-relocated/bkm-68x-j32moved.kicad_pcb`, the schematics, the BOM files and the earlier Gerber zip are untouched.
