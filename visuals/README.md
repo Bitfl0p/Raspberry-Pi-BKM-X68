@@ -18,8 +18,8 @@ This folder holds 3D pictures of the card and pictures of every schematic sheet,
 
 ## 3D renders of the card
 
-1. [Three-quarter view](renders/01-hero-angled.png): the whole card seen from an angle. You can see the four BNC video inputs and the USB-C power inlet on the rear edge, the two large connectors that plug into the monitor on the opposite edge, and the empty space where the Raspberry Pi 5 would sit.
-2. [Top view](renders/02-top.png): the card seen straight from above, with the printed labels readable. It shows Hejnfelt's video card plus the added Pi 5 parts: the Pi mount outline, the Pi header, the Pi power connector, the USB-C power section and the HDMI PANEL KEEPOUT box.
+1. [Three-quarter view](renders/01-hero-angled.png): the whole card seen from an angle. You can see the four BNC video inputs and the USB-C power inlet on the rear edge, the two large connectors that plug into the monitor on the opposite edge, and the empty space where the Raspberry Pi 5 would sit. Updated 2026-12-16: this render shows the final layout, with the 40-pin Pi header J32 on the west side beside the Pi (board file j32-relocated/bkm-68x-j32moved.kicad_pcb).
+2. [Top view](renders/02-top.png): the card seen straight from above, with the printed labels readable. It shows Hejnfelt's video card plus the added Pi 5 parts: the Pi mount outline, the Pi header, the Pi power connector, the USB-C power section and the HDMI PANEL KEEPOUT box. Updated 2026-12-16: this render shows the final layout, with the 40-pin Pi header J32 on the west side beside the Pi (board file j32-relocated/bkm-68x-j32moved.kicad_pcb).
 3. [Rear edge](renders/03-rear-edge.png): the edge that faces the back of the monitor, with the four BNC inputs, the two "force video" buttons and the USB-C power inlet. The shaded box next to the USB-C inlet is the HDMI PANEL KEEPOUT area, kept clear because HDMI goes to the faceplate by cable.
 4. [Pi mount close-up](renders/04-pi-mount-closeup.png): a close look at where the Raspberry Pi 5 goes. It shows the 40-pin header that carries the Pi's video, the 5 V power connector for the Pi, and the four mounting holes, with the HDMI keepout box at the left.
 
@@ -102,7 +102,7 @@ Each sheet has a full-sheet overview, followed by close-ups of its main parts.
 
 ## Raspberry Pi 5 mounted on the card
 
-5. [Pi 5 mounted, angled view](renders/05-pi5-mounted-angled.png): the card seen from an angle with a Raspberry Pi 5 sitting face-up on standoffs over the Pi mount. Illustrative; standoff height not chosen (12 mm placeholder).
+5. [Pi 5 mounted, angled view](renders/05-pi5-mounted-angled.png): the card seen from an angle with a Raspberry Pi 5 sitting face-up on standoffs over the Pi mount. Illustrative; standoff height not chosen (12 mm placeholder). Updated 2026-12-16: this render shows the final layout, with the 40-pin Pi header J32 on the west side beside the Pi (board file j32-relocated/bkm-68x-j32moved.kicad_pcb). A ribbon cable runs from J32 up to the Pi.
 6. [Pi 5 mounted, side view](renders/06-pi5-mounted-side.png): the same setup seen from the side, showing the gap between the card and the Pi. Illustrative; standoff height not chosen (12 mm placeholder).
 7. [Pi 5 mounted, side view with dimensions](renders/06-pi5-mounted-side-dims.png): the side view with the standoff height and the height of the Pi's top above the card marked. Illustrative; standoff height not chosen (12 mm placeholder).
 

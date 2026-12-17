@@ -4,17 +4,17 @@
 
 ## Visual overview
 
-These pictures show the board, the schematic overview, and the current J32 placement experiment. The 3D renders are **illustrative**: they are pictures made to show the layout, not manufacturing drawings. The J32 west-side relocation is an **in-progress experiment on a copy of the board**. The locked board file in this repository (`bkm-68x-simple.kicad_pcb`, lock 91ddb082) is unchanged.
+These pictures show the board, the schematic overview, and the final J32 placement: the 40-pin Pi header J32 sits on the west side, beside the Raspberry Pi 5. The 3D renders are **illustrative**: they are pictures made to show the layout, not manufacturing drawings. The board renders show this final layout, made from the relocated board file `j32-relocated/bkm-68x-j32moved.kicad_pcb` (both new ground vias and the straightened traces included). The original locked board file in this repository (`bkm-68x-simple.kicad_pcb`, lock 91ddb082) is unchanged.
 
-### Board renders (illustrative)
+### Board renders (illustrative, final J32 layout)
 
 | Angled view | Top view |
 |---|---|
-| ![Illustrative angled 3D render of the Raspberry BKM68 board](docs/images/01-hero-angled.png) | ![Illustrative top-view 3D render of the Raspberry BKM68 board](docs/images/02-top.png) |
+| ![Illustrative angled 3D render of the Raspberry BKM68 board with J32 on the west side beside the Pi mount](docs/images/01-hero-angled.png) | ![Illustrative top-view 3D render of the Raspberry BKM68 board with J32 on the west side beside the Pi mount](docs/images/02-top.png) |
 
-**Raspberry Pi 5 mounted face-up (illustrative).** The Pi sits over the mount area. On the locked board, J32 is still under the Pi.
+**Raspberry Pi 5 mounted face-up (illustrative).** The Pi sits over the mount area, with J32 on the west side beside the Pi and a ribbon cable up to the Pi's 40-pin header.
 
-![Illustrative angled 3D render of a Raspberry Pi 5 mounted face-up on the board](docs/images/05-pi5-mounted-angled.png)
+![Illustrative angled 3D render of a Raspberry Pi 5 mounted face-up on the board, with J32 on the west side beside the Pi](docs/images/05-pi5-mounted-angled.png)
 
 ### Schematic overview
 
@@ -30,11 +30,11 @@ These pictures show the board, the schematic overview, and the current J32 place
 
 ![Labelled overview of the Raspberry BKM68 power schematic sheet](docs/images/schematic-pi-power.png)
 
-### J32 relocation experiment (board copy only)
+### J32 relocated to the west side beside the Pi (final layout)
 
-Before and after of moving J32 from under the Pi to the west side of the Pi, on a copy of the board. This is an in-progress experiment. The locked board file is unchanged. The picture is illustrative.
+Before and after of moving J32 from under the Pi to its final position on the west side beside the Pi. This is the chosen layout for the board; the relocated board file is `j32-relocated/bkm-68x-j32moved.kicad_pcb`. The original locked board file `bkm-68x-simple.kicad_pcb` is unchanged. The picture is illustrative.
 
-![Illustrative before and after of the J32 relocation experiment on a board copy](docs/images/14-j32-moved-before-after.png)
+![Illustrative before and after of moving J32 to its final west-side position beside the Pi](docs/images/14-j32-moved-before-after.png)
 
 ## What this board is
 
