@@ -959,3 +959,10 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 - **README:** The Files table and the Status section now list the relocated board file and the new Gerber zip as the latest relocated board and its review-only Gerbers.
 - **Status:** These Gerbers are review-only, NOT ready to manufacture and not for ordering. Still pending: the shrouded keyed J32 footprint, the board silkscreen name pick, the TBD BOM picks, the Card Oversight audit and the physical BVM-A20 slot fit check.
 - **Not changed:** `bkm-68x-simple.kicad_pcb` (sha256 91ddb082...3a76), `j32-relocated/bkm-68x-j32moved.kicad_pcb`, the schematics, the BOM files and the earlier Gerber zip are untouched.
+
+## 2026-12-17 (audio note and SW1/SW2 note)
+
+- **What changed:** Added an **Audio** section to `README.md`. It explains that the Raspberry Pi 5 has no 3.5 mm audio jack, and that its 40-pin GPIO header shares the standard hardware I2S audio pins (`GPIO18-21`) and PWM audio pins (`GPIO12-13`) with DPI video. Analog audio is therefore handled with no PCB layout changes, using an off-the-shelf USB-to-3.5 mm audio adapter plugged into a Pi 5 USB port plus a short panel-mount 3.5 mm extension cable to the rear faceplate, the same approach used for the panel-mount HDMI extension.
+- **What changed:** Added a short **SW1 and SW2** note to `README.md`: the two buttons (`FORCE_VIDEO` / `FORCE_VIDEO2`) are carried over from Martin Hejnfelt's original `bkm-68x-simple` board and are commented out ("empty for now") in his released FPGA Verilog (`skumlos/bkm-68x-fpga`), so they can be left unpopulated if desired.
+- **Why:** The onboard audio redesign was dropped because the Pi 5 cannot send standard audio over the 40-pin header while DPI video is running. The USB audio adapter and panel-mount extension give analog audio at the rear faceplate without redrawing the board. The switch note answers what SW1 and SW2 are for.
+- **Not changed:** The PCB (`bkm-68x-simple.kicad_pcb`, sha256 91ddb082...3a76), the relocated board, the schematics, the netlist, the Gerbers, the BOM and all existing renders and images are unchanged. The board is still not ready to manufacture.

@@ -101,6 +101,14 @@ Copper, silkscreen and composite views of the board, and the schematic sheets, f
 - **Output BNCs removed.** The four output (loop-through) BNCs **J13, J15, J16 and J17 are not on the board**. The four **input** BNCs **J1-J4** (PR/R, Y/G, PB/B, EXT. SYNC) are still there. See `OUTPUT-BNCS.md`.
 - **Audio not fitted.** The audio parts **U21, J27 and J28 are not on the board**.
 
+## Audio
+
+The Raspberry Pi 5 has no 3.5 mm audio jack, and on its 40-pin GPIO header the pins used for standard hardware I2S audio (`GPIO18-21`) and PWM audio (`GPIO12-13`) are shared with DPI video, which this card uses for the picture. Analog audio is therefore handled with **no PCB layout changes**: an off-the-shelf USB-to-3.5 mm audio adapter plugs into a USB port on the Pi 5, and a short panel-mount 3.5 mm extension cable runs from it to the rear faceplate. This is the same approach used for the panel-mount HDMI extension. The board's own audio parts (U21, J27 and J28) stay unfitted.
+
+## SW1 and SW2
+
+The two small push buttons `SW1` and `SW2` (`FORCE_VIDEO` / `FORCE_VIDEO2`) are carried over from Martin Hejnfelt's original `bkm-68x-simple` board. They are commented out ("empty for now") in his released FPGA Verilog (`skumlos/bkm-68x-fpga`), so they can be left unpopulated if desired.
+
 ## Schematic and netlist: synced to the board (2026-12-14)
 
 The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-14 so that they match board lock 91ddb082 (`bkm-68x-simple.kicad_pcb`, unchanged). The netlist was exported with KiCad 5.1.12 eeschema and compared with the board pad by pad:
