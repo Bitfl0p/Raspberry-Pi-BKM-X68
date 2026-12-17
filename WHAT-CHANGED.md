@@ -946,3 +946,7 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
   - Added `docs/images/05-pi5-mounted-angled-5mm.png` (and refreshed `docs/images/05-pi5-mounted-angled.png` and `visuals/renders/05-pi5-mounted-angled.png`) with the 5 mm low standoffs and clean badge padding.
   - Recorded locked-in decisions in `README.md`: face-up Pi 5 on 5 mm standoffs, shrouded keyed 40-pin box header for J32, 18 AWG wire for J34, LCSC C172724 for U20 (ADV7123-compatible footprint), and hybrid split for out-of-stock parts (in-stock JLCPCB drop-in for `U9`; genuine `U1`, `U17`, `H1/H2` from DigiKey/Mouser).
   - Left `bkm-68x-simple.kicad_pcb` (lock `91ddb082`) untouched.
+
+## 2026-12-17 (badge fix): Clean ILLUSTRATIVE badge on 5 mm angled Pi 5 render
+
+- **Why:** Fixed the `ILLUSTRATIVE` label box padding on the 1800x1200 5 mm standoff angled render (`docs/images/05-pi5-mounted-angled-5mm.png`, `docs/images/05-pi5-mounted-angled.png`, `visuals/renders/05-pi5-mounted-angled.png`).
