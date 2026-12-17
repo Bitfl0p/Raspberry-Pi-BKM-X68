@@ -2,6 +2,12 @@
 
 > **Status: NOT ready to manufacture.** See the status section below before using any of these files.
 
+## What this board is
+
+This is a modified version of **Martin Hejnfelt's BKM-68X alternative input board**, an open-hardware replacement input card for Sony BVM-A broadcast monitors. It keeps Hejnfelt's card outline, **230.4 x 233.5 mm** (checked on the board outline layer), and adds a way for a **Raspberry Pi 5** to send video to the monitor: the Pi's DPI (parallel display) output goes into the **ADV7123 video DAC, U20**, which turns it into the analogue video the card passes on to the monitor.
+
+The current board file is `bkm-68x-simple.kicad_pcb`, lock **91ddb082** (sha256 `91ddb082bd26ffca425f3336412505af856e953244df213036b853a6796f3a76`).
+
 ## Visual overview
 
 These pictures show the board, the schematic overview, and the final J32 placement: the 40-pin Pi header J32 sits on the west side, beside the Raspberry Pi 5. The 3D renders are **illustrative**: they are pictures made to show the layout, not manufacturing drawings. The board renders show this final layout, made from the relocated board file `j32-relocated/bkm-68x-j32moved.kicad_pcb` (both new ground vias and the straightened traces included). The original locked board file in this repository (`bkm-68x-simple.kicad_pcb`, lock 91ddb082) is unchanged.
@@ -15,6 +21,18 @@ These pictures show the board, the schematic overview, and the final J32 placeme
 **Raspberry Pi 5 mounted face-up (illustrative).** The Pi sits over the mount area, with J32 on the west side beside the Pi and a ribbon cable up to the Pi's 40-pin header.
 
 ![Illustrative angled 3D render of a Raspberry Pi 5 mounted face-up on the board, with J32 on the west side beside the Pi](docs/images/05-pi5-mounted-angled.png)
+
+**Side view, Pi 5 on 5 mm standoffs (illustrative).** The Raspberry Pi 5 sits face-up on 5 mm standoffs, which keeps the top of the Pi about 22.5 mm above the card (about 24.1 mm including the 1.6 mm PCB). The ribbon cable runs from J32 on the west side up to the Pi's 40-pin header.
+
+| Side view | Side view with dimensions |
+|---|---|
+| ![Illustrative side view of the Raspberry Pi 5 mounted face-up on 5 mm standoffs](docs/images/06-pi5-mounted-side.png) | ![Illustrative side view with dimensions: 5 mm standoffs, about 22.5 mm above the card, about 24.1 mm total height](docs/images/06-pi5-mounted-side-dims.png) |
+
+### Card sliding into the Sony BVM-A20 rear slot (illustrative)
+
+The Raspberry Pi BKM 68X card, with the Pi 5 on 5 mm standoffs and the custom rear faceplate (4 BNCs, USB-C and the HDMI opening), shown partly slid into the rear option slot of a Sony BVM-A20 broadcast monitor. The monitor and faceplate are simplified models, and the physical fit in the A20 slot has not been checked.
+
+![Illustrative 3D render of the Raspberry Pi BKM 68X card partly slid into the rear option slot of a Sony BVM-A20 monitor](docs/images/07-bvm-a20-slot-insertion.png)
 
 ### Schematic overview
 
@@ -36,11 +54,41 @@ Before and after of moving J32 from under the Pi to its final position on the we
 
 ![Illustrative before and after of moving J32 to its final west-side position beside the Pi](docs/images/14-j32-moved-before-after.png)
 
-## What this board is
+## PCB layers and schematic sheets
 
-This is a modified version of **Martin Hejnfelt's BKM-68X alternative input board**, an open-hardware replacement input card for Sony BVM-A broadcast monitors. It keeps Hejnfelt's card outline, **230.4 x 233.5 mm** (checked on the board outline layer), and adds a way for a **Raspberry Pi 5** to send video to the monitor: the Pi's DPI (parallel display) output goes into the **ADV7123 video DAC, U20**, which turns it into the analogue video the card passes on to the monitor.
+Copper, silkscreen and composite views of the board, and the schematic sheets, for design review. These are review images, not manufacturing outputs.
 
-The current board file is `bkm-68x-simple.kicad_pcb`, lock **91ddb082** (sha256 `91ddb082bd26ffca425f3336412505af856e953244df213036b853a6796f3a76`).
+### PCB layer views
+
+| Front copper (F.Cu) | Back copper (B.Cu) |
+|---|---|
+| ![Front copper layer](docs/images/review-layers/pcb-01-F_Cu.png) | ![Back copper layer](docs/images/review-layers/pcb-04-B_Cu.png) |
+
+| Front silkscreen and assembly | Back silkscreen and assembly |
+|---|---|
+| ![Front silkscreen and assembly view](docs/images/review-layers/pcb-05-F_SilkS_Assembly.png) | ![Back silkscreen and assembly view](docs/images/review-layers/pcb-06-B_SilkS_Assembly.png) |
+
+| Top composite | Bottom composite |
+|---|---|
+| ![Top composite: front copper, front silkscreen and pads](docs/images/review-layers/pcb-07-top-composite.png) | ![Bottom composite: back copper, back silkscreen and pads](docs/images/review-layers/pcb-08-bottom-composite.png) |
+
+### Schematic sheets
+
+| Root | Video |
+|---|---|
+| ![Root schematic sheet](docs/images/review-layers/sch-01-root.png) | ![Video schematic sheet](docs/images/review-layers/sch-02-video.png) |
+
+| Connectors | Power supply |
+|---|---|
+| ![Connectors schematic sheet](docs/images/review-layers/sch-03-connectors.png) | ![Power supply schematic sheet](docs/images/review-layers/sch-04-powersupply.png) |
+
+| FPGA | Pi USB |
+|---|---|
+| ![FPGA schematic sheet](docs/images/review-layers/sch-05-fpga.png) | ![Pi USB schematic sheet](docs/images/review-layers/sch-06-pi-usb.png) |
+
+**Raspberry BKM68 power sheet.** USB-C PD power inlet and the 5 V supply to the Pi.
+
+![Raspberry BKM68 power schematic sheet](docs/images/review-layers/sch-07-usbmove-power.png)
 
 ## Main features (as found in the board file)
 
@@ -96,6 +144,7 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
 | `faceplate/` | Rear faceplate drawing (first draft) |
 | `bkm-68x-simple-gerbers-91ddb082.zip` | Gerbers for lock 91ddb082, for review only |
 | `docs/images/` | Illustrative board renders, labelled schematic overviews, and the J32 relocation before/after picture shown above |
+| `docs/images/review-layers/` | PCB copper, silkscreen and composite layer views, and the schematic sheet images |
 | `WHAT-CHANGED.md` | Change history of the Raspberry BKM68 work |
 | `OUTPUT-BNCS.md` | Note on the removed output BNCs |
 | `LICENCE.txt` | CERN Open Hardware Licence v2 - Weakly Reciprocal |
@@ -111,6 +160,6 @@ The original BKM-68X alternative input board is by **Martin Hejnfelt (2021)**, h
 ## Next steps
 
 1. Loss verification on each connection and its use.
-2. Human review of all connections for issues.
+2. Independent design review before manufacturing: check every connection, the physical fit in the A20 slot, the ribbon pin-1 orientation, and the power lead and BOM decisions.
 3. Post to electronics forums (e.g. EEVblog) for community verification.
 4. First manufacturing run.
