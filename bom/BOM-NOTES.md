@@ -179,3 +179,23 @@ A KiCad 5.1.12 bounding-box scan of refdes, footprint pin labels and board text 
 Remaining board-wide silk-on-pad records are **87 footprint-body / courtyard graphics** (70 on their own pads — connector outlines, pin-1 ticks, test-point rings, H1–H6, CN985/CN986 — and 17 body-silk kisses in the dense U15/diode area, e.g. D9–D14 outlines onto neighbouring pads). Those were left in place; they are not text.
 
 The board is not fab-ready.
+
+
+## 2026-12-18 Update: 4-Layer Stackup + Onboard 5.1 V / 5 A Synchronous PD Buck Converter
+
+- **PCB Stackup (JLCPCB 4-Layer, 1.6 mm, JLC04161H-7628):** `F.Cu` (signals & components) / `In1.Cu` (solid unbroken `GND` plane directly under all 22 `J32` → `ADV7123` DPI lines and analog video) / `In2.Cu` (power distribution pours: `VBUS_PD`, `PI_5V`, `PI_GND`, `+3V3` + `GND` fill) / `B.Cu` (secondary signals + `GND` pour).
+- **Onboard Synchronous Buck Stage (`U26` + `L1`):**
+  - `U26`: **SCT2450STER** (LCSC `C509400`, ESOP-8 with exposed thermal pad, 3.8–36 V input, 5 A continuous output, 500 kHz via `R113 = 200 kΩ`, ~92% efficiency at 12 V → 5.1 V / 5 A).
+  - `L1`: **TAI-TECH TMPC1004H-4R7MG-D** (LCSC `C155155`, 4.7 µH, 10 A Irms / 17 A Isat shielded molded alloy power inductor).
+  - Input bypass on `VBUS_PD`: 2× 22 µF 35 V X5R 1206 (`C106`, `C107`, LCSC `C69612`) + 100 nF 50 V 0603 (`C108`, LCSC `C14663`).
+  - Output bank on `PI_5V`: 4× 22 µF 16 V X5R 1206 (`C109`–`C112`, LCSC `C90146`, 88 µF total ceramic).
+  - Feedback divider: `R111 = 54.9 kΩ` (`C23077`) / `R112 = 10.2 kΩ` (`C22772`) → regulated **5.106 V** (gives headroom for 18 AWG `J34` cable drop under 5 A Pi 5 load).
+  - Enable/UVLO: `R114 = 174 kΩ` (`C22890`) / `R115 = 42.2 kΩ` (`C23167`) → turn-on ~5.8 V, turn-off ~4.7 V.
+  - Loop compensation: `R116 = 33.2 kΩ` (`C23003`) + `C114 = 3.3 nF` (`C1613`) + `C115 = 22 pF` (`C1653`).
+  - Bootstrap: `C113 = 100 nF` (`C14663`).
+- **VBUS Isolation & OVP Threshold Update:**
+  - `Q2` (`AO4407C`, -30 V / -12 A) drain pads 5–8 are isolated onto net `VBUS_PD` (all 11 legacy direct `Q2` → `PI_5V` tracks/vias removed).
+  - `R105` updated from `75 kΩ` (5.89 V trip) to **`340 kΩ` 1% 0805** (LCSC `C17636`), raising the `U25` (`TLV431`) OVP clamp threshold to **22.32 V** so 9 V, 12 V, 15 V, and 20 V USB-C PD profiles pass cleanly while still protecting `Q2` (30 V) and `C106`/`C107` (35 V).
+- **STUSB4500 (`U24`) PDO Notes:**
+  - **Factory-default NVM** (PDO1 5 V/1.5 A, PDO2 15 V/1.5 A, PDO3 20 V/1 A) is safe for bring-up and powers the buck without overvoltage risk.
+  - For **full 5.1 V / 5 A continuous output (~27.5 W input)** from any standard ≥30 W USB-C PD charger, program `U24` NVM via `J33` to **PDO2 = 12 V / 3 A (36 W)**, **PDO3 = 15 V / 3 A (45 W)** (or 20 V / 2.25 A), with **9 V / 3 A (27 W)** fallback.

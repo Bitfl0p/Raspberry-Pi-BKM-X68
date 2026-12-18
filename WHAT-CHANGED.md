@@ -1000,3 +1000,39 @@ The board is not fab-ready until Card Oversight's independent audit of this lock
 
 - **Status:** Still review-only, NOT ready to manufacture and not for ordering until the Card Oversight audit, the ribbon pin-1 orientation check and the physical BVM-A20 slot fit check are done.
 - **Not changed:** `bkm-68x-simple.kicad_pcb` (sha256 91ddb082...3a76), the schematics, the netlist, the BOM files, the 3D renders and the earlier `bkm-68x-simple-gerbers-91ddb082.zip` are untouched.
+
+
+## 2026-12-18 — 4-layer stackup, onboard 5.1 V / 5 A synchronous PD buck converter, and 0 DRC errors (`j32-relocated/bkm-68x-j32moved.kicad_pcb`)
+
+- **What changed:**
+  1. **Upgraded PCB from 2 layers to 4 layers (JLCPCB 1.6 mm `JLC04161H-7628` stackup):**
+     - `F.Cu`: primary signals, components, and the new buck power stage.
+     - `In1.Cu`: full-board **solid, unbroken `GND` plane** directly beneath `F.Cu`, providing a continuous ground return reference under all 22 `J32` → `U20` (`ADV7123`) DPI traces and the analog video output path, stitched with 16 `GND` vias along the DPI corridor.
+     - `In2.Cu`: dedicated low-impedance power distribution pours (`VBUS_PD`, `PI_5V`, local `PI_GND` buck return, and `+3V3` under the FPGA) surrounded by a full-board `GND` fill for copper balance and shielding.
+     - `B.Cu`: secondary signals, `GND` pour, and stitching vias.
+  2. **Added onboard USB-C PD → 5.1 V / 5 A synchronous buck converter (`U26` + `L1`):**
+     - Selected **SCT2450STER** (LCSC `C509400`, ESOP-8 with exposed thermal pad, 3.8–36 V input, 5 A continuous output, 500 kHz, ~92% efficiency) paired with a shielded **TAI-TECH TMPC1004H-4R7MG-D** 4.7 µH / 10 A Irms / 17 A Isat molded power inductor (`L1`, LCSC `C155155`), 2× 22 µF 35 V input ceramics (`C106`/`C107`) + 100 nF HF bypass (`C108`), 4× 22 µF 16 V output ceramics (`C109`–`C112`, 88 µF total), feedback divider tuned to **5.106 V** (`R111 = 54.9 kΩ`, `R112 = 10.2 kΩ`), EN/UVLO divider (`R114 = 174 kΩ`, `R115 = 42.2 kΩ`), RT resistor (`R113 = 200 kΩ`), COMP network (`R116 = 33.2 kΩ`, `C114 = 3.3 nF`, `C115 = 22 pF`), and bootstrap cap (`C113 = 100 nF`).
+     - Placed in the open 32 × 27 mm bay north of the Pi 5 footprint (`x = 114..147, y = 118..141`), clear of the Pi 5 standoffs, HDMI keepout, and analog video output stage, with 6 thermal vias under `U26`'s exposed pad.
+     - **Isolated `VBUS_PD` from `PI_5V`:** reassigned `Q2` (`AO4407C`) drain pads 5–8 to `VBUS_PD` and removed all 11 legacy direct `Q2` → `PI_5V` tracks/vias so high-voltage USB-C PD input cannot short to the 5 V rail.
+     - **Updated OVP threshold:** changed `R105` from `75 kΩ` (5.89 V trip) to **`340 kΩ` 1% 0805** (LCSC `C17636`), raising the `U25` (`TLV431`) OVP clamp to **22.32 V** so 9 V, 12 V, 15 V, and 20 V USB-C PD profiles operate cleanly while protecting `Q2` (30 V) and the 35 V input caps.
+     - **STUSB4500 (`U24`) NVM note:** factory-default PDOs (5 V / 15 V / 20 V) are safe for initial bring-up; for full 5.1 V / 5 A continuous output from any ≥30 W USB-C PD charger, program `U24` via `J33` to PDO2 = 12 V / 3 A (36 W), PDO3 = 15 V / 3 A (45 W), with 9 V / 3 A (27 W) fallback.
+  3. **Cleared all 77 inherited KiCad DRC errors (`77 → 0`):**
+     - All 77 inherited errors were `ErrType(19): Pad too close to pad` on rotated fine-pitch footprints (`U15`: 67, `U1`: 8, `J25`: 2) against the 0.20 mm global rule. Set `0.15 mm` local pad clearance on `U15`, `U1`, and `J25` (conservative vs JLCPCB's 0.09 mm 4-layer minimum) while keeping the 0.20 mm default clearance everywhere else.
+     - Verified with KiCad 5.1.12 DRC (saved in `j32-relocated/bkm-68x-j32moved-drc.rpt`): **0 DRC errors, 0 unconnected pads, 0 unrouted connections** across all 281 footprints.
+- **Why:** Implements the three community-review upgrades (`jorge0` on EEVblog and `r/PrintedCircuitBoard`) greenlit by `Bitfl0p` so any standard USB-C PD charger can deliver full 5 V / 5 A to the Raspberry Pi 5, the 22 parallel DPI video traces have an unbroken ground return plane, and the board passes KiCad 5.1.12 DRC cleanly before manufacturing review.
+- **Regenerated & updated:**
+  - `j32-relocated/bkm-68x-j32moved.kicad_pcb` (sha256 `94338410...6280`)
+  - `j32-relocated/bkm-68x-j32moved-drc.rpt` (official 0-error KiCad 5.1.12 DRC report)
+  - `j32-relocated/bkm-68x-j32moved-gerbers.zip` (17 files: `F_Cu`, `In1_Cu`, `In2_Cu`, `B_Cu`, masks, silkscreens, pastes, courtyards, fab, `Edge_Cuts`, `PTH.drl`, `NPTH.drl`)
+  - `bom/BOM.csv`, `bom/jlc-BOM.csv`, `bom/jlc-CPL.csv`, `bom/BOM-NOTES.md` (18 new buck components + `R105` updated to `340k`)
+  - `README.md` (updated for 4-layer stackup, 5.1 V / 5 A buck, 0-DRC status, new images, and cleared completed silkscreen open item)
+  - `docs/images/review-layers/pcb-01` through `pcb-08` (including new `pcb-02-In1_Cu_GND.png` and `pcb-03-In2_Cu_PWR.png`)
+  - `docs/images/17-4layer-in1-gnd-dpi-plane.png`, `docs/images/18-buck-5v5a-closeup.png`, `docs/images/19-drc-zero-errors.png`:
+
+  ![Unbroken In1.Cu GND plane under all 22 J32 to ADV7123 DPI traces](docs/images/17-4layer-in1-gnd-dpi-plane.png)
+
+  ![Onboard 5.1 V / 5 A synchronous buck converter close-up](docs/images/18-buck-5v5a-closeup.png)
+
+  ![KiCad 5.1.12 DRC verification: 0 errors, 0 unconnected pads](docs/images/19-drc-zero-errors.png)
+
+- **Not changed:** `bkm-68x-simple.kicad_pcb` (sha256 `91ddb082bd26ffca425f3336412505af856e953244df213036b853a6796f3a76`), `bkm-68x-simple-gerbers-91ddb082.zip`, and the legacy schematic sheets (`*.sch` — still synced to lock `91ddb082`; schematic capture sync for the new buck stage remains on the pre-fab checklist).
