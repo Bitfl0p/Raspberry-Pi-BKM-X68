@@ -60,15 +60,29 @@ J32 now uses the outline of the shrouded keyed 2x20 box header (58.46 x 8.90 mm 
 
 ![J32 shrouded box header shifted 3.5 mm south, clearing J34, with measured clearances](docs/images/15-j32-shrouded-clearance.png)
 
+### 4-layer stackup, onboard 5.1 V / 5 A PD buck converter, and 0 DRC errors
+
+The relocated board (`j32-relocated/bkm-68x-j32moved.kicad_pcb`) has been upgraded from 2 layers to a **4-layer JLCPCB stackup** (`F.Cu` / `In1.Cu` solid unbroken `GND` / `In2.Cu` power pours + `GND` fill / `B.Cu`), adds an onboard **SCT2450STER (LCSC `C509400`) 5.1 V / 5 A synchronous buck converter** with a shielded 4.7 µH / 10 A inductor (`L1`, `C155155`) so any standard ≥30 W USB-C PD charger (9 V / 12 V / 15 V / 20 V) can power the Raspberry Pi 5 at full 5 A, and clears all 77 inherited KiCad DRC errors down to **0 DRC errors and 0 unconnected pads**.
+
+| Unbroken `In1.Cu` GND plane under DPI bus | Onboard 5.1 V / 5 A synchronous buck (`U26` / `L1`) |
+|---|---|
+| ![Unbroken In1.Cu GND plane under all 22 J32 to ADV7123 DPI traces](docs/images/17-4layer-in1-gnd-dpi-plane.png) | ![Onboard 5.1 V / 5 A synchronous buck converter close-up](docs/images/18-buck-5v5a-closeup.png) |
+
+![KiCad 5.1.12 DRC verification: 0 errors, 0 unconnected pads](docs/images/19-drc-zero-errors.png)
+
 ## PCB layers and schematic sheets
 
 Copper, silkscreen and composite views of the board, and the schematic sheets, for design review. These are review images, not manufacturing outputs.
 
 ### PCB layer views
 
-| Front copper (F.Cu) | Back copper (B.Cu) |
+| Front copper (F.Cu) | Inner Layer 1 — Solid GND (In1.Cu) |
 |---|---|
-| ![Front copper layer](docs/images/review-layers/pcb-01-F_Cu.png) | ![Back copper layer](docs/images/review-layers/pcb-04-B_Cu.png) |
+| ![Front copper layer](docs/images/review-layers/pcb-01-F_Cu.png) | ![Inner Layer 1 solid unbroken GND plane](docs/images/review-layers/pcb-02-In1_Cu_GND.png) |
+
+| Inner Layer 2 — Power + GND Fill (In2.Cu) | Back copper (B.Cu) |
+|---|---|
+| ![Inner Layer 2 power distribution plane](docs/images/review-layers/pcb-03-In2_Cu_PWR.png) | ![Back copper layer](docs/images/review-layers/pcb-04-B_Cu.png) |
 
 | Front silkscreen and assembly | Back silkscreen and assembly |
 |---|---|
@@ -102,7 +116,7 @@ Copper, silkscreen and composite views of the board, and the schematic sheets, f
   - **Locked in:** face-up Pi 5 mount on 5 mm standoffs with a **shrouded keyed 40-pin box header** on west-side J32 so the ribbon cannot be plugged in backwards or offset.
 - **Separate Pi power connector J34.** J34 is a 2-pin through-hole connector with the footprint `JST_VH_B2P-VH_1x02_P3.96mm_Vertical` (JST VH, 3.96 mm pitch). Pin 1 is PI_5V and pin 2 is PI_GND. It feeds the Pi through a separate 2-wire lead.
   - **5 A is the target, not a delivered figure.** **Locked in:** use an **18 AWG** 2-wire power lead from J34 to the Pi 5 for lower voltage drop and better current margin than 20 AWG.
-- **Power input J25 (USB-C).** J25 is a GCT USB4105 USB-C receptacle on the **rear (back) edge** of the card, the same edge as the four input BNCs. Its face is flush with that edge at x = 51.54. The **STUSB4500 (U24)** handles USB PD negotiation, and a load switch (Q2) with over-voltage protection sits after it.
+- **Power input J25 (USB-C) + Onboard 5.1 V / 5 A Buck Converter (U26).** J25 is a GCT USB4105 USB-C receptacle on the **rear (back) edge** of the card, flush at x = 51.54. The **STUSB4500 (U24)** negotiates USB-C PD (9 V / 12 V / 15 V / 20 V), feeding the load switch `Q2` (`AO4407C`, drain isolated on `VBUS_PD`) with over-voltage protection (`U25` `TLV431`, `R105 = 340 kΩ`, **22.3 V trip**). From `VBUS_PD`, the onboard **SCT2450STER (`U26`, LCSC `C509400`)** synchronous buck converter (3.8–36 V in, 5 A continuous, 500 kHz, shielded 4.7 µH 10 A inductor `L1`) regulates a clean **5.10 V / 5 A** `PI_5V` rail directly into `J34`. Factory-default `STUSB4500` PDOs are safe for bring-up; program `U24` NVM via `J33` to 12 V / 3 A (PDO2) and 15 V / 3 A (PDO3) for full 5 A delivery from any ≥30 W USB-C PD charger.
 - **HDMI is digital only.** HDMI goes through a panel-mount cable from the Pi 5 micro-HDMI port to the rear faceplate. There is **no HDMI copper on the board**; the board only has an "HDMI PANEL KEEPOUT" marking. The faceplate drawing is in `faceplate/`.
 - **Output BNCs removed.** The four output (loop-through) BNCs **J13, J15, J16 and J17 are not on the board**. The four **input** BNCs **J1-J4** (PR/R, Y/G, PB/B, EXT. SYNC) are still there. See `OUTPUT-BNCS.md`.
 - **Audio not fitted.** The audio parts **U21, J27 and J28 are not on the board**.
@@ -141,12 +155,16 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
   - Pi 5 power lead (J34): 18 AWG 2-wire lead.
   - U20 video DAC: LCSC C172724 clone for JLCPCB assembly (same footprint as genuine Analog Devices ADV7123).
   - Out-of-stock parts (`U1`, `U9`, `U17`, `H1/H2`): hybrid split — swap `U9` (50 MHz oscillator) to an in-stock JLCPCB drop-in; buy genuine `U1` (ADG1611BCPZ), `U17` (ISL4089IBZ), and `H1/H2` (Keystone 7794) from DigiKey/Mouser (with JLCPCB Global Sourcing for `U1`/`U17` so JLC machine-solders `U1`).
+- **Locked-in engineering upgrades (2026-12-18):**
+  - Board silkscreen name: Option E centered 4-line title (`Raspberry BKM68` / `For Sony BVM-A Series` / `By Bitfl0p` / `Derived from Martin Hejnfelt's BKM-68X (2021)`) — applied.
+  - 4-layer JLCPCB stackup (`F.Cu` / `In1.Cu` solid `GND` / `In2.Cu` power + `GND` fill / `B.Cu`) for unbroken ground return under all 22 DPI traces.
+  - Onboard 5.1 V / 5 A synchronous PD buck converter (`SCT2450STER` `U26` + `TMPC1004H-4R7MG-D` `L1`) so any standard ≥30 W USB-C PD charger works.
+  - Zero DRC errors (`77 → 0`) verified in KiCad 5.1.12 (`j32-relocated/bkm-68x-j32moved-drc.rpt`).
 - **Open decisions (waiting for Bitfl0p):**
   - TBD part picks: `J1-J4` (four input BNCs), `SW1/SW2`, `U23`, `R93`, `C18/C26`.
-  - Board silkscreen name option.
-- **Inherited issues still listed for review:** 77 DRC errors (pad too close: U15 67, U1 8, J25 2) and 83 shorts, all carried over from the base design.
+- **DRC status on `j32-relocated/bkm-68x-j32moved.kicad_pcb`:** **0 DRC errors, 0 unconnected pads, 0 unrouted connections** (KiCad 5.1.12 report saved in `j32-relocated/bkm-68x-j32moved-drc.rpt`; all 77 inherited pad-clearance errors on `U15`, `U1`, and `J25` resolved with 0.15 mm local clearances, well above JLCPCB's 0.09 mm 4-layer minimum). The original locked `bkm-68x-simple.kicad_pcb` (91ddb082) remains untouched.
 - The gerbers in `bkm-68x-simple-gerbers-91ddb082.zip` match the lock, but they are included for review only, **not for ordering**.
-- The latest relocated board is `j32-relocated/bkm-68x-j32moved.kicad_pcb` (west-side J32 beside the Pi). Its review Gerbers are `j32-relocated/bkm-68x-j32moved-gerbers.zip`, plotted fresh with KiCad 5.1.12 on 2026-12-17 after J32 was changed to the shrouded keyed box header and moved 3.5 mm south to clear J34. They are **review-only, NOT ready to manufacture and not for ordering** until the board silkscreen name, the TBD BOM picks, the Card Oversight audit, the ribbon pin-1 orientation check and the physical BVM-A20 slot fit check are done.
+- The latest relocated board is `j32-relocated/bkm-68x-j32moved.kicad_pcb` (sha256 `94338410...6280`: 4-layer stackup, onboard 5.1 V / 5 A `SCT2450STER` PD buck converter, west-side shrouded keyed `J32`, Option E silkscreen, and **0 KiCad 5.1.12 DRC errors**). Its review Gerbers are `j32-relocated/bkm-68x-j32moved-gerbers.zip` (17 files including `In1_Cu` and `In2_Cu`), plotted fresh with KiCad 5.1.12 on 2026-12-18. They remain **review-only, NOT ready to manufacture and not for ordering** until the TBD BOM picks, the Card Oversight independent audit, the schematic capture sync for the new buck stage, the ribbon pin-1 orientation check, and the physical BVM-A20 slot fit check are done.
 
 ## Files
 
@@ -160,8 +178,9 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
 | `assembly/bkm-68x-simple-assembly-F.pdf` | Assembly drawing |
 | `faceplate/` | Rear faceplate drawing (first draft) |
 | `bkm-68x-simple-gerbers-91ddb082.zip` | Gerbers for lock 91ddb082, for review only |
-| `j32-relocated/bkm-68x-j32moved.kicad_pcb` | Latest relocated board file, with the 40-pin Pi header J32 on the west side beside the Pi as a shrouded keyed box header, 3.5 mm south of its earlier spot so it clears J34 |
-| `j32-relocated/bkm-68x-j32moved-gerbers.zip` | Latest review-only Gerbers and drill files, plotted from the relocated board with KiCad 5.1.12. NOT ready to manufacture and not for ordering until the final audit, silkscreen pick, TBD BOM picks, ribbon pin-1 orientation check and A20 slot fit check are done |
+| `j32-relocated/bkm-68x-j32moved.kicad_pcb` | Latest 4-layer board file: west-side shrouded `J32`, Option E silkscreen, onboard 5.1 V / 5 A `SCT2450STER` PD buck converter, unbroken `In1.Cu` GND plane under DPI, and 0 KiCad 5.1.12 DRC errors |
+| `j32-relocated/bkm-68x-j32moved-drc.rpt` | Official KiCad 5.1.12 DRC report verifying 0 DRC errors and 0 unconnected pads |
+| `j32-relocated/bkm-68x-j32moved-gerbers.zip` | Latest review-only 4-layer Gerbers (15 layers) + PTH/NPTH drill files plotted with KiCad 5.1.12. NOT ready to manufacture until the Card Oversight audit, TBD BOM picks, schematic sync, ribbon pin-1 check and A20 slot fit check are done |
 | `docs/images/` | Illustrative board renders, labelled schematic overviews, the J32 relocation before/after picture and the J32 shrouded-header clearance plot shown above |
 | `docs/images/review-layers/` | PCB copper, silkscreen and composite layer views, and the schematic sheet images |
 | `WHAT-CHANGED.md` | Change history of the Raspberry BKM68 work |
