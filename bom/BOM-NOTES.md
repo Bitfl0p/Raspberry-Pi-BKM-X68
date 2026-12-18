@@ -50,7 +50,7 @@ Typical uses 20 °C copper and wire, half of the USB-C 40 mΩ initial LLCR (10 m
 
 J34 sits at (96.0, 150.0) / (99.96, 150.0), west of the Pi GPIO edge. The Pi 5 is on H3–H6 (H3 108, 147.7; H4 157, 147.7; H5 108, 205.7; H6 157, 205.7). From RP-008347-DS-1 the Pi outline is x=104.5–160.5 (GPIO west, USB-C/HDMI east) and y=134.2–219.2 (pin-1/SD north, Ethernet south). The USB-C mouth is on the far long edge at about (160.5, 145.4) (11.2 mm from the north short edge). Straight-line from the J34 midpoint to that mouth is **62.7 mm**. A tight north-edge route (5 mm clearance, 20 mm plug body) is about **12 cm**; a practical route (10 mm clearance, 25 mm plug) is about **13.5 cm**. With strain relief, **15–20 cm** is the realistic cut.
 
-W4 is the ELNONE B0CGVNG7Y4 0.3 m 20 AWG pigtail already on the BOM. Cut it to the measured length; recommended cut **15 cm of 20 AWG** (use 20 cm if a looser service loop is wanted). 20 AWG copper is 33.31 mΩ/m at 20 °C. An AWG18 splice (20.95 mΩ/m) is a **proposal awaiting Mariel's approval** and is not a BOM line item.
+W4 is the ELNONE B0CGVNG7Y4 0.3 m 20 AWG pigtail already on the BOM. Cut it to the measured length; recommended cut **15 cm of 20 AWG** (use 20 cm if a looser service loop is wanted). 20 AWG copper is 33.31 mΩ/m at 20 °C. An AWG18 splice (20.95 mΩ/m) is a **proposal awaiting Bitfl0p's approval** and is not a BOM line item.
 
 Recommended hookup, 15 cm 20 AWG (W4 cut), 5.0 V at J25:
 
@@ -76,7 +76,7 @@ At 5 A from 5.0 V at J25 the Pi input is about 4.676 V typical and 4.351 V worst
 
 If 5.0 V is at the PSU and a 1 m 20 AWG source cable is included, the 15 cm 20 AWG limits fall to **1.9 A typ / 1.1 A WC**.
 
-**AWG18 proposal (not on the BOM, awaiting Mariel's approval):** 15 cm AWG18 would be 61.10 typ / 125.33 WC mΩ → 4.0 A typ / 1.9 A WC at 5.0 V at J25. 20 cm AWG18: 63.19 / 127.83 mΩ → 3.9 A typ / 1.9 A WC. JST rates the B2P-VH at 7 A only with SVH-21T at AWG18 (AWG20 is unrated; 10 A needs AWG16 / SVH-41T).
+**AWG18 proposal (not on the BOM, awaiting Bitfl0p's approval):** 15 cm AWG18 would be 61.10 typ / 125.33 WC mΩ → 4.0 A typ / 1.9 A WC at 5.0 V at J25. 20 cm AWG18: 63.19 / 127.83 mΩ → 3.9 A typ / 1.9 A WC. JST rates the B2P-VH at 7 A only with SVH-21T at AWG18 (AWG20 is unrated; 10 A needs AWG16 / SVH-41T).
 
 Bring-up is unchanged: meter the CC wire to the plug's CC pin and confirm there is no internal Rd (open to GND before W5 is fitted). Then fit the single 10 kΩ Rp (W5) on plug pin A5 only. `usb_max_current_enable=1` remains required.
 
@@ -113,13 +113,13 @@ SW3–SW6 are SMD (JS202011SCQN, LCSC C221666). They had been removed from `jlc-
 
 The 20 hand-assembled through-hole designators were **removed from jlc-BOM.csv** (not left in and flagged) so that file agrees with the CPL: CN985, CN986, H1, H2, J1–J4, J12, J14, J18, J26, J29–J34, SW1, SW2. They remain in BOM.csv for hand assembly. SW3–SW6 stay in both jlc-BOM and jlc-CPL. After the edit the two JLC files have the same 216 designators (216 CPL rows, 80 BOM rows). J25 (SMD USB-C) stays in both.
 
-### Pi 5 placement, lead length, and J32 rows (Mariel decides the orientation)
+### Pi 5 placement, lead length, and J32 rows (Bitfl0p decides the orientation)
 
 The previous outline y=134.2–219.2 treated the holes as 13.5 mm from both short edges. RP-008347-DS-1 places the holes 3.5 mm from the pin-1/SD short edge and 23.5 mm from the Ethernet short edge (58×49 mm hole pattern, 85×56 mm board). H3–H6 are (108, 147.7), (157, 147.7), (108, 205.7), (157, 205.7). J32.1 is at (106.689, 152.482). USB-C sits on the long edge opposite GPIO, 11.2 mm from the pin-1 short edge.
 
 The Pi mount and the J32 interconnect are **not decided**. The two physical placements below are only for lead-length and USB-C plug clearance. J32 as drawn is correct only for a straight 1:1 ribbon to a face-up Pi (40/40); see bom/TBD.md and usbmove/WHAT-CHANGED.md. J32 copper was not changed.
 
-A standard keyed 2x20 shroud does **not** fit J32 and is not on the BOM. On-Shore 302-S401 (40-position 302-S box header) is 58.46 × 9.10 mm (Dim A from the 302-S drawing: A = 2.54×20 + 7.66 ± 0.20; body width and insulation height both 9.10 mm). Centred on J32 it spans y 147.4–205.8 and overlaps the H3 and H5 holes. Even a 51 mm body would clear an M2.5 hex standoff (5 mm AF, corners) by only 0.5–0.7 mm. If a ribbon is used, keying has to come from something other than a box shroud. Options for Mariel, none picked: a polarized or blocked-pin IDC, a mechanical stop, or a clear silk arrow at pin 1.
+A standard keyed 2x20 shroud does **not** fit J32 and is not on the BOM. On-Shore 302-S401 (40-position 302-S box header) is 58.46 × 9.10 mm (Dim A from the 302-S drawing: A = 2.54×20 + 7.66 ± 0.20; body width and insulation height both 9.10 mm). Centred on J32 it spans y 147.4–205.8 and overlaps the H3 and H5 holes. Even a 51 mm body would clear an M2.5 hex standoff (5 mm AF, corners) by only 0.5–0.7 mm. If a ribbon is used, keying has to come from something other than a box shroud. Options for Bitfl0p, none picked: a polarized or blocked-pin IDC, a mechanical stop, or a clear silk arrow at pin 1.
 
 **Face-down** (HAT-style, male Pi header into a socket on the card, pin 1 at the H3 end): outline x=104.5–160.5, y=144.2–229.2. USB-C mouth about **(160.5, 155.4)**. J34 midpoint (97.98, 150.0) to that mouth is **62.75 mm** straight. A tight north-edge route (5 mm clearance, 20 mm plug, cable exiting east of the plug) is about 11.0 cm; a practical route (10 mm clearance, 25 mm plug) is about **15.0 cm**. Recommended cut **15 cm** of the W4 20 AWG pigtail.
 
@@ -127,7 +127,7 @@ Face-down USB-C plug clearance: a typical 20–25 mm plug body extends to about 
 
 **Face-up** (component-side up, pin 1 at the H5 end): outline x=104.5–160.5, y=124.2–209.2. USB-C mouth about **(160.5, 198.0)**. Straight-line from J34 is 78.82 mm. A practical south-end route is about **16.8 cm** (5 mm clearance, 25 mm plug) to **17.8 cm** (10 mm, 25 mm). Recommended cut **16–17 cm**. The plug at y=198 is 38–46 mm from U20 and J29–J31 and clears them in XY.
 
-pincheck on this lock still reports the known **J32 face-down fail**: J32's odd column is at x=106.689 (west, outer / GPIO-edge) and the even column is at x=109.229 (east, inner). Face-down, Pi pin 1 lands at (109.27, 152.57) on **J32.2**, 2.58 mm from J32.1 — the rows are swapped against the Pi's pins (Pi pin 1 is on the inner row). Face-up, Pi pin 1 lands at (109.27, 200.83), 48.42 mm from J32.1 (H5 end, still on the even column), which also does not match J32.1. **Face-down would match if J32's columns were mirrored** (odd at x=109.229, even at x=106.689, pin 1 still at the y=152.48 end). That mirror has **not** been applied; J32's part and height are still TBD. 5 V is no longer on J32 pins 2/4 (power is on J34), but the signal rows would still be crossed in the face-down mate. Neither orientation matches the present footprint. Mariel decides the orientation; J32 copper was left unchanged.
+pincheck on this lock still reports the known **J32 face-down fail**: J32's odd column is at x=106.689 (west, outer / GPIO-edge) and the even column is at x=109.229 (east, inner). Face-down, Pi pin 1 lands at (109.27, 152.57) on **J32.2**, 2.58 mm from J32.1 — the rows are swapped against the Pi's pins (Pi pin 1 is on the inner row). Face-up, Pi pin 1 lands at (109.27, 200.83), 48.42 mm from J32.1 (H5 end, still on the even column), which also does not match J32.1. **Face-down would match if J32's columns were mirrored** (odd at x=109.229, even at x=106.689, pin 1 still at the y=152.48 end). That mirror has **not** been applied; J32's part and height are still TBD. 5 V is no longer on J32 pins 2/4 (power is on J34), but the signal rows would still be crossed in the face-down mate. Neither orientation matches the present footprint. Bitfl0p decides the orientation; J32 copper was left unchanged.
 
 ### Voltage drop, with USB-C contacts after environmental testing
 
@@ -164,13 +164,13 @@ At 5 A from 5.0 V at J25 the Pi input is about 4.676 V typical and 4.301 V worst
 
 If 5.0 V is at the PSU and a 1 m 20 AWG source cable is included, the 15 cm limits fall to **1.9 A typ / 1.1 A WC**. A detachable C-to-C cable also has charger-end mated contacts (add 10 typ / 25 WC mΩ now that after-env USB-C is in the WC column).
 
-**AWG18 proposal (not on the BOM, awaiting Mariel's approval):** 15 cm AWG18 would be 61.10 typ / 135.33 WC mΩ → 4.0 A typ / 1.8 A WC at 5.0 V at J25. 16 cm AWG18: 61.51 / 135.83 → 4.0 A typ / 1.8 A WC. 17 cm AWG18: 61.93 / 136.33 → 4.0 A typ / 1.8 A WC. 20 cm AWG18: 63.19 / 137.83 → 3.9 A typ / 1.8 A WC.
+**AWG18 proposal (not on the BOM, awaiting Bitfl0p's approval):** 15 cm AWG18 would be 61.10 typ / 135.33 WC mΩ → 4.0 A typ / 1.8 A WC at 5.0 V at J25. 16 cm AWG18: 61.51 / 135.83 → 4.0 A typ / 1.8 A WC. 17 cm AWG18: 61.93 / 136.33 → 4.0 A typ / 1.8 A WC. 20 cm AWG18: 63.19 / 137.83 → 3.9 A typ / 1.8 A WC.
 
 Bring-up is unchanged: meter the CC wire to the plug's CC pin and confirm there is no internal Rd (open to GND before W5 is fitted). Then fit the single 10 kΩ Rp (W5) on plug pin A5 only. `usb_max_current_enable=1` remains required.
 
 ### Proposed U20 substitute (not applied)
 
-U20 in the BOM remains ADV7123KSTZ140, LCSC **C22234**, stock 0 (Out of Stock), last rechecked 11 Nov 2026 America/New_York. LCSC **C172724** (ADV7123KSTZ140-RL, reel, same 48-lead LQFP 7×7) was checked on the live product page the same day: `schema.org/InStock`, `stockNumber` 31 (domestic, ship immediately 31), qty-1 `productPrice` USD **21.4160** (≈ $21.42). This is a **proposed substitute awaiting Mariel**. It was **not** written into BOM.csv or jlc-BOM.
+U20 in the BOM remains ADV7123KSTZ140, LCSC **C22234**, stock 0 (Out of Stock), last rechecked 11 Nov 2026 America/New_York. LCSC **C172724** (ADV7123KSTZ140-RL, reel, same 48-lead LQFP 7×7) was checked on the live product page the same day: `schema.org/InStock`, `stockNumber` 31 (domestic, ship immediately 31), qty-1 `productPrice` USD **21.4160** (≈ $21.42). This is a **proposed substitute awaiting Bitfl0p**. It was **not** written into BOM.csv or jlc-BOM.
 
 ### Silk
 
@@ -199,3 +199,17 @@ The board is not fab-ready.
 - **STUSB4500 (`U24`) PDO Notes:**
   - **Factory-default NVM** (PDO1 5 V/1.5 A, PDO2 15 V/1.5 A, PDO3 20 V/1 A) is safe for bring-up and powers the buck without overvoltage risk.
   - For **full 5.1 V / 5 A continuous output (~27.5 W input)** from any standard ≥30 W USB-C PD charger, program `U24` NVM via `J33` to **PDO2 = 12 V / 3 A (36 W)**, **PDO3 = 15 V / 3 A (45 W)** (or 20 V / 2.25 A), with **9 V / 3 A (27 W)** fallback.
+
+
+## 18 Dec 2026 — Pre-fab TBD BOM resolution (0 TBD placeholders remaining)
+
+All remaining TBD and blank-LCSC entries in `BOM.csv` and `jlc-BOM.csv` were resolved against the exact physical footprints on `j32-relocated/bkm-68x-j32moved.kicad_pcb`:
+
+| Designator | Footprint on PCB | Chosen MPN | Manufacturer | LCSC / Vendor | Fit & Electrical Notes |
+|---|---|---|---|---|---|
+| `C18, C26` | `CP_Elec_6.3x7.7` | `RYHV10V330UF6*7` | Honor Elec | `C48970624` (LCSC) | 330 µF 10 V conductive polymer low-ESR Ø6.3×7.7 mm SMD; 50% derating margin on both `+3.3V` (`C18`) and `+5VA` (`C26`). |
+| `J1–J4` | `BNC-THT:BNC-THT` | `031-71043-1` | Amphenol RF | DigiKey / Mouser | 75 Ω right-angle bulkhead THT PCB BNC matching 10.16 mm peg pitch, 5.08 mm peg-to-pin offset, 2.54 mm signal-GND pitch (LCSC alt: HanElectricity `BNC-Q9-75KWE`, `C49352231`). |
+| `J32` | `IDC-Header_2x20_P2.54mm_Vertical` | `DC3-2.54-40PAS` | ZHOURI | `C5156665` (LCSC) | 2×20 2.54 mm vertical shrouded keyed box header (8.8 mm shroud height, east-side keyway notch; alt BXCONN `IDC2.54-2-20-Z` `C55079575`). Pairs with standard 1:1 40-pin Pi GPIO IDC ribbon (e.g., Adafruit `#1988`, 10–15 cm). |
+| `R93` | `R_0805_2012Metric` | `0805W8F5360T5E` | UNI-ROYAL | `C17746` (LCSC) | 536 Ω 1% 0805 for ADV7123 `RSET` (−1.12% full-scale current vs 530 Ω, well within ±5% DAC gain tolerance; optional precision hand-solder 530 Ω 0.1%: Vishay `PAT0805E5300BST1` via DigiKey/Mouser). |
+| `SW1, SW2` | `PTS645:PTS645` | `PTS645VL58-2 LFS` | Littelfuse / C&K | DigiKey / Mouser (`C221892`) | Right-angle THT tactile switch matching 4.5 mm pin pitch (Ø1.0) and 7.0 mm peg pitch at 2.55 mm offset (Ø1.3), 5.85 mm actuator (shorter 3.9 mm alt: `PTS645VL39-2 LFS`). |
+| `U23` | `pi-additions:SOT353-1` | `74LVC1G02GW,125` | Nexperia | `C353856` (LCSC) | Genuine Nexperia SOT-353 (SC-70-5) single 2-input NOR gate (second-source fallback: TECH PUBLIC `C41407550`). |

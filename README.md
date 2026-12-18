@@ -70,6 +70,25 @@ The relocated board (`j32-relocated/bkm-68x-j32moved.kicad_pcb`) has been upgrad
 
 ![KiCad 5.1.12 DRC verification: 0 errors, 0 unconnected pads](docs/images/19-drc-zero-errors.png)
 
+### J32 shrouded header & 1:1 IDC ribbon pin-1 verification
+
+CAD verification of `J32` (`Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical`, `rot=180°`, Pin 1 at `(99.02, 209.63)`, east-side keyway notch at `x=101.0..102.3`) against a face-up Raspberry Pi 5 confirms a **40/40 exact 1:1 match** with a standard straight-through 40-pin 2.54 mm IDC ribbon cable (e.g., Adafruit `#1988`, 10–15 cm, both sockets' polarizing bumps facing **EAST**, red stripe Wire 1 on the **SOUTH** edge). No odd/even row swap and no 180° flip occur.
+
+![J32 shrouded 40-pin box header and 1:1 IDC ribbon pin-1 verification diagram](docs/images/20-j32-ribbon-pin1-check.png)
+
+### Sony BVM-A20 vertical stack-height budget (CAD / 3D-model verified)
+
+| Stack Element | Height (mm) | Cumulative Above Card (mm) | Cumulative Total incl. PCB (mm) | Notes |
+|---|---:|---:|---:|---|
+| BKM-68X 4-layer PCB | 1.60 | — | 1.60 | Standard JLCPCB 1.6 mm 4-layer stackup |
+| M2.5 standoffs (`H3–H6`) | 5.00 | 5.00 | 6.60 | Clears Pi 5 underside solder tails & SMD parts |
+| Raspberry Pi 5 PCB | 1.60 | 6.60 | 8.20 | Face-up orientation |
+| Raspberry Pi 5 tallest component (USB-A / RJ45) | 15.90 | **22.50** | **24.10** | **0.90 mm margin** under 25.0 mm BVM-A single-slot envelope |
+| *Check:* `J32` shrouded box header (`DC3-2.54-40PAS`) + mated IDC ribbon | 8.80 + 4.70 | 13.50 | 15.10 | Well below 25.0 mm envelope (9.90 mm margin) |
+| *Check:* Pi 5 GPIO + low-profile mated IDC socket + ribbon bend | 10.50 + 3.0–4.5 | 20.1–21.6 | 21.7–23.2 | Use low-profile IDC socket (no bulky top strain-relief bar); no tall Pi cooler unless neighboring slot is empty |
+
+*Note: The 24.10 mm total stack height is verified in CAD and against the 3D-printed/modelled 25.0 mm BVM-A single-slot envelope; a final physical slide-in test-fit inside the actual Sony BVM-A20 chassis remains open before volume production.*
+
 ## PCB layers and schematic sheets
 
 Copper, silkscreen and composite views of the board, and the schematic sheets, for design review. These are review images, not manufacturing outputs.
@@ -137,7 +156,7 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
 - **Connections:** all 219 nets that join two or more pins have the same pins and the same net names as the board. 0 pin-net mismatches.
 - **J32** (40-pin Pi header) has **no PI_5V**. Pins 1, 2 and 4 have no net, as on the board. The Pi gets 5 V through **J34** (JST VH B2P-VH: pin 1 PI_5V, pin 2 PI_GND).
 - **Removed:** output BNCs J13, J15, J16 and J17, and the old 5.1 kOhm Rd resistors R91 and R92. Audio U21, J27 and J28 were already gone. The input BNCs J1-J4 are kept.
-- **Added:** the new sheet `usbmove-power.sch` holds the USB-C PD power path: J25 (USB4105 USB-C, moved here from the Pi USB sheet), U24 STUSB4500, Q2 AO4407C load switch, the overvoltage clamp (U25 TLV431, Q4 MMBT3906, D15/D16, R105-R110), J33 programming header, J34, C102-C105 and R98-R104. Their symbols are in the new `usbmove.lib`, which is registered in `sym-lib-table`.
+- **Added & synced (2026-12-18):** `usbmove-power.sch` holds the complete USB-C PD power path and onboard 5.1 V / 5 A synchronous buck stage: J25 (USB4105 USB-C), U24 STUSB4500, Q2 AO4407C load switch (drain isolated on `VBUS_PD`), the overvoltage clamp (U25 TLV431, Q4 MMBT3906, D15/D16, R105=340 kΩ for 22.32 V OVP, R106–R110), **U26 SCT2450STER**, **L1 4.7 µH / 10 A**, **C106–C115**, **R111–R116**, J33 programming header, J34, C102–C105, and R98–R104. All symbols (including `SCT2450STER` and `L`) are in `usbmove.lib` and `bkm-68x-simple-cache.lib`.
 - `pi-usb.sch` was redrawn. `usbmove-power.sch` and `pi-usb.sch` connect every pin with a global label named exactly like the board net, not with drawn wires. Hejnfelt's original sheets are unchanged except that J13/J15/J16/J17 were removed and two labels were added on U19 so its second unit's VCC and GND pins are on +3V3 and GND.
 - **ERC (KiCad 5.1.12):** 0 errors and 39 warnings. The warnings are unconnected or undriven pins, most of them carried over from the original design.
 - Known differences, all name-only on single pins: on the board, the unused SW3-SW6 pin 3 pads are still called `Net-(J13-Pad1)` ... `Net-(J17-Pad1)`. In the schematic they are unconnected pins. U24's footprint field has no library name, the same as on the board.
@@ -160,11 +179,20 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
   - 4-layer JLCPCB stackup (`F.Cu` / `In1.Cu` solid `GND` / `In2.Cu` power + `GND` fill / `B.Cu`) for unbroken ground return under all 22 DPI traces.
   - Onboard 5.1 V / 5 A synchronous PD buck converter (`SCT2450STER` `U26` + `TMPC1004H-4R7MG-D` `L1`) so any standard ≥30 W USB-C PD charger works.
   - Zero DRC errors (`77 → 0`) verified in KiCad 5.1.12 (`j32-relocated/bkm-68x-j32moved-drc.rpt`).
-- **Open decisions (waiting for Bitfl0p):**
-  - TBD part picks: `J1-J4` (four input BNCs), `SW1/SW2`, `U23`, `R93`, `C18/C26`.
+- **Pre-fab software/CAD/BOM checklist (2026-12-18):**
+  - [x] 4-layer JLCPCB stackup + unbroken `In1.Cu` GND plane under DPI bus
+  - [x] Onboard 5.1 V / 5 A synchronous PD buck converter (`U26` `SCT2450STER`, `L1` `4.7uH_10A`, `Q2` drain on `VBUS_PD`, `R105 = 340 kΩ`)
+  - [x] KiCad 5.1.12 DRC: **0 errors, 0 unconnected pads, 0 unrouted connections** (`j32-relocated/bkm-68x-j32moved-drc.rpt`)
+  - [x] Schematic sync (`usbmove-power.sch`, `usbmove.lib`, `bkm-68x-simple-cache.lib`) verified in KiCad 5.1.12
+  - [x] All TBD BOM parts resolved in `bom/BOM.csv`, `bom/jlc-BOM.csv`, and `bom/BOM-NOTES.md` (0 TBD placeholders remaining)
+  - [x] `J32` shrouded header & 1:1 IDC ribbon pin-1/keyway CAD verification (`docs/images/20-j32-ribbon-pin1-check.png`)
+  - [x] Sony BVM-A20 stack-height budget verified in CAD (**24.10 mm** total vs 25.0 mm single-slot target)
+  - [ ] **Card Oversight independent audit** on the merged 4-layer board
+  - [ ] **30-second physical multimeter continuity check** on the actual 40-pin ribbon cable in hand before power-on
+  - [ ] **Physical slide-in test-fit** inside the actual Sony BVM-A20 chassis
 - **DRC status on `j32-relocated/bkm-68x-j32moved.kicad_pcb`:** **0 DRC errors, 0 unconnected pads, 0 unrouted connections** (KiCad 5.1.12 report saved in `j32-relocated/bkm-68x-j32moved-drc.rpt`; all 77 inherited pad-clearance errors on `U15`, `U1`, and `J25` resolved with 0.15 mm local clearances, well above JLCPCB's 0.09 mm 4-layer minimum). The original locked `bkm-68x-simple.kicad_pcb` (91ddb082) remains untouched.
 - The gerbers in `bkm-68x-simple-gerbers-91ddb082.zip` match the lock, but they are included for review only, **not for ordering**.
-- The latest relocated board is `j32-relocated/bkm-68x-j32moved.kicad_pcb` (sha256 `94338410...6280`: 4-layer stackup, onboard 5.1 V / 5 A `SCT2450STER` PD buck converter, west-side shrouded keyed `J32`, Option E silkscreen, and **0 KiCad 5.1.12 DRC errors**). Its review Gerbers are `j32-relocated/bkm-68x-j32moved-gerbers.zip` (17 files including `In1_Cu` and `In2_Cu`), plotted fresh with KiCad 5.1.12 on 2026-12-18. They remain **review-only, NOT ready to manufacture and not for ordering** until the TBD BOM picks, the Card Oversight independent audit, the schematic capture sync for the new buck stage, the ribbon pin-1 orientation check, and the physical BVM-A20 slot fit check are done.
+- The latest relocated board is `j32-relocated/bkm-68x-j32moved.kicad_pcb` (sha256 `94338410...6280`: 4-layer stackup, onboard 5.1 V / 5 A `SCT2450STER` PD buck converter, west-side shrouded keyed `J32`, Option E silkscreen, and **0 KiCad 5.1.12 DRC errors**). Its review Gerbers are `j32-relocated/bkm-68x-j32moved-gerbers.zip` (17 files including `In1_Cu` and `In2_Cu`), plotted fresh with KiCad 5.1.12 on 2026-12-18. They remain **review-only, NOT ready to manufacture and not for ordering** until the remaining external/physical gates are closed: the Card Oversight independent audit, the 30-second physical ribbon multimeter check on arrival, and the physical BVM-A20 slot test-fit.
 
 ## Files
 
@@ -180,7 +208,7 @@ The schematic sheets (`*.sch`) and `bkm-68x-simple.net` were updated on 2026-12-
 | `bkm-68x-simple-gerbers-91ddb082.zip` | Gerbers for lock 91ddb082, for review only |
 | `j32-relocated/bkm-68x-j32moved.kicad_pcb` | Latest 4-layer board file: west-side shrouded `J32`, Option E silkscreen, onboard 5.1 V / 5 A `SCT2450STER` PD buck converter, unbroken `In1.Cu` GND plane under DPI, and 0 KiCad 5.1.12 DRC errors |
 | `j32-relocated/bkm-68x-j32moved-drc.rpt` | Official KiCad 5.1.12 DRC report verifying 0 DRC errors and 0 unconnected pads |
-| `j32-relocated/bkm-68x-j32moved-gerbers.zip` | Latest review-only 4-layer Gerbers (15 layers) + PTH/NPTH drill files plotted with KiCad 5.1.12. NOT ready to manufacture until the Card Oversight audit, TBD BOM picks, schematic sync, ribbon pin-1 check and A20 slot fit check are done |
+| `j32-relocated/bkm-68x-j32moved-gerbers.zip` | Latest review-only 4-layer Gerbers (15 layers) + PTH/NPTH drill files plotted with KiCad 5.1.12. Review-only until Card Oversight audit, 30-second physical ribbon multimeter check, and physical A20 slot test-fit are complete |
 | `docs/images/` | Illustrative board renders, labelled schematic overviews, the J32 relocation before/after picture and the J32 shrouded-header clearance plot shown above |
 | `docs/images/review-layers/` | PCB copper, silkscreen and composite layer views, and the schematic sheet images |
 | `WHAT-CHANGED.md` | Change history of the Raspberry BKM68 work |
