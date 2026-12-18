@@ -96,7 +96,7 @@ CPL rotation check still needed in JLC's preview before a prototype order, for:
 
 - D15 1N4148W SOD-123, Rotation=0, Mid Y=−134.2: pin 1 (cathode) must be **west**, anode east.
 - D16 1N4148W SOD-123, Rotation=180, Mid Y=−134.2: pin 1 (cathode) must be **east**, anode west.
-- U25 TLV431CSN1T1G SOT-23, Rotation=0, Mid Y=−134.2: pin 1 (REF) must be **north-west**, pin 2 (cathode) south-west, pin 3 (anode) east.
+- U25 TL432AIDBZR (C82720) SOT-23-3 DBZ, Rotation=0, Mid Y=−134.2: pin 1 (REF) must be **north-west**, pin 2 (cathode) south-west, pin 3 (anode) east (do NOT substitute TL431 DBZ, which swaps pins 1 & 2).
 - Q4 MMBT3906 SOT-23, Rotation=0, Mid Y=−137.6: pin 1 (base) must be **north-west**, pin 2 (emitter) south-west, pin 3 (collector) east.
 - Q2 AO4407C SOIC-8, Rotation=0, Mid Y=−138.5: pin 1 must be **north-west** (upper-left at rotation 0; the usual JLC SOIC-8 convention). Pins 1–4 west, 5–8 east; pin 1 is the north-west source pin.
 - U24 STUSB4500QTR QFN-24, Rotation=0, Mid Y=−121.0: pin 1 must be **north-west** (west pad row, toward the north; a pin-1 silk circle sits west of pad 1).
@@ -190,12 +190,12 @@ The board is not fab-ready.
   - Input bypass on `VBUS_PD`: 2× 22 µF 35 V X5R 1206 (`C106`, `C107`, LCSC `C69612`) + 100 nF 50 V 0603 (`C108`, LCSC `C14663`).
   - Output bank on `PI_5V`: 4× 22 µF 16 V X5R 1206 (`C109`–`C112`, LCSC `C90146`, 88 µF total ceramic).
   - Feedback divider: `R111 = 54.9 kΩ` (`C23077`) / `R112 = 10.2 kΩ` (`C22772`) → regulated **5.106 V** (gives headroom for 18 AWG `J34` cable drop under 5 A Pi 5 load).
-  - Enable/UVLO: `R114 = 174 kΩ` (`C22890`) / `R115 = 42.2 kΩ` (`C23167`) → turn-on ~5.8 V, turn-off ~4.7 V.
+  - Enable/UVLO: `R114 = 174 kΩ` (`C22890`) / `R115 = 42.2 kΩ` (`C23167`) → `VIN_ON ≈ 6.06 V`, `VIN_OFF ≈ 5.09 V` (intentionally keeps the buck off on a 5 V-only non-PD charger so it cannot brown out).
   - Loop compensation: `R116 = 33.2 kΩ` (`C23003`) + `C114 = 3.3 nF` (`C1613`) + `C115 = 22 pF` (`C1653`).
   - Bootstrap: `C113 = 100 nF` (`C14663`).
 - **VBUS Isolation & OVP Threshold Update:**
   - `Q2` (`AO4407C`, -30 V / -12 A) drain pads 5–8 are isolated onto net `VBUS_PD` (all 11 legacy direct `Q2` → `PI_5V` tracks/vias removed).
-  - `R105` updated from `75 kΩ` (5.89 V trip) to **`340 kΩ` 1% 0805** (LCSC `C17636`), raising the `U25` (`TLV431`) OVP clamp threshold to **22.32 V** so 9 V, 12 V, 15 V, and 20 V USB-C PD profiles pass cleanly while still protecting `Q2` (30 V) and `C106`/`C107` (35 V).
+  - `U25` upgraded from 18 V `TLV431CSN1T1G` to 36 V **`TL432AIDBZR`** (LCSC `C82720`, VKA 36 V rec / 37 V abs, Vref 2.495 V ±1%, exact pin 1=REF / 2=K / 3=A drop-in), and OVP divider rescaled to **`R105 = 78.7 kΩ`** (`C26012`), **`R108 = 10 kΩ`** (`C17414`), **`R109 = 680 kΩ`** (`C17797`): **22.29 V typ OVP trip** (21.52–23.07 V worst-case) and **20.31 V typ release** (**1.98 V hysteresis**, tightened from 8.98 V), with `I_KA ≈ 3.75–4.17 mA` (≥ 1.0 mA min).
 - **STUSB4500 (`U24`) PDO Notes:**
   - **Factory-default NVM** (PDO1 5 V/1.5 A, PDO2 15 V/1.5 A, PDO3 20 V/1 A) is safe for bring-up and powers the buck without overvoltage risk.
   - For **full 5.1 V / 5 A continuous output (~27.5 W input)** from any standard ≥30 W USB-C PD charger, program `U24` NVM via `J33` to **PDO2 = 12 V / 3 A (36 W)**, **PDO3 = 15 V / 3 A (45 W)** (or 20 V / 2.25 A), with **9 V / 3 A (27 W)** fallback.
@@ -213,3 +213,9 @@ All remaining TBD and blank-LCSC entries in `BOM.csv` and `jlc-BOM.csv` were res
 | `R93` | `R_0805_2012Metric` | `0805W8F5360T5E` | UNI-ROYAL | `C17746` (LCSC) | 536 Ω 1% 0805 for ADV7123 `RSET` (−1.12% full-scale current vs 530 Ω, well within ±5% DAC gain tolerance; optional precision hand-solder 530 Ω 0.1%: Vishay `PAT0805E5300BST1` via DigiKey/Mouser). |
 | `SW1, SW2` | `PTS645:PTS645` | `PTS645VL58-2 LFS` | Littelfuse / C&K | DigiKey / Mouser (`C221892`) | Right-angle THT tactile switch matching 4.5 mm pin pitch (Ø1.0) and 7.0 mm peg pitch at 2.55 mm offset (Ø1.3), 5.85 mm actuator (shorter 3.9 mm alt: `PTS645VL39-2 LFS`). |
 | `U23` | `pi-additions:SOT353-1` | `74LVC1G02GW,125` | Nexperia | `C353856` (LCSC) | Genuine Nexperia SOT-353 (SC-70-5) single 2-input NOR gate (second-source fallback: TECH PUBLIC `C41407550`). |
+
+### REQUIRED Bring-Up: `STUSB4500` (`U24`) NVM Programming & `U26` UVLO Behavior
+
+> **CRITICAL BEFORE POWERING A RASPBERRY PI 5 AT 5 A:**
+> 1. **Program `U24` (`STUSB4500QTR`) NVM via `J33` first.** Factory-default unprogrammed `STUSB4500QTR` chips cap sink contracts at **20 W** (`PDO1 = 5 V / 1.5 A`, `PDO2 = 15 V / 1.5 A`, `PDO3 = 20 V / 1.0 A`), which is below the 25.5 W needed for a Pi 5 at 5.1 V / 5 A. Connect an I2C programmer to `J33` and flash `U24` NVM with `PDO2 = 12 V / 3 A` (36 W) and `PDO3 = 15 V / 3 A` (45 W) (or `20 V / 2.25 A`+) before running a full Pi 5 load.
+> 2. **5 V-only chargers will NOT turn on `U26` (intentional UVLO).** `R114 = 174 kΩ` / `R115 = 42.2 kΩ` sets `U26` (`SCT2450STER`) enable UVLO to **`VIN_ON ≈ 6.06 V`** and **`VIN_OFF ≈ 5.09 V`**. A 5 V-only non-PD USB-C supply will therefore keep the buck disabled on purpose so the Pi 5 cannot brown out under load; use a USB-C PD charger (9 V / 12 V / 15 V / 20 V, ≥30 W).
