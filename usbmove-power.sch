@@ -65,7 +65,7 @@ F 4 "Raspberry BKM68" H 1850 6300 50  0001 C CNN "Kit"
 	1    0    0    -1  
 $EndComp
 $Comp
-L usbmove:TLV431 U25
+L usbmove:TL432 U25
 U 1 1 6ACDF3BB
 P 1850 7250
 F 0 "U25" H 1850 7020 50  0000 C CNN
@@ -840,7 +840,7 @@ PI_GND
 Text Notes 1200 11050 0    50   ~ 0
 Raspberry BKM68 USB-C PD power path + 5.1 V / 5 A buck stage (U26 SCT2450STER), synced to j32-relocated/bkm-68x-j32moved.kicad_pcb on 2026-12-18.
 Text Notes 1200 11200 0    50   ~ 0
-Q2 drain isolated on VBUS_PD; R105=340k sets TLV431 (U25) OVP clamp to 22.32 V (passes 9/12/15/20 V PD). U26 regulates VBUS_PD to 5.106 V / 5 A on PI_5V -> J34.
+Q2 drain isolated on VBUS_PD; U25 = TL432AIDBZR (36 V) with R105=78.7k / R108=10k / R109=680k sets the OVP clamp to 22.29 V typ trip / 20.31 V release (passes 9/12/15/20 V PD). U26 regulates VBUS_PD to 5.106 V / 5 A on PI_5V -> J34.
 Text Notes 1200 11350 0    50   ~ 0
 U24 STUSB4500 pins (DS12499): 1 CC1DB 2 CC1 3 NC 4 CC2 5 CC2DB 6 RESET 7 SCL 8 SDA 9 DISCH 10 GND 11 ATTACH 12 ADDR0 13 ADDR1 14 POWER_OK3 15 GPIO 16 VBUS_EN_SNK 17 A_B_SIDE 18 VBUS_VS_DISCH 19 ALERT 20 POWER_OK2 21 VREG_1V2 22 VSYS 23 VREG_2V7 24 VDD.
 $EndSCHEMATC

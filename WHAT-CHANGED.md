@@ -1072,3 +1072,26 @@ Completed all remaining software, CAD, and BOM pre-fab tasks on `main` (`bkm-68x
 ![J32 shrouded 40-pin box header and 1:1 IDC ribbon pin-1 verification diagram](docs/images/20-j32-ribbon-pin1-check.png)
 
 - **Not changed:** `bkm-68x-simple.kicad_pcb`, `j32-relocated/bkm-68x-j32moved.kicad_pcb`, all Gerber files, and all schematic sheets. This is a documentation and BOM update only.
+
+
+---
+
+## 2026-12-18 — Cosmetic label cleanup, Pre-Order & Bring-Up Guide, and live parts stock check
+
+### What changed and why (plain English)
+- **Why:** Card Oversight's review found three text labels that still described the old design. They do not change any copper, pad, or part, but they could confuse anyone reading the KiCad files. Bitfl0p asked for them to be cleaned up, for the GitHub documentation to be organized with a pre-order guide, and for one last board check before ordering.
+- **Power schematic (`usbmove-power.sch`, `usbmove.lib`):** `U25` was still placed from the library symbol named `TLV431`, and the note at the bottom of the sheet still said "R105=340k sets TLV431 (U25) OVP clamp to 22.32 V". `U25` now uses the same symbol under the name `TL432` (added as an alias in `usbmove.lib`; the drawn symbol is unchanged), and the note now reads: "U25 = TL432AIDBZR (36 V) with R105=78.7k / R108=10k / R109=680k sets the OVP clamp to 22.29 V typ trip / 20.31 V release". The visible value `TL432AIDBZR` was already correct.
+- **Pi USB schematic (`pi-usb.sch`):** the `J32` footprint field said `pi-additions:PinHeader_2x20_P2.54mm`. It now says `Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical`, the 40-pin shrouded IDC box header actually on `j32-relocated/bkm-68x-j32moved.kicad_pcb`. Checked in the KiCad 5.1.12 symbol properties.
+- **Board (`j32-relocated/bkm-68x-j32moved.kicad_pcb`):** the `R93` value text on the `F.Fab` layer said `530`. It now says `536`, matching the 536 ohm `R93` in `bom/BOM.csv` and `bom/jlc-BOM.csv`. Nothing else in the board file changed.
+- **Board re-check in KiCad 5.1.12 (via `/workspace/j32-move/kc.sh`):** official DRC gives **0 DRC errors** and **0 unconnected pads** (report saved again in `j32-relocated/bkm-68x-j32moved-drc.rpt`). The 17-file Gerber + drill zip `j32-relocated/bkm-68x-j32moved-gerbers.zip` was plotted again. Compared with the previous zip, ignoring the plot date stamps: **`F_Cu`, `In1_Cu`, `In2_Cu` and `B_Cu` are identical**, as are masks, silks, pastes, courtyards, `B_Fab`, `Edge_Cuts` and both drill files. Only `F_Fab` changed, where the `R93` text sits. Drill check: 771 plated + 6 non-plated holes, **0 duplicate drills**.
+- **README (`README.md`):** added a **Pre-Order & Bring-Up Guide** section with the JLCPCB 4-layer order settings (`JLC04161H-7628`, 1.6 mm, the relocated Gerber zip, `bom/jlc-BOM.csv`, `bom/jlc-CPL.csv`), the CPL rotation preview check (`U25` and `U24` Pin 1 north-west), the measured BVM-A20 clearance (25.74 mm slot vs 24.10 mm Pi 5 stack on 5.0 mm standoffs = 1.64 mm margin), the `W6` `H3CCH-4006M` signal-only ribbon and the 18 AWG `J34` power lead, the required `U24` `STUSB4500QTR` NVM programming through `J33` before 5 A Pi 5 use, and how to switch between the Raspberry Pi and the external BNC inputs (`U20` shares `PR_R_IN`/`Y_G_IN`/`PB_B_IN` with `J1`–`J3` and adds sync-on-green through `DPI_SYNC` from `U23`).
+- **BOM notes (`bom/BOM-NOTES.md`):** appended a live stock and price table for `U20`, `U1`, `U17`, `H1`/`H2` and `W6`. Main findings: `U17` `ISL4089IBZ` is listed as **Obsolete** by Renesas and has no LCSC stock; the DigiKey ribbon `H3CCH-4006M` is marked discontinued there with 124 left; the `C172724` reel listing for `U20` has 7 in stock.
+- **Reference images (unchanged, reused):** `docs/images/19-drc-zero-errors.png` (0-error DRC), `docs/images/20-j32-ribbon-pin1-check.png` (J32 ribbon Pin 1), `docs/images/06-pi5-mounted-side-dims.png` (Pi 5 stack height).
+
+![KiCad 5.1.12 DRC verification: 0 errors, 0 unconnected pads](docs/images/19-drc-zero-errors.png)
+
+![J32 shrouded 40-pin box header and 1:1 IDC ribbon pin-1 verification diagram](docs/images/20-j32-ribbon-pin1-check.png)
+
+![Illustrative side view with dimensions of the Pi 5 on 5 mm standoffs](docs/images/06-pi5-mounted-side-dims.png)
+
+- **Not changed:** `bkm-68x-simple.kicad_pcb` (sha256 `91ddb082bd26ffca425f3336412505af856e953244df213036b853a6796f3a76`), `bkm-68x-simple-gerbers-91ddb082.zip`, `bom/BOM.csv`, `bom/jlc-BOM.csv` and `bom/jlc-CPL.csv`. `bom/jlc-BOM.csv` still lists `U20` as `C22234`; switching it to `C172724` waits for Bitfl0p's OK. One more old text remains: the `pi-usb.sch` note "R93 = 530 ohm" (the ADV7123 datasheet nominal value) was not in the flagged list and was left as is.

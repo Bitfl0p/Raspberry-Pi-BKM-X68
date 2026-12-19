@@ -242,3 +242,17 @@ This is an off-board cable, so it is listed in `BOM.csv` as `W6` (with the other
 **Orientation resolved:** Ordering Assmann `H3CCH-4006M` (with its rainbow wire coloring and molded Pin-1 triangle) fully resolves the J32 ribbon orientation check, with **no multimeter continuity check required**. `J32`'s shrouded box header keys the board-side end, and the only manual step is aligning Wire 1 to Pin 1 on the unshrouded Raspberry Pi 5 GPIO header end (Pin 1 is South-East on both headers). See `docs/images/20-j32-ribbon-pin1-check.png`.
 
 **Signal only: standard 0.050" ribbon wire (26–28 AWG) is adequate for the 3.3 V DPI digital video signals, sync, I2C, and ground. It is **not** for carrying 5 A Pi 5 power; the 5 A Pi power stays on the dedicated 18 AWG `J34` lead.**
+
+
+## 18 Dec 2026 — Live parts stock & price check before prototype order
+
+Checked on the evening of Dec 18, 2026 (America/New_York). LCSC figures come from LCSC's live product data; DigiKey figures from the DigiKey product pages; other distributor figures from Findchips listings. Mouser pages could not be read from the build machine, so no Mouser numbers are given.
+
+| Part | LCSC | Other distributors | Note |
+|---|---|---|---|
+| `U20` `ADV7123KSTZ140` | `C22234` (tray): **0** in stock, USD 21.02. Reel listing **`C172724`** (`ADV7123KSTZ140-RL`): **7** in stock, USD 20.48 | DigiKey: genuine `ADV7123KSTZ140` "Not Available" | `jlc-BOM.csv` still lists `C22234`; switching `U20` to `C172724` is waiting for Bitfl0p's OK. Only 7 on the reel listing, enough for prototypes but tight. |
+| `U1` `ADG1611BCPZ-REEL7` | `C655235`: **0**, USD 4.80 | Newark: 1,834 at USD 6.44 (qty 1) | Active part, buy from Newark / DigiKey / Mouser or JLCPCB Global Sourcing. |
+| `U17` `ISL4089IBZ` | `C7543863`: **0**, USD 9.63 | **Renesas lists `ISL4089IBZ` as Obsolete.** DigiKey: Renesas listing "Not Available"; Flip Electronics (broker) USD 13.35. Avnet: 16. NexGen Digital (broker): 483 | The one part to watch. Buy from authorized stock while it lasts (Avnet 16) or a reputable broker, and keep spares for prototypes. No verified drop-in alternate is proposed yet. |
+| `H1`/`H2` Keystone `7794` | `C7040026`: **0** | DigiKey: **228** in stock (+1,800 factory), USD 1.09, Active | Easy to buy from DigiKey. |
+| Keystone `7792` / `7793` (same family) | — | DigiKey lists `7792` at USD 0.57 and `7793` at USD 0.71; TracedParts DigiKey snapshot (Dec 13): `7792` 45,726, `7793` 4,211 | Active parts; listed for reference only, the board uses `7794`. |
+| `W6` Assmann `H3CCH-4006M` | — | DigiKey `H3CCH-4006M-ND`: **124** in stock, USD 2.18, but marked **"Discontinued at DigiKey"** | Order soon while stock lasts; alternate Adafruit `1988`. |

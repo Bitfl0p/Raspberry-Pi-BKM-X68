@@ -91,6 +91,58 @@ CAD verification of `J32` (`Connector_IDC:IDC-Header_2x20_P2.54mm_Vertical`, `ro
 
 *Note: The 24.10 mm total stack height is verified in CAD and against the 3D-printed/modelled 25.0 mm BVM-A single-slot envelope; a final physical slide-in test-fit inside the actual Sony BVM-A20 chassis remains open before volume production.*
 
+## Pre-Order & Bring-Up Guide
+
+This section collects what to check when ordering the prototype of the 4-layer relocated board and when first powering it. Final proof that the card works still comes from testing the first physical prototype in the Sony BVM-A20.
+
+### 1. JLCPCB order: 4-layer PCB + SMT assembly
+
+| Item | Setting / file |
+|---|---|
+| Board file | `j32-relocated/bkm-68x-j32moved.kicad_pcb` (4 copper layers, 0 KiCad 5.1.12 DRC errors) |
+| Gerbers + drill | `j32-relocated/bkm-68x-j32moved-gerbers.zip` (17 files: `F_Cu`, `In1_Cu`, `In2_Cu`, `B_Cu`, masks, silks, pastes, courtyards, fab, `Edge_Cuts`, `PTH.drl`, `NPTH.drl`) |
+| Layers / thickness | 4 layers, 1.6 mm |
+| Stackup | JLCPCB `JLC04161H-7628` |
+| Assembly BOM | `bom/jlc-BOM.csv` |
+| Assembly placement (CPL) | `bom/jlc-CPL.csv` |
+| Full BOM incl. off-board and hand-solder parts | `bom/BOM.csv` (notes in `bom/BOM-NOTES.md`) |
+
+Do **not** order `bkm-68x-simple-gerbers-91ddb082.zip`; that zip belongs to the archived 2-layer reference board `bkm-68x-simple.kicad_pcb` (lock 91ddb082) and is kept for reference only.
+
+### 2. Check the CPL rotation preview on upload
+
+After uploading the CPL, look at JLCPCB's placement preview for every part and compare it with the board. Pay special attention to:
+
+- **`U25` `TL432AIDBZR` (SOT-23-3):** Pin 1 must be at the **north-west** corner. `TL432` in the DBZ package has pin 1 = REF, pin 2 = cathode, pin 3 = anode; do not substitute a `TL431` in DBZ, which swaps pins 1 and 2.
+- **`U24` `STUSB4500QTR` (QFN-24):** Pin 1 must be at the **north-west** corner.
+
+If a part is rotated wrongly in the preview, correct its rotation before paying.
+
+### 3. Mechanical clearance in the Sony BVM-A20 and the ribbon cable
+
+- **Measured slot height: 25.74 mm** (caliper measurement of the BVM-A20 slot).
+- **Pi 5 stack: 24.10 mm** total, including the 1.6 mm PCB, with the Pi 5 face-up on **5.0 mm M2.5 standoffs**.
+- **Margin: 1.64 mm** (25.74 − 24.10).
+- **Ribbon `W6`: Assmann WSW `H3CCH-4006M`**, 6 inch, 40-pin polarized IDC. It carries **signals only** (DPI video, sync, I2C, ground). The Pi 5's 5 A power stays on the dedicated **18 AWG lead from `J34`**. At the Pi 5 end, line up Wire 1 with Pin 1.
+- Note: on Dec 18, 2026 DigiKey lists `H3CCH-4006M` as "Discontinued at DigiKey" with 124 left at USD 2.18. The alternate is Adafruit `1988`.
+
+### 4. Required bring-up step: program `U24` before running the Pi 5 at 5 A
+
+Factory-default, unprogrammed **`STUSB4500QTR` (`U24`)** chips limit the USB-C PD contract to 20 W, which is not enough for a Pi 5 at 5.1 V / 5 A. **Program the `U24` NVM through `J33`** (for example `PDO2 = 12 V / 3 A`, `PDO3 = 15 V / 3 A`) **before** running the Raspberry Pi 5 at 5 A. Use a USB-C PD charger of 30 W or more; a 5 V-only charger intentionally leaves the buck `U26` off (UVLO about 6.06 V). See `bom/BOM-NOTES.md`.
+
+### 5. Switching between the Raspberry Pi and the external BNC inputs
+
+The Pi's video DAC **`U20` (`ADV7123`)** drives its outputs straight onto the same three input nets as the BNC connectors: **`PR_R_IN`, `Y_G_IN` and `PB_B_IN`** are shared in parallel with **`J1`–`J3`**. There is no switch that disconnects one source from the other, so only one source may drive these nets at a time. The Pi's sync is added to the green channel as **sync-on-green** (`DPI_SYNC` from `U23`, the NOR of the Pi's H and V sync).
+
+**To use the external BNC inputs normally (card behaves like a normal BKM-68X):**
+1. Power off the Raspberry Pi, or at least stop its DPI output so `U20` is blanked. A powered Pi that is still sending a picture will mix its video into the BNC picture.
+2. Connect the external sources to `J1`–`J4` and use the monitor as usual.
+
+**To use the Raspberry Pi:**
+1. Disconnect, or power off, the external sources on `J1`–`J3`, so they do not drive the shared nets.
+2. Set the termination switches **`SW3`–`SW5`** to **75 Ω termination (ON)**.
+3. On the BVM-A20, select the **RGB input with Internal Sync**, because the Pi's sync arrives on green (sync-on-green).
+
 ## PCB layers and schematic sheets
 
 Copper, silkscreen and composite views of the board, and the schematic sheets, for design review. These are review images, not manufacturing outputs.
