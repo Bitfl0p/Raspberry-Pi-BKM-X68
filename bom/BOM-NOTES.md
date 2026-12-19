@@ -219,3 +219,26 @@ All remaining TBD and blank-LCSC entries in `BOM.csv` and `jlc-BOM.csv` were res
 > **CRITICAL BEFORE POWERING A RASPBERRY PI 5 AT 5 A:**
 > 1. **Program `U24` (`STUSB4500QTR`) NVM via `J33` first.** Factory-default unprogrammed `STUSB4500QTR` chips cap sink contracts at **20 W** (`PDO1 = 5 V / 1.5 A`, `PDO2 = 15 V / 1.5 A`, `PDO3 = 20 V / 1.0 A`), which is below the 25.5 W needed for a Pi 5 at 5.1 V / 5 A. Connect an I2C programmer to `J33` and flash `U24` NVM with `PDO2 = 12 V / 3 A` (36 W) and `PDO3 = 15 V / 3 A` (45 W) (or `20 V / 2.25 A`+) before running a full Pi 5 load.
 > 2. **5 V-only chargers will NOT turn on `U26` (intentional UVLO).** `R114 = 174 kΩ` / `R115 = 42.2 kΩ` sets `U26` (`SCT2450STER`) enable UVLO to **`VIN_ON ≈ 6.06 V`** and **`VIN_OFF ≈ 5.09 V`**. A 5 V-only non-PD USB-C supply will therefore keep the buck disabled on purpose so the Pi 5 cannot brown out under load; use a USB-C PD charger (9 V / 12 V / 15 V / 20 V, ≥30 W).
+
+
+## 18 Dec 2026 — J32 DPI ribbon cable chosen: Assmann WSW `H3CCH-4006M` (off-board, `W6` in `BOM.csv`)
+
+**Status: J32 ribbon selection & Pin-1 orientation item — Resolved (pending order of Assmann `H3CCH-4006M`).**
+
+| Field | Detail |
+|---|---|
+| Part | Assmann WSW Components `H3CCH-4006M` (DigiKey `H3CCH-4006M-ND`) — [DigiKey listing](https://www.digikey.com/en/products/detail/assmann-wsw-components/H3CCH-4006M/1218572) |
+| Positions / pitch | 40-position (2×20); 0.100" (2.54 mm) connector pitch; 0.050" (1.27 mm) cable pitch |
+| Style / length | Socket-to-socket IDC, 6.00" (152.4 mm) |
+| Keying | Polarizing key on both sockets |
+| Contacts | Gold flash |
+| Strain relief | None (keeps stack height low inside the A20 slot; pull by the connector housing, not the ribbon) |
+| Cable | Color-coded multi-color rainbow ribbon (`HHKC40H/AE40M/HHKC40H`); Pin 1 marked by Wire 1 (brown) and the molded triangle on the connector |
+| Price / stock (checked Dec 18, 2026) | USD 2.18 each, 300 in stock at DigiKey (immediate ship) |
+| Alternate | Adafruit `1988` (~6" black ribbon with white Pin-1 wire, 26 AWG stranded, USD 2.95 at DigiKey / 192 in stock at Mouser `485-1988`) |
+
+This is an off-board cable, so it is listed in `BOM.csv` as `W6` (with the other off-board `W1–W5` rows) and is **not** added to `jlc-BOM.csv` / `jlc-CPL.csv`, keeping the JLCPCB SMD assembly BOM format unchanged.
+
+**Orientation resolved:** Ordering Assmann `H3CCH-4006M` (with its rainbow wire coloring and molded Pin-1 triangle) fully resolves the J32 ribbon orientation check, with **no multimeter continuity check required**. `J32`'s shrouded box header keys the board-side end, and the only manual step is aligning Wire 1 to Pin 1 on the unshrouded Raspberry Pi 5 GPIO header end (Pin 1 is South-East on both headers). See `docs/images/20-j32-ribbon-pin1-check.png`.
+
+**Signal only: standard 0.050" ribbon wire (26–28 AWG) is adequate for the 3.3 V DPI digital video signals, sync, I2C, and ground. It is **not** for carrying 5 A Pi 5 power; the 5 A Pi power stays on the dedicated 18 AWG `J34` lead.**
