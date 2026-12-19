@@ -1095,3 +1095,27 @@ Completed all remaining software, CAD, and BOM pre-fab tasks on `main` (`bkm-68x
 ![Illustrative side view with dimensions of the Pi 5 on 5 mm standoffs](docs/images/06-pi5-mounted-side-dims.png)
 
 - **Not changed:** `bkm-68x-simple.kicad_pcb` (sha256 `91ddb082bd26ffca425f3336412505af856e953244df213036b853a6796f3a76`), `bkm-68x-simple-gerbers-91ddb082.zip`, `bom/BOM.csv`, `bom/jlc-BOM.csv` and `bom/jlc-CPL.csv`. `bom/jlc-BOM.csv` still lists `U20` as `C22234`; switching it to `C172724` waits for Bitfl0p's OK. One more old text remains: the `pi-usb.sch` note "R93 = 530 ohm" (the ADV7123 datasheet nominal value) was not in the flagged list and was left as is.
+
+
+---
+
+## 2026-12-19 — JLCPCB BOM consolidation, in-stock LCSC swaps, and live 2-board PCBA quote
+
+### What changed and why (plain English)
+- **Why:** During the first live JLCPCB 4-layer Economic PCBA upload, 95 passive and switch placements (11 LCSC codes across 27 BOM rows) were automatically unchecked as "Do not place" because JLCPCB flags duplicate LCSC part numbers split across multiple rows and model-name mismatches. In addition, `U20`, `C106`/`C107`, `U9`, and `J25` were out of stock or hit minimum-order limits at LCSC/JLCPCB.
+- **Merged & cleaned `bom/jlc-BOM.csv`:** Consolidated 93 rows into **72 unique LCSC rows** (all 234 placements preserved and verified 1:1 against `bom/jlc-CPL.csv`, 0 duplicates) and matched Comment strings to exact JLCPCB part names (`J25`, `U1`, `U3`, `U17`, `U20`, `U9`).
+- **Verified in-stock LCSC replacements:**
+  - `U20` (`ADV7123KSTZ140`): `C22234` (0 stock) → **`C172724`** (`ADV7123KSTZ140-RL`, 7 in stock, $20.17).
+  - `C106, C107` (22 µF 35 V 1206): `C69612` (0 stock) → **`C342620`** (TDK `C3216X5R1V226MTJ00E`, 99,757 in stock, $0.284).
+  - `U9` (50 MHz 2520 osc): `C1988428` (0 stock) → **`C7434935`** (YXC `OT3EL89CJI-111YLC-50M`, 2,090 in stock, $0.552; pin 1 enable floats active, matches PCB).
+  - `J25` (`USB4105-GF-A` USB-C): `C3020560` (2 in stock, MOQ 8) → **`C5184243`** (`USB4105-GF-A-120`, 5,417 in stock, MOQ 1, $1.06; identical GCT PCB layout with 1.20 mm shell legs for the 1.6 mm board).
+- **Extended-fee Basic-part swaps (-$12.36):** `C1711` → `C49678`, `C91367` → `C1634`, `C82028` → `C1790`, `C90146` → `C12891` (same footprints and ratings).
+- **Live JLCPCB re-upload & Global Sourcing check (5 bare PCBs + 2 Economic PCBA, Top side, 1.6 mm, LeadFree HASL):**
+  - All 68 in-stock BOM lines (including every passive and switch) matched with **0 warnings**.
+  - Live quote before shipping & coupons: **$518.87** ($64.50 PCB + $454.37 Economic PCBA; **$498.87** with the $20 PCBA Coupon Center coupon).
+  - Remaining 3 ICs: `U1` (`ADG1611BCPZ-REEL7`, $35.94 MOQ 5 via Mouser) and `U17` (`ISL4089IBZ-T7`, $45.04 qty 2 via Element) are available on JLCPCB Global Sourcing; `U3` (`ISL59885ISZ`, SOIC-8) is obsolete with 0 Global Sourcing results (JLCPCB has 1 left; Bitfl0p confirmed hand-soldering the broker-sourced `U3` chips).
+- **Reference image added:** `docs/images/21-jlcpcb-updated-quote-2026-12-19.png`.
+
+![Updated JLCPCB live 4-layer PCB and Economic PCBA quote ($518.87)](docs/images/21-jlcpcb-updated-quote-2026-12-19.png)
+
+- **Not changed:** `bkm-68x-simple.kicad_pcb` (archived lock), `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `j32-relocated/bkm-68x-j32moved-gerbers.zip`, `bom/jlc-CPL.csv`, and all schematic sheets.
