@@ -1170,3 +1170,14 @@ Completed all remaining software, CAD, and BOM pre-fab tasks on `main` (`bkm-68x
 ![2D rear faceplate with the PCM-0835 HDMI cutout](faceplate/rear-faceplate.png)
 
 - **Not changed:** `bkm-68x-simple.kicad_pcb` (archived lock `91ddb082...`), `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `j32-relocated/bkm-68x-j32moved-gerbers.zip`, `bom/jlc-BOM.csv`, and `bom/jlc-CPL.csv`.
+
+
+## 2026-12-20 — Design note (next revision): Planned low-profile RJ45 Ethernet jack on rear faceplate
+
+### Planned change and why (plain English)
+- **Planned for the next faceplate revision (not the current v3 order):** Add a low-profile female RJ45 Ethernet panel-mount jack to the rear aluminum tray faceplate, connected by an internal short patch cable to the Raspberry Pi 5's Ethernet port.
+- **Why:** The BVM-A20's internal `CN986` option-slot bus is monitor-mastered and cannot send remote commands to the monitor, whereas the BVM-A20's rear `LAN (10/100)` port accepts Martin Hejnfelt's reverse-engineered **BKM-15R** Ethernet remote protocol (TCP port `53484`). Bringing the Pi 5's Ethernet port out to the rear faceplate lets a short external patch/crossover cable link the Pi to the monitor's rear LAN port so the Pi can switch inputs, navigate menus, and adjust picture settings per-game via EmulationStation launch scripts.
+- **Placement & constraints:** Exact Y position along the faceplate is flexible because it is a cable run; the only mechanical constraints are clearing the tray's inside bend tangents (`X = 2.50..22.30 mm`, PCB top at `X = 6.50 mm`) and avoiding any collision with the existing `PCM-0835` HDMI cutout / M3 screw holes, `W7` 3.5 mm audio jack, and `SW1`/`SW2` switches. Mariel noted there looks to be enough room visually; exact slim RJ45 part selection and cutout dimensions will be verified when starting the next revision.
+- **Not changed:** Current v3 aluminum tray order files (`faceplate/jlccnc-aluminum-tray/*`), `bkm-68x-simple.kicad_pcb`, `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `bom/jlc-BOM.csv`, and `bom/jlc-CPL.csv` remain untouched.
+
+![Current v3 aluminum tray faceplate — reference for planned next-revision RJ45 Ethernet placement](faceplate/jlccnc-aluminum-tray/bkm68-tray-faceplate-preview.png)
