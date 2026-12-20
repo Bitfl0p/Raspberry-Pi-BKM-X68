@@ -24,17 +24,23 @@ Coordinate system: `X` across `24.80 mm` face (`0` = PCB-side outer edge, `12.40
 | **H2 / H1 Brackets** | Keystone `7794` (**M4**, `keyelco.com`) | `4.48 mm` (`bracket-3`) | `10.98` | `22.55`, `232.57` | **Ø 4.40 mm** | `6.28 mm` (X) |
 | **J1–J4 BNCs** | Amphenol `031-71043-1` / TE alt | `8.60 mm` (Amphenol) / `8.25 mm` (TE) | `15.00` | `37.55`, `54.55`, `71.55`, `88.55` | **Ø 13.40 mm** | `0.60 mm` (X) / `1.60 mm` to inner wall |
 | **J25 USB-C 5V/5A** | GCT `USB4105-GF-A-120` (`C5184243`) | **`1.73 mm`** (GCT drawing) | **`8.23`** | `113.55` | **7.50 × 13.00 mm** stadium slot | **`1.98 mm`** (X) — no flange notch needed |
-| **W1 HDMI** | Farsince `FSP1003` (off-board) | Above PCB (`X ≥ 6.50`) | **`14.10`** | `141.80` (`130.65–152.95`) | **15.20 × 22.30 mm** rect | `0.60 mm` (X) / flush with PCB top `6.50 mm` |
-| **W1 HDMI Screws** | 2 × M3 (`29.00 mm` pitch) | Above PCB | `14.10` | `127.30`, `156.30` | **Ø 3.30 mm** | `6.55 mm` (X) |
+| **W1 HDMI** | Premier Cable `PCM-0835` (off-board) | Above PCB (`X ≥ 6.50`) | **`14.10`** | `141.80` (`132.15–151.45`) | **8.00 × 19.30 mm** rect (`X × Y`) | `4.20 mm` (X) / `3.60 mm` above PCB top `6.50 mm` |
+| **W1 HDMI Screws** | 2 × M3 (`27.00 mm` pitch) | Above PCB | `14.10` | `128.30`, `155.30` | **Ø 3.50 mm** | `6.45 mm` (X) / `2.10 mm` metal to HDMI opening |
 | **W7 3.5 mm Audio** | Adafruit `3319` (off-board) | `8.40 mm` above PCB | **`14.90`** | `180.75` | **Ø 6.50 mm** | `4.15 mm` (X) / `5.15 mm` above PCB |
 
 ## PCB-to-Faceplate Clearance Audit (Zero Collisions)
 - **PCB solder side (`X = 4.90 mm`) vs PCB-side inner flange (`X = 1.50 mm`):** **`3.40 mm`** clearance (`1.90 mm` clear of bend tangent `3.00/2.50 mm`).
 - **PCB ends (`Y = 10.75..244.25 mm`) vs short-end inner flanges (`Y = 1.50 / 253.50 mm`):** **`9.25 mm`** clearance at both ends (`8.25 mm` to bend tangents).
 - **`J25` USB-C slot (`X = 4.48..11.98 mm`) vs PCB-side flange:** **`1.98 mm`** flat metal to bend tangent (`2.98 mm` to inner wall); clears GCT's `6.50 mm max` overmolded USB-C plug with `0.50 mm` per side.
-- **`W1` HDMI cutout (`X = 6.50..21.70 mm`) vs PCB:** Bottom edge sits strictly at `PCB top = 6.50 mm` inside the board's copper-free `HDMI PANEL KEEPOUT` zone (`Y_tray = 124.05..159.55 mm`), zero PCB interference.
+- **`W1` HDMI cutout (`X = 10.10..18.10 mm`) vs PCB:** Bottom edge is `3.60 mm` above `PCB top = 6.50 mm`, inside the board's copper-free `HDMI PANEL KEEPOUT` zone (`Y_tray = 124.05..159.55 mm`), zero PCB interference. South M3 screw hole edge (`Y = 126.55 mm`) is `6.50 mm` from the `J25` USB-C slot end (`Y = 120.05 mm`); north M3 screw hole edge (`Y = 157.05 mm`) is `20.45 mm` from the `W7` audio hole edge (`Y = 177.50 mm`).
 - **`SW1` / `SW2` tactile switches (`Y_tray = 217.67 / 207.32 mm`, `dX = 3.25 mm` from rear edge):** Clear of all cutouts and `> 26 mm` clear of `W7` Audio.
 - **All rear-edge PCB parts within `18 mm` of rear edge:** Audited directly from `bkm-68x-j32moved.kicad_pcb` — zero collisions with the `16.0 mm` flanges.
+
+## HDMI Cable: Premier Cable `PCM-0835` (Updated Dec 20, 2026)
+- `W1` is now the **Premier Cable `PCM-0835`** micro-HDMI (Type D) male to HDMI (Type A) female panel-mount cable, `0.3 m`, with a rectangular 2-ear flange and M3 screws and nuts.
+- Buy: [Premier Cable direct, 2-pack](https://www.premier-cable.store/products/micro-hdmi-to-hdmi-screw-panel-mount-cable) · [Amazon, 1-pack (Plinkwirekb / PCM-0835)](https://www.amazon.com/dp/B0FKMQ3NQ5)
+- The HDMI opening changed from `15.20 × 22.30 mm` with 2 × Ø `3.30 mm` holes at `29.00 mm` pitch (Farsince `FSP1003`) to **`8.00 mm (X) × 19.30 mm (Y)`** with **2 × Ø `3.50 mm`** M3 holes at **`27.00 mm` pitch** (`Y = 128.30 / 155.30 mm`), same center (`X = 14.10`, `Y = 141.80 mm`).
+- Why: Premier Cable `PCM-D-0012` has a `25.8 × 31 mm` Neutrik D-series (XLR-style) flange, wider than the whole `24.80 mm` tray, so it cannot fit. Farsince `FSP1003` has a factory MOQ of 200–500 pieces. `PCM-0835` is an in-stock rectangular 2-ear cable sold in single quantity.
 
 ## Files in This Folder
 - `bkm68-tray-faceplate-5052al.step` — Formed 3D STEP solid for JLCCNC sheet-metal upload

@@ -2,7 +2,7 @@
 Verified against Martin Hejnfelt's bkm-68x-bracket-3.FCStd / bracket-2.FCStd,
 Mariel's Dec 18 Sony BVM-A20 reference photos, bkm-68x-j32moved.kicad_pcb,
 and official datasheets (Amphenol 031-71043-1, GCT USB4105-GF-A, Keystone 7794,
-Farsince FSP1003, Adafruit 3319).
+Farsince FSP1003 -> Premier Cable PCM-0835 HDMI flange, Adafruit 3319).
 
 Coordinates:
   X: across the 24.80 mm face (0 = PCB-side outer edge, 24.80 = component-side outer edge)
@@ -62,12 +62,12 @@ USB_Y = y_from_pcb(136.000)             # 113.550 mm
 USB_SLOT_Y = 13.00                      # along Y (clears USB-C overmold width)
 USB_SLOT_X = 7.50                       # along X (clears 6.50 mm max overmold height; bottom at 4.48 mm)
 
-HDMI_W_X = 15.20                        # X span [6.50, 21.70] -> bottom flush with PCB top, top 0.60 mm clear of bend
-HDMI_H_Y = 22.30                        # Y span [130.65, 152.95]
-HDMI_X = PCB_TOP_X + HDMI_W_X / 2.0     # 14.10 mm
+HDMI_W_X = 8.00                         # X span [10.10, 18.10] -> 3.60 mm above PCB top (6.50), 4.20 mm to bend tangent 22.30
+HDMI_H_Y = 19.30                        # Y span [132.15, 151.45] (Premier Cable PCM-0835 rectangular 2-ear flange)
+HDMI_X = 14.10                          # same HDMI center as v3 (was PCB_TOP_X + 15.20 / 2)
 HDMI_Y = y_from_pcb(164.250)            # 141.800 mm
-HDMI_M3_YS = (HDMI_Y - 14.50, HDMI_Y + 14.50)  # 127.30, 156.30 (29.00 mm pitch)
-HDMI_M3_D = 3.30
+HDMI_M3_YS = (HDMI_Y - 13.50, HDMI_Y + 13.50)  # 128.30, 155.30 (27.00 mm pitch, PCM-0835)
+HDMI_M3_D = 3.50                        # M3 clearance per PCM-0835 cutout drawing
 
 AUDIO_X = 14.90                         # 8.40 mm above PCB top (clears PCB & inner wall)
 AUDIO_Y = y_from_pcb(203.200)           # 180.750 mm (same as v2 py(170.0))

@@ -1153,3 +1153,20 @@ Completed all remaining software, CAD, and BOM pre-fab tasks on `main` (`bkm-68x
 ![Rear faceplate drawing with the new 3.5 mm AUDIO hole](faceplate/rear-faceplate.png)
 
 - **Not changed:** `bkm-68x-simple.kicad_pcb` (archived lock `91ddb082...`), `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `j32-relocated/bkm-68x-j32moved-gerbers.zip`, `bom/jlc-BOM.csv`, and `bom/jlc-CPL.csv`.
+
+
+## 2026-12-20 — HDMI cutout resized for the Premier Cable PCM-0835 panel-mount cable
+
+### What changed and why (plain English)
+- **HDMI cable `W1` switched to Premier Cable `PCM-0835` (`bom/BOM.csv`):** `W1` is now the **Premier Cable `PCM-0835`** micro-HDMI (Type D) male to HDMI (Type A) female panel-mount cable, 0.3 m, with a rectangular 2-ear flange and M3 screws and nuts. It can be bought as a 2-pack direct from Premier Cable (https://www.premier-cable.store/products/micro-hdmi-to-hdmi-screw-panel-mount-cable) or one at a time on Amazon (https://www.amazon.com/dp/B0FKMQ3NQ5). The HDMI screw/nut row in the same BOM now refers to the `PCM-0835` flange and the new hole size.
+- **Why:** The earlier single-piece option, Premier Cable `PCM-D-0012`, turned out to have a 25.8 × 31 mm Neutrik D-series (XLR-style) flange. That flange is wider than the whole 24.80 mm tray, so it cannot fit. The Farsince `FSP1003` cable is only sold with a factory minimum order of 200–500 pieces. `PCM-0835` is an in-stock rectangular 2-ear cable that can be bought in single quantity.
+- **HDMI cutout resized on the v3 aluminum tray faceplate (`faceplate/jlccnc-aluminum-tray/`):** The HDMI opening changed from 15.20 × 22.30 mm to **8.00 mm across the tray width (X) × 19.30 mm along the tray length (Y)**, still centered at `X = 14.10`, `Y = 141.80 mm`. The two M3 screw holes changed from Ø 3.30 mm at 29.00 mm pitch to **Ø 3.50 mm at 27.00 mm pitch** (`Y = 128.30` and `155.30 mm`, `X = 14.10 mm`). The build script was updated and the STEP model, flat-pattern DXF, preview image and zip package were regenerated. Every other v3 dimension is unchanged.
+- **Clearance check:** The new HDMI opening spans `X = 10.10–18.10 mm`, so it is 3.60 mm above the PCB top (`X = 6.50 mm`) and 4.20 mm from the component-side bend tangent (`X = 22.30 mm`). The south HDMI screw hole is 6.50 mm from the `J25` USB-C slot, and the north HDMI screw hole is 20.45 mm from the `W7` audio hole. The STEP file is one valid, watertight solid with no self-intersections.
+- **2D rear faceplate kept in sync (`faceplate/rear-faceplate.dxf`, `.svg`, `.png`, `faceplate/README.md`):** The same HDMI opening (8.0 × 19.3 mm) and Ø 3.5 mm screw holes at 27.0 mm pitch were applied to the older 2D rear faceplate drawing, and its README now names `PCM-0835`.
+- **Docs updated:** `faceplate/jlccnc-aluminum-tray/README.md` and `JLCCNC-ORDER-SETTINGS.md` now list the `PCM-0835` HDMI cutout, screw holes and buying links.
+
+![v3 aluminum tray faceplate with the PCM-0835 HDMI cutout](faceplate/jlccnc-aluminum-tray/bkm68-tray-faceplate-preview.png)
+
+![2D rear faceplate with the PCM-0835 HDMI cutout](faceplate/rear-faceplate.png)
+
+- **Not changed:** `bkm-68x-simple.kicad_pcb` (archived lock `91ddb082...`), `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `j32-relocated/bkm-68x-j32moved-gerbers.zip`, `bom/jlc-BOM.csv`, and `bom/jlc-CPL.csv`.
