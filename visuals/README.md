@@ -16,6 +16,18 @@ This folder holds 3D pictures of the card and pictures of every schematic sheet,
 - **Where the schematic pictures come from.** All schematic pictures were made from the `wired-schematic` branch, where the Pi sheets are drawn with wires so they are easier to read. The same pictures are used on both branches. They were plotted with KiCad 5.1.12. The dashed blue boxes and their labels were added on top of the plots to group each part of the circuit. Some file and sheet names still say "usbmove", which was the project's earlier working name.
 - [`manifest.md`](manifest.md) is the detailed image list, with reviewer notes for each picture.
 
+## Updated Dec 19, 2026: fresh renders of the current 4-layer board
+
+These renders were made from the current board file [`../j32-relocated/bkm-68x-j32moved.kicad_pcb`](../j32-relocated/bkm-68x-j32moved.kicad_pcb) (4 layers, shrouded `J32` on the west side beside the face-up Pi 5, onboard 5.1 V / 5 A buck converter, current silkscreen title). They replace the older angled, top and Pi 5 renders.
+
+- [Angled view](renders/01-hero-angled.png): the whole card from an angle, with `J32` beside the Pi mount and the buck converter near the USB-C power section.
+- [Top view](renders/02-top.png): straight from above, printed labels readable.
+- [Bottom view](renders/03-bottom.png): the bottom side, seen from below. All parts are on the top side.
+- [Top view with numbered callouts](renders/23-top-annotated-callouts.png): `J1`-`J4`, `J25`, `U24`, `J33`, the buck converter, `J34`, `J32`, the Pi 5 mount, `U20`, `U23`, `J14`, `CN985`/`CN986`, and the 230.4 x 233.5 mm outline.
+- [Pi 5 mounted, angled view](renders/05-pi5-mounted-angled.png): the Raspberry Pi 5 face-up on 5 mm standoffs, with the ribbon from `J32` beside it.
+
+The older pictures further down this page (rear edge, Pi mount close-up, side views, slot insertion, before/after) are kept for reference and may show an earlier state of the board. The same fresh renders are in [`../docs/images/`](../docs/images/).
+
 ## 3D renders of the card
 
 1. [Three-quarter view](renders/01-hero-angled.png): the whole card seen from an angle. You can see the four BNC video inputs and the USB-C power inlet on the rear edge, the two large connectors that plug into the monitor on the opposite edge, and the empty space where the Raspberry Pi 5 would sit. Updated 2026-12-16: this render shows the final layout, with the 40-pin Pi header J32 on the west side beside the Pi (board file j32-relocated/bkm-68x-j32moved.kicad_pcb).

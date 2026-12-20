@@ -1119,3 +1119,23 @@ Completed all remaining software, CAD, and BOM pre-fab tasks on `main` (`bkm-68x
 ![Updated JLCPCB live 4-layer PCB and Economic PCBA quote ($518.87)](docs/images/21-jlcpcb-updated-quote-2026-12-19.png)
 
 - **Not changed:** `bkm-68x-simple.kicad_pcb` (archived lock), `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `j32-relocated/bkm-68x-j32moved-gerbers.zip`, `bom/jlc-CPL.csv`, and all schematic sheets.
+
+
+## 2026-12-19 — Upstream FPGA firmware, J14 flashing guide, U23 XOR sync fix, fresh renders, and concise README
+
+### What changed and why (plain English)
+- **Upstream FPGA firmware added (`firmware/`):** Downloaded Martin Hejnfelt's official `BKM-68X-SIMPLE.pof`, `.sof`, `.cdf`, Verilog HDL v1.3 source (`bkm-68x-fpga` @ `2ff58b0f`), and Quartus project (`bkm-68x-quartus` @ `9943ecc4`) with SHA256 checksums and full attribution/licenses, so the blank `10M08SCE144C8G` (`U15`) FPGA can be flashed right away.
+- **J14 FPGA flashing guide added (`docs/fpga-flashing.md` + `docs/images/22-j14-jtag-pinout.png`):** Verified `J14` pinout and orientation directly from `fpga.sch` and the active PCB, documented bench powering via 5 V on `J18` (`STBY_5V`, since USB-C/Pi power does not feed `+3V3`), and added step-by-step Quartus Prime Lite + USB-Blaster `.pof` flashing instructions.
+- **`U23` BOM swap (`bom/jlc-BOM.csv` and `bom/BOM.csv`):** Analysis of Martin's actual `firmware/source/top.v` and original `bkm-68x-simple` board confirmed that `U15` never touches Pi DPI sync (`U23`/`U20`) and that Martin's original card had no `U23` (BNC composite/SoG inputs only). The NOR gate (`74LVC1G02GW`, `C353856`) drops all horizontal serration pulses during vertical sync; swapped `U23` to the drop-in `SOT-353` 2-input XOR gate **`74LVC1G86GW`** (**`C19829656`**, 8,244 in stock) paired with `dtparam=vsync-invert` in Pi 5 `config.txt` so the Pi outputs true standard RS-343A Sync-on-Green.
+- **Fresh board renders & updated visuals (`docs/images/`, `visuals/renders/`, `visuals/README.md`):** Regenerated angled, top, bottom, numbered-callout, and Pi 5 mounted renders directly from `j32-relocated/bkm-68x-j32moved.kicad_pcb`.
+- **Reorganized `README.md`:** Tightened from 286 lines to 94 concise lines with fresh renders at the top, key specs, bring-up essentials, and clean links to `firmware/`, `docs/fpga-flashing.md`, `bom/`, `visuals/`, and `WHAT-CHANGED.md`.
+
+![Fresh angled render of the 4-layer Raspberry BKM68 board](docs/images/01-hero-angled.png)
+
+![Top view with numbered callouts](docs/images/23-top-annotated-callouts.png)
+
+![Bottom render of the 4-layer Raspberry BKM68 board](docs/images/03-bottom.png)
+
+![J14 JTAG header pinout for FPGA flashing](docs/images/22-j14-jtag-pinout.png)
+
+- **Not changed:** `bkm-68x-simple.kicad_pcb` (archived lock `91ddb082...`), `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `j32-relocated/bkm-68x-j32moved-gerbers.zip`, and `bom/jlc-CPL.csv`.
