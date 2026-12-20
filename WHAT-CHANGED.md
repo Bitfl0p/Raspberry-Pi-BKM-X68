@@ -1139,3 +1139,17 @@ Completed all remaining software, CAD, and BOM pre-fab tasks on `main` (`bkm-68x
 ![J14 JTAG header pinout for FPGA flashing](docs/images/22-j14-jtag-pinout.png)
 
 - **Not changed:** `bkm-68x-simple.kicad_pcb` (archived lock `91ddb082...`), `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `j32-relocated/bkm-68x-j32moved-gerbers.zip`, and `bom/jlc-CPL.csv`.
+
+## 2026-12-20 — 3.5 mm stereo audio jack on the rear faceplate and v3 bare 5052 aluminum four-sided bent-tray faceplate
+
+### What changed and why (plain English)
+- **3.5 mm stereo analog audio added to the parts list and rear faceplate (`bom/BOM.csv`, `faceplate/`):** Added two off-board parts so the card can bring analog stereo sound out of the back panel. `W7` is the **Adafruit 3319** panel-mount 3.5 mm stereo (TRS) extension cable, whose socket mounts in the faceplate. `W8` is the **Plugable USB-AUDIO** adapter, which plugs into a Pi 5 USB-A port and gives the Pi a 3.5 mm headphone/line-out jack; the `W7` plug goes into it. The rear faceplate drawings (`faceplate/rear-faceplate.dxf`, `.svg`, `.png`) and `faceplate/README.md` now include the Ø 6.5 mm AUDIO hole and its AUDIO label. Nothing on the PCB changed.
+- **New v3 bare 5052-H32 aluminum four-sided bent-tray rear faceplate package (`faceplate/jlccnc-aluminum-tray/`):** Added a ready-to-order JLCCNC sheet-metal package: the formed 3D STEP file (`bkm68-tray-faceplate-5052al.step`), the unfolded flat pattern with cutouts, bend lines and labels (`bkm68-tray-faceplate-flat-and-labels.dxf`), order settings (`JLCCNC-ORDER-SETTINGS.md`), a folder README, the build script (`build_tray.py`), a preview image, and a zip of the package (`bkm68-jlccnc-tray-package.zip`). The tray is **24.80 × 255.00 × 16.00 mm** in bare 1.5 mm 5052-H32 aluminum, with flanges bent up on all four sides, like the original Sony input/output cards. Its size matches Martin Hejnfelt's original BVM-A20 bracket.
+- **Why v3:** The earlier tray had a few fit problems with the board, and v3 fixes them. Each connector opening is now placed at its real height above the PCB, taken from the official connector datasheets, instead of everything sharing one centerline. That matters because the right-angle BNCs sit much higher than the USB-C jack. The `H1`/`H2` bracket holes are now Ø 4.4 mm because the Keystone 7794 brackets are M4, not M3. The slot width, flange depth and thumbscrew spacing (241.0 mm pitch) were checked against Hejnfelt's bracket and `j32-relocated/bkm-68x-j32moved.kicad_pcb`, and a clearance check found no collisions between the flanges and the board or its parts.
+- **Before ordering, two quick checks:** (1) If you buy the single-piece Premier Cable `PCM-D-0012` HDMI cable instead of the Farsince `FSP1003`, make sure its flange fits the 15.2 × 22.3 mm HDMI opening and its screw holes are 29 mm apart. (2) The Ø 4.4 mm thumbscrew holes fit either M3 or M4 thumbscrews, so use thumbscrews that match the thread in your BVM-A20 chassis.
+
+![v3 bare 5052-H32 aluminum four-sided bent-tray rear faceplate preview](faceplate/jlccnc-aluminum-tray/bkm68-tray-faceplate-preview.png)
+
+![Rear faceplate drawing with the new 3.5 mm AUDIO hole](faceplate/rear-faceplate.png)
+
+- **Not changed:** `bkm-68x-simple.kicad_pcb` (archived lock `91ddb082...`), `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `j32-relocated/bkm-68x-j32moved-gerbers.zip`, `bom/jlc-BOM.csv`, and `bom/jlc-CPL.csv`.
