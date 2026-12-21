@@ -1181,3 +1181,19 @@ Completed all remaining software, CAD, and BOM pre-fab tasks on `main` (`bkm-68x
 - **Not changed:** Current v3 aluminum tray order files (`faceplate/jlccnc-aluminum-tray/*`), `bkm-68x-simple.kicad_pcb`, `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `bom/jlc-BOM.csv`, and `bom/jlc-CPL.csv` remain untouched.
 
 ![Current v3 aluminum tray faceplate — reference for planned next-revision RJ45 Ethernet placement](faceplate/jlccnc-aluminum-tray/bkm68-tray-faceplate-preview.png)
+
+
+## 2026-12-21 — Replaced 4-layer PCB review images with crisp black-label white-background renders
+
+### What changed and why (plain English)
+- **Updated all four copper-layer review plots and top/bottom composites (`docs/images/review-layers/pcb-01-F_Cu.png`, `pcb-02-In1_Cu_GND.png`, `pcb-03-In2_Cu_PWR.png`, `pcb-04-B_Cu.png`, `pcb-07-top-composite.png`, `pcb-08-bottom-composite.png`):** Replaced the older plots with newly rendered white-background `pcb-07`-style images for all four layers of the current 4-layer board, using distinct copper colors per layer (red = Layer 1 Top Copper `F.Cu`, gold = Layer 2 Inner 1 Ground Plane `In1.Cu`, green = Layer 3 Inner 2 Power & Signal `In2.Cu`, blue = Layer 4 Bottom Copper `B.Cu`) and bold **Layer 1** through **Layer 4** headers at the top.
+- **Why:** The previous composite plots drew silkscreen labels in yellow, which was hard to read against white background areas, and the individual copper sheets lacked component reference labels. Rendering all four layers in the white-background composite style with crisp **black** silkscreen labels makes every layer easy to read and share directly on Discord and GitHub.
+- **Not changed:** `bkm-68x-simple.kicad_pcb`, `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `j32-relocated/bkm-68x-j32moved-gerbers.zip`, `bom/jlc-BOM.csv`, and `bom/jlc-CPL.csv` remain untouched.
+
+![Layer 1 — Top Copper (F.Cu) with black silkscreen labels](docs/images/review-layers/pcb-01-F_Cu.png)
+
+![Layer 2 — Inner 1 Ground Plane (In1.Cu) with black component labels](docs/images/review-layers/pcb-02-In1_Cu_GND.png)
+
+![Layer 3 — Inner 2 Power & Signal (In2.Cu) with black component labels](docs/images/review-layers/pcb-03-In2_Cu_PWR.png)
+
+![Layer 4 — Bottom Copper (B.Cu) with black component labels](docs/images/review-layers/pcb-04-B_Cu.png)
