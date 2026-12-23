@@ -82,6 +82,7 @@ Details and history: [`WHAT-CHANGED.md`](WHAT-CHANGED.md).
 | `*.sch`, `bkm-68x-simple.pro`, `bkm-68x-simple.net` | KiCad 5.1 schematics and netlist; `usbmove-power.sch` is the USB-C PD and buck power path |
 | [`firmware/`](firmware/) | FPGA firmware from Martin Hejnfelt's design |
 | [`docs/fpga-flashing.md`](docs/fpga-flashing.md) | `J14` pinout and FPGA flashing steps |
+| [`docs/PROJECT-CONTEXT.md`](docs/PROJECT-CONTEXT.md) | Standing owner rules, locked decisions, budgets, and open items |
 | [`docs/images/`](docs/images/) | Renders and review images used above |
 | [`visuals/`](visuals/README.md) | Render and schematic picture index |
 | [`WHAT-CHANGED.md`](WHAT-CHANGED.md) | Change history |

@@ -1197,3 +1197,16 @@ Completed all remaining software, CAD, and BOM pre-fab tasks on `main` (`bkm-68x
 ![Layer 3 — Inner 2 Power & Signal (In2.Cu) with black component labels](docs/images/review-layers/pcb-03-In2_Cu_PWR.png)
 
 ![Layer 4 — Bottom Copper (B.Cu) with black component labels](docs/images/review-layers/pcb-04-B_Cu.png)
+
+## 2026-12-23 — Onboarding project context and Cursor standing rules
+
+### What changed and why (plain English)
+- **Added `docs/PROJECT-CONTEXT.md`:** A single standing brief for humans and future Grok Build threads. It records Mariel Vasconcelos’s owner rules, locked hardware decisions, dated JLCPCB / Pi 5 / MiSTer budget notes, open items, a short inventory of what this repo currently contains, and a discrepancy list where the Dec 23, 2026 handoff brief and the repo do not match (HDMI cable/cutout, JLCPCB quote scope, buck voltage wording, thumbscrew status, and handoff-only research figures).
+- **Added `.cursor/rules/bkm-68x-project.mdc` (`alwaysApply: true`):** Encodes the non-negotiable standing rules: do not overwrite the locked PCB/BOM/CPL files without Mariel’s explicit approval; deliver substantive updates by branch and Pull Request; keep `WHAT-CHANGED.md` append-only; include images and a plain-English change note on every push/PR; use the white-background Layer 1–4 copper-render style; never present untouched 2021 Hejnfelt plots as the deliverable; do not claim unfinished Pi 5 / USB / USB-C / HDMI / audio/Ethernet rear-panel work is done.
+- **README:** Added a one-line Files-table link to `docs/PROJECT-CONTEXT.md` so the brief is easy to find. Hardware content in the README was not changed.
+- **Why:** Work is moving into a Grok Build Project attached to this GitHub repo. Future threads need the standing rules and locked decisions in the repo itself, without rewriting history or touching manufacturing files.
+- **Not changed:** `bkm-68x-simple.kicad_pcb`, `j32-relocated/bkm-68x-j32moved.kicad_pcb`, `j32-relocated/bkm-68x-j32moved-gerbers.zip`, `bom/jlc-BOM.csv`, `bom/jlc-CPL.csv`, schematics, Gerbers, and faceplate CAD files.
+
+![Layer 1 — Top Copper (F.Cu), white background, black silkscreen, existing review plot](docs/images/review-layers/pcb-01-F_Cu.png)
+
+![v3 aluminum tray faceplate preview already in the repo](faceplate/jlccnc-aluminum-tray/bkm68-tray-faceplate-preview.png)

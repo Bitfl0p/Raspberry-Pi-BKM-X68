@@ -1,0 +1,46 @@
+---
+description: Standing owner rules for the Raspberry Pi BKM-68X / Sony BVM-A20 card project. Always apply.
+alwaysApply: true
+---
+
+# BKM-68X project rules
+
+Owner: Mariel Vasconcelos. These rules are non-negotiable.
+
+## Locked manufacturing files
+
+Never overwrite these files without explicit owner approval from Mariel Vasconcelos:
+
+- `bkm-68x-simple.kicad_pcb`
+- `j32-relocated/bkm-68x-j32moved.kicad_pcb`
+- `bom/jlc-BOM.csv`
+- `bom/jlc-CPL.csv`
+
+## GitHub workflow
+
+- Deliver board and substantive repo updates via branch + Pull Request.
+- Do not push directly to `main` unless Mariel explicitly directs a push to `main`.
+- Every GitHub push/PR must include relevant images and a plain-English note of what changed and why.
+
+## WHAT-CHANGED.md
+
+`WHAT-CHANGED.md` is append-only. Never truncate, rewrite, or alter earlier entries.
+
+## PCB copper renders
+
+PCB copper renders use the white-background style with crisp black silkscreen labels and bold Layer 1–4 headers:
+
+- Red = F.Cu
+- Gold = In1.Cu GND
+- Green = In2.Cu Power/Signal
+- Blue = B.Cu
+
+Reference images: `docs/images/review-layers/pcb-01-F_Cu.png` through `docs/images/review-layers/pcb-04-B_Cu.png`.
+
+Never present the untouched 2021 Hejnfelt plots as the deliverable.
+
+## Honest status
+
+Do not misrepresent unfinished derivative features (Pi 5, USB, USB-C, HDMI, audio/Ethernet rear panel) as done. The sellable no-Pi kit is Hejnfelt's card without a Raspberry Pi.
+
+Project context: `docs/PROJECT-CONTEXT.md`.
